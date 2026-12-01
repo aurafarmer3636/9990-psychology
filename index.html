@@ -592,66 +592,22 @@ function render(){
  ({home:renderHome,as:renderASHub,a2:renderA2Hub,assessment:renderAssessment,studies:renderStudies,methods:renderMethods,debates:renderDebates}[currentView]||renderHome)();
 }
 function renderHome(){
-view.innerHTML=`
-<div class="qualification-intro">
- <div class="eyebrow">CAMBRIDGE INTERNATIONAL • PSYCHOLOGY 9990</div>
- <h1>Psychology, from AS to A Level.</h1>
- <p>Choose your qualification level to explore the course content and study materials.</p>
-</div>
-<div class="qualification-grid">
- <button class="qualification-card as-card" onclick="nav('as')">
-  <span class="qualification-kicker">CURRENTLY AVAILABLE</span>
-  <span class="qualification-level">AS</span>
-  <span class="qualification-name">AS Level content</span>
-  <span class="qualification-description">Core studies and research methods for the AS examination.</span>
-  <span class="qualification-link">Explore AS content <b>↗</b></span>
- </button>
- <button class="qualification-card a2-card" onclick="nav('a2')">
-  <span class="qualification-kicker">COMING NEXT</span>
-  <span class="qualification-level">A2</span>
-  <span class="qualification-name">A2 Level content</span>
-  <span class="qualification-description">The A Level section is prepared for future course content.</span>
-  <span class="qualification-link">View A2 section <b>↗</b></span>
- </button>
-</div>
-<div class="qualification-footnote">A complete Cambridge International AS &amp; A Level Psychology 9990 study space.</div>`;
+ view.innerHTML=`<section class="home-hero"><div class="home-copy"><div class="eyebrow">FIELDNOTES · 2027 SYLLABUS</div><h1>Cambridge International AS &amp; A Level Psychology 9990</h1><p class="hero-lead">A clear, structured guide to the science of behaviour, thought and experience — organised around the official syllabus and the research behind it.</p><div class="hero-actions"><button class="btn btn-dark" onclick="nav('as')">Explore AS Level ↗</button><button class="btn btn-outline" onclick="nav('a2')">Explore A Level ↗</button></div><div class="hero-note">An independent study resource · 2027 syllabus</div></div><div class="hero-visual"><div class="visual-caption"><span>FOUR APPROACHES</span><span>01 — 04</span></div><div class="approach-visual-grid"><div class="visual-cell cell-bio"><span>01</span><b>Biological</b><small>Brain · hormones · genetics</small></div><div class="visual-cell cell-cog"><span>02</span><b>Cognitive</b><small>Attention · memory · thought</small></div><div class="visual-cell cell-learn"><span>03</span><b>Learning</b><small>Experience · conditioning</small></div><div class="visual-cell cell-social"><span>04</span><b>Social</b><small>Groups · context · influence</small></div></div><div class="visual-foot">Four perspectives. One scientific subject.</div></div></section><section class="home-section"><div class="section-intro"><div class="eyebrow">THE QUALIFICATION</div><h2>Two levels. One connected subject.</h2><p>The A Level builds on AS knowledge. Use the course map to move through the sections in syllabus order.</p></div><div class="entry-grid"><button class="entry-card entry-as" onclick="nav('as')"><span class="entry-number">01 / SECTION 3.1</span><span class="entry-level">AS Level</span><span class="entry-title">Foundations of psychology</span><span class="entry-copy">Core studies, research methodology, and the AS issues and debates.</span><span class="entry-link">Open AS content <b>↗</b></span></button><button class="entry-card entry-a2" onclick="nav('a2')"><span class="entry-number">02 / SECTION 3.2</span><span class="entry-level">A Level</span><span class="entry-title">Specialist psychology</span><span class="entry-copy">Two specialist options from Clinical, Consumer, Health and Organisational Psychology.</span><span class="entry-link">Open A Level content <b>↗</b></span></button><button class="entry-card entry-assessment" onclick="nav('assessment')"><span class="entry-number">03 / SECTION 4</span><span class="entry-level">Assessment</span><span class="entry-title">The four examination papers</span><span class="entry-copy">Understand how AS and A Level knowledge is assessed across Papers 1 to 4.</span><span class="entry-link">View assessment structure <b>↗</b></span></button></div></section><section class="home-bottom"><div class="home-bottom-title"><div class="eyebrow">A WAY INTO PSYCHOLOGY</div><h2>Learn the evidence behind the explanations.</h2></div><div class="home-bottom-copy"><p>Psychology combines theory with systematic research. This site follows the sequence of the Cambridge syllabus and keeps methods, findings and debates connected to the studies they help explain.</p><a class="inline-link" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Read the official 2027 syllabus ↗</a></div></section>`;
 }
 function renderASHub(){
-const revised=completedStudies.size+completedMethods.size;
-view.innerHTML=`
-<button class="detail-back" onclick="nav('home')">← Back to qualification levels</button>
-<div class="qualification-intro as-intro">
- <div class="eyebrow">CAMBRIDGE INTERNATIONAL • 9990</div>
- <h1>AS Level content</h1>
- <p>Choose a section to begin. The AS materials are organised into core studies and research methods.</p>
-</div>
-<div class="as-section-grid">
- <button class="as-section-card" onclick="nav('studies')">
-  <span class="as-section-number">01</span>
-  <span class="as-section-title">Core studies</span>
-  <span class="as-section-description">All 12 compulsory studies, with background, aims, procedure, findings, evaluation and issues and debates.</span>
-  <span class="as-section-meta">12 STUDIES <b>↗</b></span>
- </button>
- <button class="as-section-card" onclick="nav('methods')">
-  <span class="as-section-number">02</span>
-  <span class="as-section-title">Research methods</span>
-  <span class="as-section-description">Research designs, data, sampling, ethics, validity, reliability and planning investigations.</span>
-  <span class="as-section-meta">${methods.length} TOPIC AREAS <b>↗</b></span>
- </button>
-</div>
-<div class="as-secondary-link"><span>Also within AS:</span><button class="text-link" onclick="nav('debates')">Issues and debates →</button></div>
-<div class="as-progress-note">${revised} of ${studies.length+methods.length} study and methods sections marked as revised on this device.</div>`;
+ view.innerHTML=`<div class="page-heading"><div class="eyebrow">SECTION 3.1 · SUBJECT CONTENT</div><h1>AS Level Content</h1><p>The AS course is structured around the core studies, research methodology, and five issues and debates. The four approaches provide the framework for the 12 compulsory studies.</p></div><div class="numbered-section-grid"><button class="numbered-section" onclick="nav('studies')"><span class="numbered-no">01</span><span class="numbered-content"><span class="numbered-code">3.1.1</span><b>The core studies</b><small>Four approaches · 12 compulsory studies</small></span><span class="arrow">↗</span></button><button class="numbered-section" onclick="nav('methods')"><span class="numbered-no">02</span><span class="numbered-content"><span class="numbered-code">3.1.2</span><b>Research methodology</b><small>Six research methods · nine methodological concepts</small></span><span class="arrow">↗</span></button><button class="numbered-section" onclick="nav('debates')"><span class="numbered-no">03</span><span class="numbered-content"><span class="numbered-code">AS LEVEL</span><b>Issues and debates</b><small>Five issues and debates applied to the core studies</small></span><span class="arrow">↗</span></button></div><div class="syllabus-note"><b>How the AS content connects</b><p>Approaches, issues and debates, and methodology are integral to understanding and evaluating the core studies. They are not separate from the research.</p></div>`;
 }
 function renderA2Hub(){
-view.innerHTML=`
-<button class="detail-back" onclick="nav('home')">← Back to qualification levels</button>
-<div class="a2-empty-state">
- <div class="eyebrow">CAMBRIDGE INTERNATIONAL • 9990</div>
- <div class="a2-mark">A2</div>
- <h1>A2 Level content</h1>
- <p>There is no A2 study material here yet. This section will be populated when the A2 content is ready.</p>
- <span class="a2-status">CONTENT NOT YET AVAILABLE</span>
-</div>`;
+ const opts=Object.entries(a2OptionTopics);
+ view.innerHTML=`<div class="page-heading"><div class="eyebrow">SECTION 3.2 · SUBJECT CONTENT</div><h1>A Level Content</h1><p>A Level candidates study the AS content and two of the four specialist options below. Select the two options taught by your school.</p></div><div class="option-grid">${opts.map(([id,o],i)=>`<button class="option-card" onclick="activeA2Option='${id}';render()"><span class="option-kicker">${o.number.toUpperCase()}</span><span class="option-number">0${i+1}</span><b>${o.title}</b><p>${o.intro}</p><span class="option-topics">${o.topics.length} syllabus topic areas <span>↗</span></span></button>`).join('')}</div><section class="a2-support"><div class="a2-support-heading"><div class="eyebrow">A LEVEL REQUIREMENTS</div><h2>Additional syllabus content</h2></div><div class="a2-support-grid"><article><span class="support-number">A</span><h3>Issues and debates</h3><p>Eight issues and debates are considered in relation to the specialist options, where appropriate.</p><ol class="compact-list">${aLevelDebates.map((x,i)=>`<li><span>0${i+1}</span>${x}</li>`).join('')}</ol></article><article><span class="support-number">B</span><h3>Research methods and methodology</h3><p>AS methodology is assumed knowledge. A Level adds the following content:</p><ul class="compact-list"><li>Randomised control trials</li><li>Postal questionnaires</li><li>Rating scales (forced/fixed choice)</li><li>Psychometric tests</li><li>Hypotheses</li><li>Validity, including temporal validity</li></ul></article><article><span class="support-number">C</span><h3>Key study requirements</h3><p>For each specified key study, candidates need its context, theories, aims and hypotheses (if stated), design, methodology, sample (if known), procedure, findings, conclusions and main discussion points.</p></article></div></section><div class="syllabus-note"><b>Content status</b><p>This section provides the 2027 syllabus map. Detailed A Level teaching notes are still being developed; the topic structure shown here is not a claim that all A Level revision notes are complete.</p></div>`;
+}
+function renderA2Option(){
+ const o=a2OptionTopics[activeA2Option];if(!o)return;
+ view.innerHTML=`<button class="back-link" onclick="activeA2Option=null;nav('a2')">← Back to A Level Content</button><div class="page-heading option-heading"><div class="eyebrow">${o.number.toUpperCase()} · SECTION 3.2</div><h1>${o.title}</h1><p>${o.intro}</p></div><div class="topic-map">${o.topics.map(t=>`<section class="topic-map-item"><div class="topic-map-number">${t.code}</div><div class="topic-map-body"><h2>${t.title}</h2><ul>${t.sub.map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`).join('')}</div><div class="syllabus-note"><b>Study requirement</b><p>Across the selected specialist options, candidates are expected to describe, evaluate and compare relevant psychological content, evaluate methodology, consider issues and debates, and apply findings to real-life contexts.</p></div><div class="topic-disclaimer">Syllabus structure only · Detailed notes for this specialist option are still in development.</div>`;
+}
+function renderAssessment(){
+ const papers=[{n:'01',name:'Approaches, Issues and Debates',level:'AS LEVEL',meta:'1 hour 30 minutes · 60 marks',desc:'Assesses the 12 core studies, the four approaches, and the AS issues and debates.'},{n:'02',name:'Research Methods',level:'AS LEVEL',meta:'1 hour 30 minutes · 60 marks',desc:'Assesses research methods and methodological concepts, including the planning of an investigation.'},{n:'03',name:'Specialist Options: Approaches, Issues and Debates',level:'A LEVEL',meta:'1 hour 30 minutes · 60 marks',desc:'Assesses the two specialist options studied, including relevant approaches, issues and debates.'},{n:'04',name:'Specialist Options: Application and Research Methods',level:'A LEVEL',meta:'1 hour 30 minutes · 60 marks',desc:'Assesses application and research methods in the two specialist options studied.'}];
+ view.innerHTML=`<div class="page-heading"><div class="eyebrow">SECTION 4 · DETAILS OF THE ASSESSMENT</div><h1>Assessment structure</h1><p>AS Level candidates take Papers 1 and 2. A Level candidates take all four papers and are assessed on the two specialist options they have studied.</p></div><div class="paper-grid">${papers.map(p=>`<article class="paper-card"><div class="paper-no">PAPER ${p.n}</div><div class="paper-title">${p.name}</div><div class="paper-meta">${p.meta}</div><p>${p.desc}</p><span class="paper-level ${p.level==='A LEVEL'?'paper-a2':''}">${p.level}</span></article>`).join('')}</div><section class="assessment-boundary"><div class="eyebrow">PAPER 2 · STUDY PLANNING</div><h2>Requirements of a research plan</h2><p>A plan includes a procedure, how the study will be valid and reliable, and the types of data to be collected, alongside method-specific details.</p><p><b>Important:</b> candidates are not expected to include aims or hypotheses in a Paper 2 plan, or to evaluate sample/generalisation and ethics of the plan.</p></section>`;
 }
 function renderStudies(){const filtered=studies.filter(s=>(activeApproach==='all'||s.approach===activeApproach)&&(`${s.name} ${s.short} ${s.psych} ${s.method}`.toLowerCase().includes(searchTerm.toLowerCase())));view.innerHTML=`<div class="page-title"><div><div class="eyebrow">AS LEVEL • 12 COMPULSORY CORE STUDIES</div><h1>Core study library</h1><p>Each study is organised around the syllabus requirements: psychology, background, aims, procedure, findings, conclusions, evaluation, ethics and relevant issues/debates.</p></div><div class="search"><input id="searchInput" placeholder="Search studies, concepts or methods…" value="${escapeHtml(searchTerm)}"></div></div><div class="filters"><button class="filter ${activeApproach==='all'?'active':''}" onclick="setApproach('all')">All approaches</button>${Object.entries(approaches).map(([id,a])=>`<button class="filter ${activeApproach===id?'active':''}" onclick="setApproach('${id}')">${a.name}</button>`).join('')}</div><div class="grid study-grid">${filtered.map(s=>`<button class="study-card" onclick="openStudy('${s.id}')"><div class="study-meta"><span class="tag ${s.approach}">${approaches[s.approach].name}</span><span class="page-ref"></span></div><h3>${s.name}</h3><p>${s.psych}</p><div class="card-bottom"><span class="method-pill">${truncate(s.method,43)}</span><span class="completion ${completedStudies.has(s.id)?'done':''}">${completedStudies.has(s.id)?'Revised':'Open notes →'}</span></div></button>`).join('')}</div>${filtered.length===0?'<div class="empty">No study matches that search. Try a different name or concept.</div>':''}<div class="footer-note">Study notes are organised around the knowledge and evaluation skills required for each core study.</div>`;document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderStudies();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});}
 function setApproach(id){activeApproach=id;renderStudies();}
