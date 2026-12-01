@@ -571,6 +571,328 @@ html[data-theme="dark"] .level-card:after{color:#212c38}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="experience-redesign">
+:root{
+ --paper:#f5f2e9;--panel:#fffdf8;--ink:#222b35;--ink-soft:#414c58;--muted:#747c82;
+ --line:#e4ded2;--accent:#b35f49;--accent-deep:#8e4938;--sage:#75846a;--sage-soft:#e8ebdf;
+ --lav:#817ca9;--shadow:0 18px 48px rgba(43,43,48,.08);--radius:19px;
+}
+html[data-theme="dark"]{
+ --paper:#141b22;--panel:#1d2731;--ink:#f0eee7;--ink-soft:#d1d2ce;--muted:#a6adb0;
+ --line:#35414a;--accent:#df9278;--accent-deep:#e3a18d;--sage:#a8b99a;--sage-soft:#2b382f;
+ --lav:#b7b2dc;--shadow:0 18px 48px rgba(0,0,0,.28);
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper)!important;color:var(--ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;line-height:1.65}
+button,input{font:inherit}
+button{cursor:pointer}
+.sidebar{
+ position:sticky!important;top:0!important;inset:auto!important;width:100%!important;height:76px!important;min-height:76px!important;
+ padding:0 clamp(18px,4vw,64px)!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:26px!important;
+ background:var(--panel)!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid var(--line)!important;
+ box-shadow:0 4px 18px rgba(35,37,40,.025)!important;z-index:25!important;transform:none!important;
+}
+.brand{padding:0!important;gap:12px!important;flex:none!important;text-decoration:none!important;color:var(--ink)!important}
+.brand-mark{width:43px!important;height:43px!important;border-radius:13px!important;background:var(--sage-soft)!important;border:1px solid var(--line)!important;color:var(--ink)!important;overflow:hidden}
+.brand-copy{display:grid!important;gap:4px!important;line-height:1.1!important}
+.brand-copy span{font-size:8px!important;letter-spacing:.15em!important;font-weight:850!important;color:var(--muted)!important}
+.brand-copy b{font-family:Georgia,"Times New Roman",serif!important;font-size:15px!important;font-weight:600!important;letter-spacing:-.02em!important;color:var(--ink)!important}
+.nav{display:flex!important;align-items:center!important;gap:5px!important;margin-left:auto!important;margin-right:145px!important;min-width:0}
+.nav button{position:relative!important;display:block!important;padding:10px 13px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--muted)!important;font-size:11px!important;font-weight:700!important;white-space:nowrap!important}
+.nav button:hover{background:var(--paper)!important;color:var(--ink)!important}
+.nav button.active{background:transparent!important;color:var(--accent-deep)!important;box-shadow:none!important}
+.nav button.active:after{content:""!important;position:absolute!important;left:13px!important;right:13px!important;bottom:4px!important;height:2px!important;background:var(--accent)!important;border-radius:2px!important}
+.nav-icon,.nav-label,.side-bottom{display:none!important}
+.main{margin-left:0!important;min-height:calc(100vh - 76px)!important;position:relative!important}
+.topbar{position:absolute!important;top:-64px!important;right:clamp(16px,4vw,64px)!important;height:48px!important;padding:0!important;border:0!important;background:transparent!important;backdrop-filter:none!important;z-index:30!important}
+.crumb,.year-pill{display:none!important}
+.top-actions{gap:8px!important}
+.theme-toggle{display:inline-flex!important;align-items:center!important;gap:8px!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:8px 12px!important;background:var(--panel)!important;color:var(--ink)!important;font-size:10px!important;font-weight:750!important;cursor:pointer!important}
+.theme-toggle:hover{background:var(--paper)!important;border-color:var(--accent)!important}
+.theme-toggle-icon{font-size:14px!important}
+.content{max-width:1320px!important;margin:0 auto!important;padding:48px clamp(18px,4vw,62px) 78px!important}
+.eyebrow,.section-overline{font-size:9px!important;letter-spacing:.16em!important;font-weight:850!important;color:var(--accent-deep)!important;text-transform:uppercase!important}
+.opening-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);align-items:center;gap:clamp(30px,5vw,72px);padding:18px 0 40px}
+.opening-copy{max-width:650px}
+.opening-kicker{font-size:9px;letter-spacing:.15em;font-weight:850;color:var(--accent-deep);line-height:1.5}
+.opening-copy h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(52px,6.5vw,83px);line-height:.99;letter-spacing:-.065em;font-weight:500;color:var(--ink);margin:23px 0 22px;max-width:670px}
+.opening-copy h1 em{font-weight:500;color:var(--accent);font-style:italic}
+.opening-lede{max-width:580px;font-size:16px;line-height:1.75;color:var(--ink-soft);margin:0}
+.opening-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+.action-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:9px;padding:12px 16px;font-size:11px;font-weight:800;border:1px solid transparent;transition:transform .18s,background .18s,border-color .18s}
+.action-button:hover{transform:translateY(-2px)}
+.action-primary{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
+.action-primary:hover{background:var(--accent-deep)!important;border-color:var(--accent-deep)!important}
+.action-secondary{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+.action-secondary:hover{background:var(--panel)!important;border-color:var(--accent)!important}
+.opening-syllabus{display:inline-flex;gap:9px;align-items:center;margin-top:23px;color:var(--muted);font-size:10px;font-weight:750;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.opening-syllabus span{color:var(--accent);font-size:13px}
+.opening-syllabus:hover{color:var(--accent-deep);border-color:var(--accent)}
+.opening-visual{position:relative;isolation:isolate;overflow:hidden;min-height:410px;border-radius:20px;padding:25px 25px 20px;background:#252f3a;color:#f4f0e7;box-shadow:0 22px 54px rgba(30,37,43,.16)}
+.opening-visual:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-105px;top:-165px;border:1px solid rgba(207,174,133,.32);border-radius:50%;box-shadow:0 0 0 34px rgba(207,174,133,.045),0 0 0 72px rgba(207,174,133,.035),0 0 0 112px rgba(207,174,133,.025)}
+.opening-visual:after{content:"";position:absolute;z-index:-1;width:180px;height:180px;left:-100px;bottom:-120px;border:1px solid rgba(171,190,164,.4);border-radius:50%;box-shadow:0 0 0 28px rgba(171,190,164,.05)}
+.visual-heading,.visual-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.visual-heading{color:#bdc2c1;font-size:8px;font-weight:850;letter-spacing:.15em}
+.visual-question{position:relative;margin:45px 0 25px;padding:20px 20px 18px;border:1px solid rgba(238,234,223,.2);border-radius:12px;background:rgba(255,255,255,.055);max-width:420px}
+.visual-label,.aside-label{display:block;color:#c5a17f;font-size:8px;font-weight:850;letter-spacing:.14em;margin-bottom:11px}
+.visual-question strong{display:block;font:500 25px/1.22 Georgia,"Times New Roman",serif;letter-spacing:-.03em;max-width:350px}
+.visual-question small{display:block;margin-top:12px;color:#b7c0bf;font-size:9px}
+.visual-flow{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr;gap:7px;align-items:center;max-width:460px}
+.visual-step{min-height:77px;padding:11px 10px;border-radius:9px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.1)}
+.visual-step-no{display:block;color:#c9a27f;font-size:8px;font-weight:850;letter-spacing:.1em}
+.visual-step b{display:block;margin-top:7px;font-size:11px;color:#f7f3eb}
+.visual-step small{display:block;color:#b8c1c0;font-size:9px;margin-top:2px}
+.visual-arrow{text-align:center;color:#caa988;font-size:15px}
+.visual-note{display:flex;align-items:center;gap:10px;margin-top:20px;color:#c5cbc8;font-size:9px;line-height:1.45}
+.visual-note-mark{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:rgba(173,191,161,.15);color:#b6c8a7;font-size:13px}
+.visual-footer{position:relative;margin-top:24px;padding-top:15px;border-top:1px solid rgba(255,255,255,.15);color:#9ea9a8;font-size:7px;font-weight:800;letter-spacing:.12em}
+.visual-footer button{border:0;background:transparent;color:#e5c19d;font-size:9px;font-weight:800;padding:0}
+.visual-footer button:hover{color:#fff}
+.visual-orbit{display:none}
+.fact-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 65px;padding:18px 0}
+.fact-strip>div{display:flex;align-items:baseline;gap:11px;padding:0 25px;border-right:1px solid var(--line)}
+.fact-strip>div:first-child{padding-left:0}
+.fact-strip>div:last-child{border:0}
+.fact-strip strong{font:500 30px/1 Georgia,"Times New Roman",serif;color:var(--accent)}
+.fact-strip span{font-size:10px;color:var(--muted);font-weight:700}
+.home-section{margin:68px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:23px}
+.section-heading>div{max-width:740px}
+.section-heading h2,.research-feature h2,.featured-study-copy h2{font:500 clamp(29px,3.4vw,42px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.045em;color:var(--ink);margin:9px 0 0}
+.section-heading>p{max-width:340px;color:var(--muted);font-size:11px;line-height:1.7;margin:0 0 2px}
+.entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.entry-card{position:relative;text-align:left;display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:21px 21px 19px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.entry-card:hover,.approach-tile:hover,.as-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.entry-number{font-size:8px;letter-spacing:.14em;font-weight:850;color:var(--muted)}
+.entry-icon{display:grid;place-items:center;width:38px;height:38px;margin:19px 0 12px;border-radius:11px;background:var(--sage-soft);color:var(--sage);font:500 24px Georgia,serif}
+.entry-card h3{font:500 21px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:0 0 8px}
+.entry-card p{font-size:10px;line-height:1.65;color:var(--muted);margin:0 0 16px;max-width:300px}
+.entry-link{margin-top:auto;color:var(--accent-deep);font-size:9px;font-weight:850}
+.approach-grid-home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.approach-tile{min-height:225px;padding:19px 17px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.approach-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--sage-soft);color:var(--sage);font-size:18px;margin-bottom:16px}
+.approach-name{font:500 20px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+.approach-description{font-size:10px;line-height:1.6;color:var(--muted);margin-top:8px}
+.approach-examples{font-size:8px;line-height:1.5;color:var(--ink-soft);margin-top:12px}
+.approach-open{font-size:8px;font-weight:850;color:var(--accent-deep);margin-top:auto;padding-top:15px}
+.research-feature{display:grid;grid-template-columns:.83fr 1.17fr;gap:38px;align-items:center;margin:78px 0;padding:clamp(25px,4vw,48px);border-radius:19px;background:#2b3540;color:#f2efe8}
+.research-feature h2{color:#f4f0e8;margin-top:12px}
+.research-feature-intro>p{font-size:11px;color:#c0c6c4;line-height:1.8;margin:16px 0 20px;max-width:410px}
+.research-feature .section-overline{color:#d3a17f!important}
+.action-light{background:#f2eee4;color:#26313b;border-color:#f2eee4}
+.action-light:hover{background:#fff;color:#26313b}
+.research-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.research-step{position:relative;min-height:124px;padding:16px 8px 15px 0;border-top:1px solid rgba(255,255,255,.2)}
+.research-step>span{font-size:8px;font-weight:850;letter-spacing:.12em;color:#d5a581}
+.research-step b{display:block;font:500 18px Georgia,"Times New Roman",serif;color:#f4f0e8;margin:9px 0 5px}
+.research-step p{font-size:9px;color:#c0c6c4;line-height:1.6;margin:0;max-width:260px}
+.featured-study-section{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:stretch}
+.featured-study-copy{padding:8px 0}
+.featured-study-copy h2{max-width:520px;margin:13px 0}
+.featured-study-copy>p{max-width:600px;color:var(--ink-soft);font-size:12px;line-height:1.8}
+.featured-tags{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.featured-tags span{font-size:7px;letter-spacing:.1em;font-weight:850;color:var(--sage);background:var(--sage-soft);padding:7px 9px;border-radius:5px}
+.text-action{border:0;border-bottom:1px solid var(--accent);padding:0 0 5px;background:transparent;color:var(--accent-deep);font-size:10px;font-weight:850}
+.text-action:hover{color:var(--ink)}
+.featured-study-aside{padding:25px 26px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.aside-label{color:var(--accent-deep);margin-bottom:15px}
+.featured-study-aside>div{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.featured-study-aside b{font:500 17px Georgia,"Times New Roman",serif;color:var(--ink)}
+.featured-study-aside small{font-size:9px;color:var(--muted)}
+.qualification-section{margin-top:85px}
+.qualification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qualification-card{padding:24px 25px 22px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink)}
+.qualification-card-a2{background:var(--sage-soft);border-color:transparent}
+.qualification-card-top{display:flex;justify-content:space-between;color:var(--accent-deep);font-size:8px;font-weight:850;letter-spacing:.15em}
+.qualification-card h3{font:500 27px/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:20px 0 8px}
+.qualification-card>p{font-size:10px;color:var(--muted);line-height:1.65;min-height:35px}
+.qualification-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.qualification-actions .action-button{padding:10px 13px;font-size:9px}
+.assessment-toggle{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:9px 12px;font-size:9px;font-weight:800}
+.assessment-toggle:hover{background:var(--paper);border-color:var(--accent)}
+.level-assessment{margin-top:22px;padding-top:19px;border-top:1px solid var(--line)}
+.level-assessment[hidden]{display:none!important}
+.home-assessment-title{font:500 23px Georgia,"Times New Roman",serif;color:var(--ink);margin:0 0 5px}
+.level-assessment>.sub{font-size:10px;color:var(--muted);margin:0}
+.level-assessment .assessment-grid,.level-assessment .ao-grid{grid-template-columns:1fr}
+.level-assessment .method-block{background:var(--paper);border-color:var(--line);padding:15px}
+.level-assessment .assessment-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.level-assessment .assessment-summary>div{background:var(--paper);border-color:var(--line);padding:10px}
+.landing-footer{display:flex;justify-content:space-between;gap:18px;padding-top:19px;border-top:1px solid var(--line);margin-top:64px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.11em}
+.landing-footer a{color:var(--accent-deep);text-decoration:none;letter-spacing:0}
+.landing-footer a:hover{text-decoration:underline}
+.level-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:4px 0 30px;border-bottom:1px solid var(--line);margin-bottom:27px}
+.level-intro h1,.library-heading h1{font:500 clamp(41px,5vw,60px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:12px 0 10px;color:var(--ink)}
+.level-intro p,.library-heading p{max-width:650px;font-size:12px;color:var(--muted);line-height:1.75;margin:0}
+.level-intro-mark{display:grid;place-items:center;position:relative;width:105px;height:105px;flex:none;border-radius:50%;background:var(--sage-soft);color:var(--sage);font:500 29px Georgia,serif}
+.level-intro-mark span{position:absolute;right:-4px;bottom:4px;font:800 8px system-ui;letter-spacing:.1em;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 7px}
+.as-path-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.as-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:250px;padding:23px 24px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.as-number{position:absolute;top:20px;right:22px;color:var(--line);font:500 47px/1 Georgia,serif}
+.as-card-label{font-size:8px;letter-spacing:.12em;font-weight:850;color:var(--accent-deep);padding-right:55px}
+.as-card h3{font:500 26px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:28px 0 9px}
+.as-card p{font-size:10px;line-height:1.75;color:var(--muted);max-width:480px;margin:0 0 15px}
+.as-card-link{margin-top:auto;font-size:9px;font-weight:850;color:var(--accent-deep)}
+.as-card-feature{background:var(--sage-soft);border-color:transparent}
+.as-page-note{display:flex;gap:13px;align-items:flex-start;margin-top:20px;padding:17px 18px;border-left:3px solid var(--accent);background:var(--panel)}
+.note-mark{font-size:19px;color:var(--accent)}
+.as-page-note p{margin:0;font-size:10px;line-height:1.7;color:var(--muted)}
+.as-page-note b{color:var(--ink)}
+.level-empty{background:var(--panel)!important;border:1px dashed var(--line)!important;border-radius:14px;padding:30px!important}
+.level-empty h2{font:500 25px Georgia,"Times New Roman",serif!important;color:var(--ink)!important;margin:10px 0!important}
+.level-empty p{font-size:10px;color:var(--muted)}
+.library-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;padding-bottom:25px;border-bottom:1px solid var(--line)}
+.library-heading h1{max-width:760px}
+.library-count{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;width:88px;height:88px;border-radius:50%;background:var(--sage-soft);color:var(--sage)}
+.library-count b{font:500 34px/1 Georgia,serif}
+.library-count span{font-size:7px;letter-spacing:.13em;font-weight:850;margin-top:5px}
+.library-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:22px 0 10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0!important}
+.filter{border:1px solid var(--line)!important;border-radius:30px!important;background:transparent!important;color:var(--muted)!important;padding:8px 12px!important;font-size:9px!important;font-weight:800!important}
+.filter.active{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--paper)!important}
+.search{width:min(300px,100%);position:relative}
+.search input{width:100%;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--panel)!important;color:var(--ink)!important;padding:11px 12px 11px 34px!important;font-size:10px!important;outline:none}
+.search input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(179,95,73,.1)!important}
+.search:before{content:"⌕";position:absolute;left:12px;top:4px;font-size:19px;color:var(--muted)}
+.library-result-line{display:flex;justify-content:space-between;gap:12px;margin:15px 0 11px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.09em}
+.study-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.study-card{position:relative;min-height:270px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;padding:17px 17px 15px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--panel)!important;color:var(--ink)!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+.study-card:hover{transform:translateY(-3px)!important;border-color:var(--accent)!important;box-shadow:var(--shadow)!important}
+.study-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.study-card .tag{font-size:7px!important;letter-spacing:.08em!important;border-radius:5px!important;padding:5px 7px!important;background:var(--sage-soft)!important;color:var(--sage)!important}
+.study-year{font-size:9px;color:var(--muted)}
+.study-index{font-size:7px;letter-spacing:.12em;font-weight:850;color:var(--accent-deep);margin-top:23px}
+.study-card h3{font:500 19px/1.2 Georgia,"Times New Roman",serif!important;letter-spacing:-.025em!important;margin:8px 0!important;color:var(--ink)!important}
+.study-summary{font-size:9px!important;line-height:1.55!important;color:var(--muted)!important;margin:0!important}
+.study-method{display:flex;flex-direction:column;gap:5px;margin-top:16px;padding:10px 0 11px;border-top:1px solid var(--line)}
+.study-method span{font-size:7px;letter-spacing:.12em;font-weight:850;color:var(--muted)}
+.study-method b{font-size:8px;line-height:1.45;color:var(--ink-soft);font-weight:700}
+.study-card-link{display:flex;justify-content:space-between;align-items:center;margin-top:auto;color:var(--accent-deep);font-size:9px;font-weight:850}
+.library-footnote{margin-top:23px;padding-top:13px;border-top:1px solid var(--line);font-size:9px;color:var(--muted)}
+.page-title h1{font:500 42px/1.1 Georgia,"Times New Roman",serif!important;letter-spacing:-.05em!important;color:var(--ink)!important}
+.page-title p{color:var(--muted)!important;font-size:11px!important}
+.section-head h2{font:500 27px Georgia,"Times New Roman",serif}
+.method-layout{grid-template-columns:210px minmax(0,1fr)!important;gap:17px!important}
+.method-index{top:94px!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:12px!important}
+.method-index h3{font-size:8px!important;letter-spacing:.12em!important}
+.method-index button{font-size:9px!important;padding:9px!important;border-radius:7px!important;color:var(--muted)!important}
+.method-index button:hover,.method-index button.active{background:var(--sage-soft)!important;color:var(--accent-deep)!important}
+.method-content{gap:12px!important}
+.method-block,.detail-section,.surface,.quiz-card{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:13px!important;box-shadow:none!important;padding:20px!important;color:var(--ink)!important}
+.method-block h2{font:500 24px/1.2 Georgia,"Times New Roman",serif!important;color:var(--ink)!important}
+.method-block .sub{font-size:10px!important;color:var(--muted)!important}
+.method-block h4{font-size:8px!important;letter-spacing:.12em!important;color:var(--accent-deep)!important}
+.method-block p,.method-block li,.detail-section p,.detail-section li{font-size:10px!important;line-height:1.75!important;color:var(--ink-soft)!important}
+.info-box,.callout{background:var(--paper)!important;border:1px solid var(--line)!important;color:var(--ink-soft)!important}
+.detail-back{color:var(--accent-deep)!important;font-size:10px!important}
+.detail-header{background:#29343e!important;color:#f5f0e8!important;border-radius:15px!important;padding:27px 29px!important}
+.detail-header h1{font:500 30px/1.15 Georgia,"Times New Roman",serif!important;color:#f5f0e8!important}
+.detail-header p{color:#cbd0cc!important;font-size:10px!important}
+.detail-section{padding:18px!important}
+.detail-section h3{font:500 17px/1.25 Georgia,"Times New Roman",serif!important;color:var(--ink)!important;margin-bottom:9px!important}
+.detail-section .subhead{font-size:8px!important;letter-spacing:.13em!important;color:var(--accent-deep)!important}
+.tag.bio,.tag.cognitive,.tag.learning,.tag.social{background:var(--sage-soft)!important;color:var(--sage)!important}
+.completion,.text-link{color:var(--accent-deep)!important}
+.empty{background:var(--panel)!important;border-color:var(--line)!important;color:var(--muted)!important}
+.footer-note{color:var(--muted)!important}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent)!important;outline-offset:3px!important}
+html[data-theme="dark"] .opening-visual{background:#202b36}
+html[data-theme="dark"] .research-feature{background:#202b36}
+html[data-theme="dark"] .visual-question{background:rgba(255,255,255,.045)}
+html[data-theme="dark"] .qualification-card-a2{background:#29352f}
+html[data-theme="dark"] .level-empty{background:var(--panel)!important}
+html[data-theme="dark"] .detail-header{background:#202b36!important}
+@media(max-width:1050px){
+ .opening-hero{grid-template-columns:1fr 1fr;gap:25px}
+ .opening-copy h1{font-size:clamp(48px,6vw,67px)}
+ .approach-grid-home{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .research-feature{grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:760px){
+ .sidebar{height:68px!important;min-height:68px!important;padding:0 14px!important;gap:10px!important}
+ .brand{gap:8px!important}
+ .brand-mark{width:38px!important;height:38px!important}
+ .brand-copy span{font-size:7px!important}
+ .brand-copy b{font-size:12px!important}
+ .nav{margin-right:112px!important;gap:0!important}
+ .nav button{font-size:9px!important;padding:9px 7px!important}
+ .topbar{top:-59px!important;right:12px!important}
+ .theme-toggle{padding:7px 9px!important}
+ #themeLabel{display:none}
+ .content{padding:30px 16px 55px!important}
+ .opening-hero{grid-template-columns:1fr;gap:25px;padding-top:5px}
+ .opening-copy h1{font-size:clamp(48px,12vw,68px);max-width:600px}
+ .opening-lede{font-size:14px}
+ .opening-visual{min-height:365px;padding:21px}
+ .visual-question{margin:36px 0 20px}
+ .fact-strip{margin:6px 0 50px;padding:14px 0}
+ .fact-strip>div{padding:0 12px;gap:6px;flex-direction:column}
+ .fact-strip strong{font-size:26px}
+ .fact-strip span{font-size:8px}
+ .home-section{margin:54px 0}
+ .section-heading{align-items:flex-start;flex-direction:column;gap:9px}
+ .section-heading h2{font-size:32px}
+ .entry-grid,.qualification-grid,.featured-study-section{grid-template-columns:1fr}
+ .entry-card{min-height:205px}
+ .research-feature{margin:55px 0;padding:25px 21px}
+ .research-steps{gap:0 13px}
+ .research-step{min-height:130px}
+ .qualification-section{margin-top:55px}
+ .library-heading{align-items:flex-start}
+ .library-heading h1{font-size:43px}
+ .library-tools{align-items:stretch;flex-direction:column}
+ .search{width:100%}
+ .level-intro-mark{width:76px;height:76px;font-size:23px}
+ .as-path-grid{grid-template-columns:1fr}
+ .method-layout{grid-template-columns:1fr!important}
+ .method-index{position:static!important;display:flex;gap:4px;overflow-x:auto}
+ .method-index h3{display:none}
+ .method-index button{white-space:nowrap;width:auto;flex:none}
+ .detail-grid{grid-template-columns:1fr}
+ .level-assessment .assessment-summary{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .brand-copy span{display:none!important}
+ .brand-copy b{font-size:10px!important}
+ .brand-mark{width:34px!important;height:34px!important}
+ .nav{margin-right:94px!important}
+ .nav button{font-size:8px!important;padding:8px 5px!important}
+ .topbar{top:-57px!important;right:9px!important}
+ .theme-toggle{padding:7px 8px!important}
+ .opening-copy h1{font-size:48px}
+ .opening-actions{align-items:stretch;flex-direction:column}
+ .action-button{width:100%}
+ .opening-visual{min-height:340px;padding:17px}
+ .visual-question{padding:16px;margin:30px 0 17px}
+ .visual-question strong{font-size:22px}
+ .visual-step{padding:9px 7px;min-height:68px}
+ .visual-step b{font-size:10px}
+ .visual-step small{font-size:8px}
+ .visual-arrow{font-size:12px}
+ .visual-note{font-size:8px;margin-top:14px}
+ .visual-footer{font-size:6px;margin-top:19px}
+ .fact-strip span{max-width:80px;line-height:1.3}
+ .approach-grid-home{grid-template-columns:1fr}
+ .approach-tile{min-height:190px}
+ .research-steps{grid-template-columns:1fr}
+ .research-step{min-height:100px}
+ .landing-footer{flex-direction:column}
+ .library-heading{gap:10px}
+ .library-heading h1{font-size:38px}
+ .library-count{width:68px;height:68px}
+ .library-count b{font-size:26px}
+ .study-grid{grid-template-columns:1fr!important}
+ .study-card{min-height:235px!important}
+ .qualification-card{padding:20px}
+ .qualification-card h3{font-size:24px}
+ .as-card{min-height:220px}
+ .level-intro h1{font-size:43px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -759,20 +1081,107 @@ document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',(
 window.addEventListener('popstate',restoreRouteFromUrl);
 window.addEventListener('hashchange',restoreRouteFromUrl);
 function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,}[currentView]||renderHome)();}
-function renderHome(){view.innerHTML=
-'<div class="page-title overview-title"><div><div class="eyebrow">CAMBRIDGE INTERNATIONAL · 9990</div><h1>Psychology</h1><p>AS &amp; A Level</p></div><a class="syllabus-link" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener"><span class="syllabus-link-icon">↗</span><span><b>Official 2027 syllabus</b><small>View the qualification guide</small></span></a></div>'+
-'<div class="level-grid">'+
-'<section class="level-card level-card-as" data-index="01"><div class="level-card-top"><span class="level-kicker">AS LEVEL</span><span class="level-card-index">01</span></div><h2>AS Level Content</h2><p>12 core studies, four approaches, and the research methods behind them.</p><div class="level-actions"><button class="level-action level-action-primary" onclick="nav(&quot;as&quot;)">Explore AS content <span>↗</span></button><button class="level-action" type="button" onclick="toggleHomeAssessment(&quot;as&quot;)" aria-controls="home-as-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-as-assessment" hidden>'+asAssessmentMarkup()+'</div></section>'+
-'<section class="level-card level-card-a2" data-index="02"><div class="level-card-top"><span class="level-kicker">A2 LEVEL</span><span class="level-card-index">02</span></div><h2>A2 Level Content</h2><p>A dedicated space for specialist options and A2 study materials.</p><div class="level-actions"><button class="level-action level-action-primary" onclick="nav(&quot;alevel&quot;)">Explore A2 content <span>↗</span></button><button class="level-action" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></section>'+
-'</div>';}
+function renderHome(){
+ const pathways=[
+  {id:'bio',symbol:'◉',name:'Biological',desc:'How the brain, body, hormones and evolution may shape behaviour.',sample:'Sleep, dreaming and mindfulness'},
+  {id:'cognitive',symbol:'◇',name:'Cognitive',desc:'How people notice, process, remember and interpret information.',sample:'Doodling, eye-reading and line-ups'},
+  {id:'learning',symbol:'↗',name:'Learning',desc:'How behaviour develops through experience, conditioning and observation.',sample:'Aggression, elephant learning and phobias'},
+  {id:'social',symbol:'◎',name:'Social',desc:'How other people and social situations influence what we do.',sample:'Obedience, personal space and helping'}
+ ];
+ const pathwayMarkup=pathways.map(p=>'<button class="approach-tile approach-'+p.id+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="approach-symbol">'+p.symbol+'</span><span class="approach-name">'+p.name+'</span><span class="approach-description">'+p.desc+'</span><span class="approach-examples">'+p.sample+'</span><span class="approach-open">Explore these studies ↗</span></button>').join('');
+ view.innerHTML=
+ '<div class="landing">'+
+  '<section class="opening-hero">'+
+   '<div class="opening-copy">'+
+    '<div class="opening-kicker">CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</div>'+
+    '<h1>Why do we behave the way <em>we do?</em></h1>'+
+    '<p class="opening-lede">Go inside the research. Explore the questions psychologists ask, how they design studies, and what the evidence can—and cannot—tell us about human behaviour.</p>'+
+    '<div class="opening-actions"><button class="action-button action-primary" onclick="nav(&quot;studies&quot;)">Explore the 12 core studies <span>↗</span></button><button class="action-button action-secondary" onclick="nav(&quot;methods&quot;)">How research is designed <span>→</span></button></div>'+
+    '<a class="opening-syllabus" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus <span>↗</span></a>'+
+   '</div>'+
+   '<div class="opening-visual">'+
+    '<div class="visual-heading"><span>INSIDE A RESEARCH STUDY</span><span>FIELD NOTE 01</span></div>'+
+    '<div class="visual-question"><span class="visual-label">THE QUESTION</span><strong>What can eye movements reveal about dreaming?</strong><small>Dement and Kleitman · 1957</small></div>'+
+    '<div class="visual-flow">'+
+     '<div class="visual-step"><span class="visual-step-no">01</span><b>Record</b><small>EEG + EOG</small></div>'+
+     '<span class="visual-arrow">→</span>'+
+     '<div class="visual-step"><span class="visual-step-no">02</span><b>Observe</b><small>REM sleep</small></div>'+
+     '<span class="visual-arrow">→</span>'+
+     '<div class="visual-step"><span class="visual-step-no">03</span><b>Compare</b><small>Dream reports</small></div>'+
+    '</div>'+
+    '<div class="visual-note"><span class="visual-note-mark">✳</span><span>A finding is only as useful as the method used to produce it.</span></div>'+
+    '<div class="visual-footer"><span>ONE STUDY · MANY RESEARCH DECISIONS</span><button onclick="openStudy(&quot;dement&quot;)">Open this study ↗</button></div>'+
+    '<div class="visual-orbit visual-orbit-one"></div><div class="visual-orbit visual-orbit-two"></div>'+
+   '</div>'+
+  '</section>'+
+  '<div class="fact-strip"><div><strong>12</strong><span>AS core studies</span></div><div><strong>4</strong><span>psychological approaches</span></div><div><strong>13</strong><span>research-method topics</span></div></div>'+
+  '<section class="home-section discovery-section">'+
+   '<div class="section-heading"><div><span class="section-overline">FIND YOUR STARTING POINT</span><h2>There is more than one way into psychology.</h2></div><p>Begin with a behaviour, a research question, or the method used to investigate it.</p></div>'+
+   '<div class="entry-grid">'+
+    '<button class="entry-card entry-card-main" onclick="nav(&quot;studies&quot;)"><span class="entry-number">01 / RESEARCH</span><span class="entry-icon">⌕</span><h3>Explore the studies</h3><p>Read what each researcher investigated, how the study was carried out, and what the results mean.</p><span class="entry-link">Browse all 12 studies ↗</span></button>'+
+    '<button class="entry-card" onclick="nav(&quot;methods&quot;)"><span class="entry-number">02 / DESIGN</span><span class="entry-icon">⌁</span><h3>Understand the methods</h3><p>See how experiments, observations, interviews and other methods produce psychological evidence.</p><span class="entry-link">Explore research methods ↗</span></button>'+
+    '<button class="entry-card" onclick="nav(&quot;approaches&quot;)"><span class="entry-number">03 / THEORY</span><span class="entry-icon">◎</span><h3>Compare the approaches</h3><p>Discover four different perspectives psychologists use to explain behaviour.</p><span class="entry-link">Meet the four approaches ↗</span></button>'+
+   '</div>'+
+  '</section>'+
+  '<section class="home-section approach-section">'+
+   '<div class="section-heading"><div><span class="section-overline">FOUR PERSPECTIVES</span><h2>One subject. Four ways of explaining behaviour.</h2></div><p>Each approach asks different questions and draws attention to different influences.</p></div>'+
+   '<div class="approach-grid-home">'+pathwayMarkup+'</div>'+
+  '</section>'+
+  '<section class="research-feature">'+
+   '<div class="research-feature-intro"><span class="section-overline">FROM QUESTION TO EVIDENCE</span><h2>How is a psychological study designed?</h2><p>Research is not just a conclusion. It is a sequence of decisions that determines what can be measured, what evidence is collected, and how confidently the results can be interpreted.</p><button class="action-button action-light" onclick="nav(&quot;methods&quot;)">Explore the research methods <span>↗</span></button></div>'+
+   '<div class="research-steps">'+
+    '<div class="research-step"><span>01</span><b>Ask a question</b><p>Define the behaviour or psychological process to investigate.</p></div>'+
+    '<div class="research-step"><span>02</span><b>Choose a method</b><p>Select a design, participants and a way to collect evidence.</p></div>'+
+    '<div class="research-step"><span>03</span><b>Collect evidence</b><p>Record behaviour, responses or measurements systematically.</p></div>'+
+    '<div class="research-step"><span>04</span><b>Interpret results</b><p>Decide what the findings support—and what they do not prove.</p></div>'+
+   '</div>'+
+  '</section>'+
+  '<section class="home-section featured-study-section">'+
+   '<div class="featured-study-copy"><span class="section-overline">A PLACE TO BEGIN</span><h2>Start with one real study.</h2><p>In 1957, William Dement and Nathaniel Kleitman investigated the relationship between rapid eye movements and dreaming. Their design combined physiological recordings with participants’ dream reports.</p><div class="featured-tags"><span>LABORATORY EXPERIMENT</span><span>EEG / EOG</span><span>SELF-REPORT</span></div><button class="text-action" onclick="openStudy(&quot;dement&quot;)">Read Dement and Kleitman (sleep and dreams) <span>↗</span></button></div>'+
+   '<div class="featured-study-aside"><span class="aside-label">LOOK FOR THESE DETAILS</span><div><b>The aim</b><small>What were the researchers trying to find out?</small></div><div><b>The procedure</b><small>What happened, and what did they record?</small></div><div><b>The evidence</b><small>What did the results actually show?</small></div><div><b>The evaluation</b><small>How strong are the conclusions?</small></div></div>'+
+  '</section>'+
+  '<section class="home-section qualification-section">'+
+   '<div class="section-heading"><div><span class="section-overline">THE QUALIFICATION</span><h2>AS and A2 course content</h2></div><p>Choose a level to explore its content or view the assessment structure.</p></div>'+
+   '<div class="qualification-grid">'+
+    '<section class="qualification-card"><div class="qualification-card-top"><span>AS LEVEL</span><span>01</span></div><h3>Build the foundations.</h3><p>12 core studies, four psychological approaches, research methodology, and issues and debates.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;as&quot;)">Explore AS content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;as&quot;)" aria-controls="home-as-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-as-assessment" hidden>'+asAssessmentMarkup()+'</div></section>'+
+    '<section class="qualification-card qualification-card-a2"><div class="qualification-card-top"><span>A2 LEVEL</span><span>02</span></div><h3>Continue to specialist study.</h3><p>A separate section for the A2 stage of the qualification.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;alevel&quot;)">Explore A2 content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></section>'+
+   '</div>'+
+  '</section>'+
+  '<footer class="landing-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus ↗</a></footer>'+
+ '</div>';
+}
+function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
 function toggleHomeAssessment(level){const panel=document.getElementById('home-'+level+'-assessment');const button=document.querySelector('[aria-controls="home-'+level+'-assessment"]');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Hide assessment −':'View assessment +';}
-function renderAS(){view.innerHTML='<div class="page-title"><div><div class="eyebrow">AS LEVEL · 9990</div><h1>AS Level Content</h1><p>The AS course is organised into approaches, core studies, research methodology, and issues and debates.</p></div></div><div class="section-head"><div><div class="eyebrow">Subject content</div><h2>Explore the AS course</h2><p>Select a section to open its content.</p></div></div><div class="as-grid">'+
-'<button class="as-card" onclick="nav(\'studies\')"><span class="as-number">01</span><h3>The core studies</h3><p>12 compulsory studies across four psychological approaches.</p><span>Open core studies ↗</span></button>'+
-'<button class="as-card" onclick="nav(\'approaches\')"><span class="as-number">02</span><h3>Psychological approaches</h3><p>The main assumptions of the biological, cognitive, learning and social approaches.</p><span>Explore approaches ↗</span></button>'+
-'<button class="as-card" onclick="nav(\'methods\')"><span class="as-number">03</span><h3>Research methodology</h3><p>Research methods and methodological concepts for the AS course.</p><span>Open research methodology ↗</span></button>'+
-'<button class="as-card" onclick="nav(\'debates\')"><span class="as-number">04</span><h3>Issues and debates</h3><p>The five AS issues and debates and their connections to the core studies.</p><span>Explore issues and debates ↗</span></button></div>';}
-function renderALevel(){view.innerHTML='<div class="page-title"><div><div class="eyebrow">A2 LEVEL · 9990</div><h1>A2 Level Content</h1><p>A separate section for the A2 stage.</p></div></div><section class="level-empty"><span class="eyebrow">A2 CONTENT</span><h2>No A2 study content has been added yet.</h2></section>';}
-function renderStudies(){const filtered=studies.filter(s=>(activeApproach==='all'||s.approach===activeApproach)&&(`${s.name} ${s.short} ${s.psych} ${s.method}`.toLowerCase().includes(searchTerm.toLowerCase())));view.innerHTML=`<div class="page-title"><div><div class="eyebrow">Cambridge International AS &amp; A Level • 12 compulsory AS core studies</div><h1>Core study library</h1><p>Each study page covers the psychology, background, aims, procedure, findings, conclusion, evaluation, ethics and relevant issues and debates.</p></div><div class="search"><input id="searchInput" placeholder="Search studies, concepts or methods…" value="${escapeHtml(searchTerm)}"></div></div><div class="filters"><button class="filter ${activeApproach==='all'?'active':''}" onclick="setApproach('all')">All approaches</button>${Object.entries(approaches).map(([id,a])=>`<button class="filter ${activeApproach===id?'active':''}" onclick="setApproach('${id}')">${a.name}</button>`).join('')}</div><div class="grid study-grid">${filtered.map(s=>`<button class="study-card" onclick="openStudy('${s.id}')"><div class="study-meta"><span class="tag ${s.approach}">${approaches[s.approach].name}</span><span class="page-ref"></span></div><h3>${s.name}</h3><p>${s.short} · ${s.psych}</p><div class="card-bottom"><span class="method-pill">${truncate(s.method,43)}</span><span class="completion">Open study →</span></div></button>`).join('')}</div>${filtered.length===0?'<div class="empty">No study matches that search. Try a different name or concept.</div>':''}<div class="footer-note">Study notes are organised around the knowledge and evaluation skills required for each core study.</div>`;document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderStudies();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});}
+function renderAS(){
+ view.innerHTML=
+ '<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>AS Level</h1><p>Start with the research itself, then learn the approaches and methods that help explain how psychologists investigate behaviour.</p></div><div class="level-intro-mark">AS<span>01</span></div></div>'+
+ '<div class="as-path-grid">'+
+ '<button class="as-card as-card-feature" onclick="nav(&quot;studies&quot;)"><span class="as-number">01</span><span class="as-card-label">THE EVIDENCE · 12 STUDIES</span><h3>Core studies</h3><p>Read the twelve compulsory studies, from their research questions and procedures to findings and evaluation.</p><span class="as-card-link">Open the study library ↗</span></button>'+
+ '<button class="as-card" onclick="nav(&quot;approaches&quot;)"><span class="as-number">02</span><span class="as-card-label">THE EXPLANATIONS · 4 APPROACHES</span><h3>Psychological approaches</h3><p>Understand the biological, cognitive, learning and social perspectives, including their main assumptions.</p><span class="as-card-link">Compare the approaches ↗</span></button>'+
+ '<button class="as-card" onclick="nav(&quot;methods&quot;)"><span class="as-number">03</span><span class="as-card-label">THE PROCESS · 13 TOPICS</span><h3>Research methodology</h3><p>Explore how psychologists plan investigations, collect data and judge the quality of evidence.</p><span class="as-card-link">Learn research methods ↗</span></button>'+
+ '<button class="as-card" onclick="nav(&quot;debates&quot;)"><span class="as-number">04</span><span class="as-card-label">THE BIG QUESTIONS · 5 DEBATES</span><h3>Issues and debates</h3><p>Consider broader questions and connect them to the evidence from the core studies.</p><span class="as-card-link">Explore issues and debates ↗</span></button>'+
+ '</div>'+
+ '<div class="as-page-note"><span class="note-mark">↳</span><p><b>Suggested starting point</b><br>Open a core study first. As you read, look for the aim, the method, the evidence and the conclusion. Then use the methodology section to understand why those research decisions matter.</p></div>';
+}
+function renderALevel(){
+ view.innerHTML='<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>A2 Level</h1><p>A separate section for the A2 stage of the qualification.</p></div><div class="level-intro-mark">A2<span>02</span></div></div><section class="level-empty"><span class="section-overline">A2 CONTENT</span><h2>No A2 study content has been added yet.</h2><p>This section is reserved for A2 specialist-option content.</p></section>';
+}
+function renderStudies(){
+ const filtered=studies.filter(s=>(activeApproach==='all'||s.approach===activeApproach)&&(`${s.name} ${s.short} ${s.psych} ${s.method}`.toLowerCase().includes(searchTerm.toLowerCase())));
+ const cards=filtered.map(s=>{
+  const n=String(studies.indexOf(s)+1).padStart(2,'0');
+  return '<button class="study-card" onclick="openStudy(&quot;'+s.id+'&quot;)"><div class="study-card-top"><span class="tag '+s.approach+'">'+approaches[s.approach].name+'</span><span class="study-year">'+s.year+'</span></div><span class="study-index">STUDY '+n+'</span><h3>'+s.name+'</h3><p class="study-summary">'+s.psych+'</p><div class="study-method"><span>RESEARCH DESIGN</span><b>'+s.method+'</b></div><span class="study-card-link">Read the study <span>↗</span></span></button>';
+ }).join('');
+ view.innerHTML=
+ '<div class="library-heading"><div><span class="section-overline">THE AS CORE STUDIES</span><h1>12 studies. 12 research questions.</h1><p>Explore the research behind the findings: what psychologists wanted to discover, how they investigated it, and how the evidence should be evaluated.</p></div><div class="library-count"><b>12</b><span>CORE STUDIES</span></div></div>'+
+ '<div class="library-tools"><div class="filters"><button class="filter '+(activeApproach==='all'?'active':'')+'" onclick="setApproach(&quot;all&quot;)">All studies</button>'+Object.entries(approaches).map(([id,a])=>'<button class="filter '+(activeApproach===id?'active':'')+'" onclick="setApproach(&quot;'+id+'&quot;)">'+a.name+'</button>').join('')+'</div><div class="search"><input id="searchInput" placeholder="Search a study, topic or method…" value="'+escapeHtml(searchTerm)+'"></div></div>'+
+ '<div class="library-result-line"><span>'+filtered.length+' '+(filtered.length===1?'study':'studies')+' shown</span><span>SELECT A STUDY TO EXPLORE ITS DESIGN</span></div>'+
+ '<div class="grid study-grid">'+cards+'</div>'+
+ (filtered.length===0?'<div class="empty">No study matches that search. Try another name, concept or method.</div>':'')+
+ '<div class="library-footnote">Each study page follows the research from its background and aim through its procedure, findings, conclusion, evaluation and ethical considerations.</div>';
+ const input=document.getElementById('searchInput');
+ input.addEventListener('input',e=>{searchTerm=e.target.value;renderStudies();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});
+}
 function setApproach(id){activeApproach=id;renderStudies();}
 function openStudy(id){
  if(!studies.some(s=>s.id===id))return;
