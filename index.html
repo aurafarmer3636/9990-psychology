@@ -1873,7 +1873,7 @@ function renderStudies(){
 function studySafe(value){return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function studyBlock(value){if(Array.isArray(value))return '<ul>'+value.map(item=>'<li>'+studySafe(item)+'</li>').join('')+'</ul>';return '<p>'+studySafe(value||'')+'</p>';}
 function studySection(title,value,extra){if(value==null||value===''||(Array.isArray(value)&&!value.length))return '';return '<section class="detail-section '+(extra||'')+'"><h3>'+studySafe(title)+'</h3>'+studyBlock(value)+'</section>';}
-function renderStudyDetail(){
+renderStudyDetail = function(){
  const s=studies.find(x=>x.id===activeStudy);if(!s)return;const a=approaches[s.approach];
  const facts=[['Research method',s.method],['Research design',s.design],['Main measures',(s.variables||[]).join(' ')]];
  const cards=facts.map(([label,value])=>'<div class="study-fact"><span>'+studySafe(label)+'</span><p>'+studySafe(value)+'</p></div>').join('');
@@ -1897,7 +1897,7 @@ function renderStudyDetail(){
  studySection('Issues and debates',s.debates)+
  studySection('Exam focus',s.exam,'study-exam-focus')+
  '</div></div>';
-}
+};
 restoreRouteFromUrl();
 </script>
 </body>
