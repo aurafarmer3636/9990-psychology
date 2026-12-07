@@ -719,6 +719,8 @@ button{cursor:pointer}
 .level-assessment .assessment-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .level-assessment .assessment-summary>div{background:var(--paper);border-color:var(--line);padding:10px}
 .landing-footer{display:flex;justify-content:space-between;gap:18px;padding-top:19px;border-top:1px solid var(--line);margin-top:64px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.11em}
+.site-credit{flex-basis:100%;text-align:center;font-size:11px;letter-spacing:.02em;color:var(--muted);padding-top:7px}
+
 .landing-footer a{color:var(--accent-deep);text-decoration:none;letter-spacing:0}
 .landing-footer a:hover{text-decoration:underline}
 .level-intro{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:4px 0 30px;border-bottom:1px solid var(--line);margin-bottom:27px}
@@ -1525,7 +1527,7 @@ function renderHome(){
     '<section class="qualification-card qualification-card-a2"><div class="qualification-card-top"><span>A2 LEVEL</span><span>02</span></div><h3>Continue to specialist study.</h3><p>A separate section for the A2 stage of the qualification.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;alevel&quot;)">Explore A2 content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></section>'+
    '</div>'+
   '</section>'+
-  '<footer class="landing-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus ↗</a></footer>'+
+  '<footer class="landing-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus ↗</a><span class="site-credit">Designed and developed by Huy Duong · with assistance from ChatGPT</span></footer>'+
  '</div>';
 }
 function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
