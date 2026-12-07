@@ -1103,27 +1103,33 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *:before,html[
 @media(min-width:951px) and (max-width:1180px){.study-fact-grid{grid-template-columns:1fr}.study-notes{grid-template-columns:1fr}}
 @media(max-width:600px){.study-note-header{padding:20px!important}.study-note-header h1{font-size:25px!important}.study-notes .detail-section{padding:16px}.study-notes .detail-section p,.study-notes .detail-section li{font-size:14px}}
 
-.tenmark-overview{margin:14px 0 20px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.tenmark-overview-title h2{font-size:20px;letter-spacing:-.025em;margin:5px 0 6px;color:var(--ink)}
-.tenmark-overview-title p{font-size:13px;line-height:1.6;color:var(--ink2);margin:0;max-width:850px}
-.tenmark-peel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:15px}
-.tenmark-step,.tenmark-grave-grid>div,.tenmark-data-grid>div{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:11px}
-.tenmark-step b,.tenmark-grave-grid b,.tenmark-data-grid b{display:block;font-size:12px;color:var(--ink);margin-bottom:4px}
-.tenmark-step span,.tenmark-grave-grid span,.tenmark-data-grid span{display:block;font-size:11px;line-height:1.5;color:var(--ink2)}
-.tenmark-grave-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
-.tenmark-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.tenmark-final-tip{font-size:11px;line-height:1.55;color:var(--muted);margin:12px 1px 0}
-.tenmark-study-section{margin-top:13px;border-top:3px solid var(--teal)}
-.tenmark-study-intro,.tenmark-study-foot{font-size:13px!important;line-height:1.6!important;color:var(--ink2)!important}
-.tenmark-example-list{display:grid;gap:9px;margin-top:12px}
-.tenmark-example{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-.tenmark-example-heading{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:6px}
-.tenmark-example-heading span{font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:5px;background:var(--teal2);color:var(--teal)}
+
+.tenmark-framework{margin:0 0 26px}
+.tenmark-framework h2,.tenmark-list-heading h2{font-size:19px;margin:0 0 12px;color:var(--ink)}
+.tenmark-framework h3{font-size:15px;margin:20px 0 9px;color:var(--ink)}
+.tenmark-framework-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tenmark-framework-grid>div,.tenmark-grave-grid>div,.tenmark-data-grid>div{min-width:0;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.tenmark-framework-grid b,.tenmark-grave-grid b,.tenmark-data-grid b{display:block;font-size:13px;color:var(--ink);margin-bottom:5px}
+.tenmark-framework-grid span,.tenmark-grave-grid span,.tenmark-data-grid span{display:block;font-size:12px;line-height:1.6;color:var(--ink2)}
+.tenmark-grave-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tenmark-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.tenmark-final-tip{font-size:12px;line-height:1.6;color:var(--muted);margin:14px 0 0}
+.tenmark-list-heading{margin:28px 0 14px}
+.tenmark-list-heading p{font-size:14px;color:var(--ink2);margin:0}
+.tenmark-study-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 14px;box-shadow:var(--shadow)}
+.tenmark-study-heading{display:flex;align-items:center;gap:13px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tenmark-study-heading .as-number{flex:0 0 42px}
+.tenmark-study-heading h2{font-size:17px;line-height:1.35;margin:0;color:var(--ink)}
+.tenmark-study-heading p{font-size:12px;line-height:1.5;color:var(--ink2);margin:3px 0 0}
+.tenmark-study-heading .tag{margin-left:auto;white-space:nowrap}
+.tenmark-example-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tenmark-example{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.tenmark-example-heading{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:7px}
+.tenmark-example-heading span{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:6px;background:var(--teal2);color:var(--teal)}
 .tenmark-example-heading b{font-size:12px;color:var(--ink)}
-.tenmark-example p{font-size:13px!important;line-height:1.7!important;color:var(--ink2)!important;margin:0!important}
-.tenmark-study-foot{margin-top:12px!important}
-@media(max-width:900px){.tenmark-grave-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tenmark-peel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tenmark-overview{padding:15px}.tenmark-peel-grid,.tenmark-grave-grid,.tenmark-data-grid{grid-template-columns:1fr}.tenmark-example{padding:12px}}
+.tenmark-example p{font-size:13px;line-height:1.7;color:var(--ink2);margin:0}
+@media(max-width:1000px){.tenmark-grave-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tenmark-framework-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.tenmark-grave-grid,.tenmark-data-grid,.tenmark-framework-grid,.tenmark-example-list{grid-template-columns:1fr}.tenmark-study-card{padding:15px}.tenmark-study-heading{align-items:flex-start;flex-wrap:wrap}.tenmark-study-heading .tag{margin-left:55px}}
 </style>
 </head>
 <body>
@@ -1384,9 +1390,9 @@ if(systemThemeQuery){
 }
 initialiseSettings();
 function updateNavigationChrome(){
- const topView=['studies','methods','debates','approaches'].includes(currentView)?'as':currentView;
+ const topView=['studies','methods','debates','approaches','tenmarks'].includes(currentView)?'as':currentView;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===topView));
- document.getElementById('crumb').textContent=({home:'OVERVIEW',as:'AS LEVEL CONTENT',alevel:'A2 LEVEL CONTENT',studies:'CORE STUDIES',methods:'RESEARCH METHODS',debates:'ISSUES & DEBATES',approaches:'APPROACHES'})[currentView]||'OVERVIEW';
+ document.getElementById('crumb').textContent=({home:'OVERVIEW',as:'AS LEVEL CONTENT',alevel:'A2 LEVEL CONTENT',studies:'CORE STUDIES',methods:'RESEARCH METHODS',debates:'ISSUES & DEBATES',approaches:'APPROACHES',tenmarks:'10-MARK EVALUATIONS'})[currentView]||'OVERVIEW';
 }
 function pushRoute(route){
  const nextHash='#'+route;
@@ -1412,7 +1418,7 @@ function restoreRouteFromUrl(){
   else currentView='home';
  }else if(route==='methods'){
   currentView='methods';
- }else if(['home','as','alevel','studies','approaches','debates'].includes(route)){
+ }else if(['home','as','alevel','studies','approaches','debates','tenmarks'].includes(route)){
   currentView=route;
  }else{
   currentView='home';
@@ -1423,7 +1429,7 @@ function restoreRouteFromUrl(){
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
 window.addEventListener('popstate',restoreRouteFromUrl);
 window.addEventListener('hashchange',restoreRouteFromUrl);
-function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,}[currentView]||renderHome)();}
+function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,}[currentView]||renderHome)();}
 function renderHome(){
  const pathways=[
   {id:'bio',symbol:'◉',name:'Biological',desc:'How the brain, body, hormones and evolution may shape behaviour.',sample:'Sleep, dreaming and mindfulness'},
@@ -1503,6 +1509,7 @@ function renderAS(){
  '<button class="as-card" onclick="nav(&quot;studies&quot;)"><span class="as-number">02</span><span class="as-card-label">APPLY IT · 12 STUDIES</span><h3>Core studies</h3><p>Use your research-method knowledge to understand the twelve compulsory studies, from their procedures to findings and evaluation.</p><span class="as-card-link">Open the study library ↗</span></button>'+
  '<button class="as-card" onclick="nav(&quot;approaches&quot;)"><span class="as-number">03</span><span class="as-card-label">THE EXPLANATIONS · 4 APPROACHES</span><h3>Psychological approaches</h3><p>Compare the biological, cognitive, learning and social perspectives, including their main assumptions.</p><span class="as-card-link">Compare the approaches ↗</span></button>'+
  '<button class="as-card" onclick="nav(&quot;debates&quot;)"><span class="as-number">04</span><span class="as-card-label">THE BIG QUESTIONS · 5 DEBATES</span><h3>Issues and debates</h3><p>Consider broader questions and connect them to evidence from the core studies.</p><span class="as-card-link">Explore issues and debates ↗</span></button>'+
+'<button class="as-card" onclick="nav(&quot;tenmarks&quot;)"><span class="as-number">05</span><span class="as-card-label">PAPER 1 · 10-MARK QUESTIONS</span><h3>10-mark evaluations</h3><p>Practise building evidence-based evaluation paragraphs for each of the twelve core studies.</p><span class="as-card-link">Open 10-mark evaluations ↗</span></button>'+
  '</div>'+
  '<div class="as-page-note"><span class="note-mark">↳</span><p><b>Suggested learning sequence</b><br>Begin with research methodology. Once you understand the methods and research decisions, move on to the core studies and identify how each researcher applied them.</p></div>';
 }
@@ -1584,18 +1591,21 @@ perry:[
 {kind:"Limitation",dimension:"Generalisability · sample",text:"All 54 initial participants were male undergraduate students from one university in Haifa. The study therefore did not represent women, people of different ages or those with different educational and cultural backgrounds. These groups may differ in empathy and personal-space preferences, so the findings cannot confidently be applied to the wider population."}
 ]
 };
-function renderTenMarkOverview(){
- return '<section class="tenmark-overview"><div class="tenmark-overview-title"><span class="section-overline">PAPER 1 · EVALUATION</span><h2>How to build a 10-mark answer</h2><p>Use the study-specific model paragraphs inside each study page. Build each paragraph with PEEL, and use GRAVE to choose relevant evaluation points.</p></div>'+
- '<div class="tenmark-peel-grid"><div class="tenmark-step"><b>P · Point</b><span>Name one clear strength or limitation.</span></div><div class="tenmark-step"><b>E · Evidence</b><span>Give a precise detail from this study.</span></div><div class="tenmark-step"><b>E · Explain</b><span>Explain why that detail strengthens or weakens the research.</span></div><div class="tenmark-step"><b>L · Link</b><span>Link the explanation to the study’s findings or conclusion.</span></div></div>'+
- '<div class="tenmark-grave-grid"><div><b>G · Generalisability</b><span>Sample size, composition, gender balance, age, culture and background.</span></div><div><b>R · Reliability</b><span>Standardised tasks, instructions, equipment, measurements and observer agreement.</span></div><div><b>A · Application</b><span>State the finding, who could use it, how, and the likely benefit.</span></div><div><b>V · Validity</b><span>Ecological realism and internal control of participant, situational and confounding variables.</span></div><div><b>E · Ethics</b><span>Name the specific guideline: consent, deception, protection from harm, withdrawal, confidentiality, privacy or debriefing.</span></div></div>'+
- '<div class="tenmark-data-grid"><div><b>Quantitative data</b><span>Strength: numerical results are easier to compare and analyse, with less subjective interpretation. Limitation: numbers may not explain why a participant responded in a particular way.</span></div><div><b>Qualitative data</b><span>Strength: detailed descriptions can explain reasons and experiences. Limitation: interpretation may introduce researcher bias and make comparison harder.</span></div></div>'+
- '<p class="tenmark-final-tip">Use specific study evidence rather than a bare statement such as “the sample was small”. Do not repeat the same feature as both a strength and a weakness. GRAVE is a checklist, not five paragraphs that must all be included.</p></section>';
-}
-function renderTenMarkEvaluation(s){
- const items=tenMarkEvaluation[s.id]||[];
- if(!items.length)return '';
- const cards=items.map(x=>'<article class="tenmark-example"><div class="tenmark-example-heading"><span>'+studySafe(x.kind)+'</span><b>'+studySafe(x.dimension)+'</b></div><p>'+studySafe(x.text)+'</p></article>').join('');
- return '<section class="detail-section tenmark-study-section"><h3>Paper 1 · 10-mark evaluation</h3><p class="tenmark-study-intro">Four model PEEL paragraphs based on this study. Each makes a point, supports it with study evidence, explains why it matters and links back to the quality or relevance of the findings.</p><div class="tenmark-example-list">'+cards+'</div><p class="tenmark-study-foot">Adapt these examples to the exact wording of the question. Select relevant points and use the study’s evidence; do not memorise paragraphs without understanding them.</p></section>';
+
+
+
+
+function renderTenMarks(){
+ const ids=["dement","hassett","holzel","andrade","baron","pozzulo","bandura","fagen","saavedra","milgram","perry","piliavin"];
+ const cards=ids.map((id,i)=>{
+  const s=studies.find(x=>x.id===id);
+  const items=tenMarkEvaluation[id]||[];
+  const paragraphs=items.map(x=>'<article class="tenmark-example"><div class="tenmark-example-heading"><span>'+studySafe(x.kind)+'</span><b>'+studySafe(x.dimension)+'</b></div><p>'+studySafe(x.text)+'</p></article>').join('');
+  return '<section class="tenmark-study-card"><header class="tenmark-study-heading"><span class="as-number">'+String(i+1).padStart(2,'0')+'</span><div><h2>'+studySafe(s.name)+'</h2><p>'+studySafe(s.psych)+'</p></div><span class="tag '+s.approach+'">'+studySafe(approaches[s.approach].name)+'</span></header><div class="tenmark-example-list">'+paragraphs+'</div></section>';
+ }).join('');
+ view.innerHTML='<div class="level-intro"><div><span class="section-overline">AS LEVEL · PAPER 1</span><h1>10-mark evaluations</h1><p>Study-specific evaluation examples for all twelve core studies. Use PEEL to develop each paragraph and GRAVE to select relevant evaluation dimensions.</p></div><div class="level-intro-mark">10<span>MARKS</span></div></div>'+
+ '<section class="tenmark-framework detail-section"><h2>Build a 10-mark paragraph with PEEL</h2><div class="tenmark-framework-grid"><div><b>P · Point</b><span>Identify one clear strength or limitation.</span></div><div><b>E · Evidence</b><span>Give a precise detail from the study.</span></div><div><b>E · Explain</b><span>Explain why the evidence strengthens or weakens the research.</span></div><div><b>L · Link</b><span>Link the point to the findings or conclusion.</span></div></div><h3>Choose evaluation points with GRAVE</h3><div class="tenmark-grave-grid"><div><b>G · Generalisability</b><span>Sample size, composition, age, gender, culture and background.</span></div><div><b>R · Reliability</b><span>Standardised procedures, measurements and observer agreement.</span></div><div><b>A · Application</b><span>Who can use the findings, how, and with what benefit.</span></div><div><b>V · Validity</b><span>Ecological realism and control of confounding variables.</span></div><div><b>E · Ethics</b><span>Consent, deception, protection from harm, withdrawal and debriefing.</span></div></div><div class="tenmark-data-grid"><div><b>Quantitative data</b><span>Numerical results support comparison and analysis, but may not explain participants’ experiences.</span></div><div><b>Qualitative data</b><span>Detailed descriptions can explain experiences, but interpretation may introduce researcher bias.</span></div></div><p class="tenmark-final-tip">Use specific evidence from the named study. GRAVE is a checklist for selecting relevant points, not a requirement to write five separate paragraphs.</p></section>'+
+ '<div class="tenmark-list-heading"><span class="section-overline">STUDY-BY-STUDY PRACTICE</span><h2>Evaluation examples for the 12 core studies</h2><p>Each study includes two strengths and two limitations developed as PEEL-style paragraphs.</p></div>'+cards;
 }
 
 function renderStudies(){
@@ -1611,7 +1621,6 @@ function renderStudies(){
  '<div class="grid study-grid">'+cards+'</div>'+
  (filtered.length===0?'<div class="empty">No study matches that search. Try another name, concept or method.</div>':'')+
  '<div class="library-footnote">Each study page follows the research from its background and aim through its procedure, findings, conclusion, evaluation and ethical considerations.</div>';
- const heading=view.querySelector('.library-heading');if(heading)heading.insertAdjacentHTML('afterend',renderTenMarkOverview());
  const input=document.getElementById('searchInput');
  input.addEventListener('input',e=>{searchTerm=e.target.value;renderStudies();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});
 }
@@ -2008,7 +2017,6 @@ renderStudyDetail = function(){
  studySection('Application to everyday life',s.applications)+
  studySection('Issues and debates',s.debates)+
  studySection('Exam focus',s.exam,'study-exam-focus')+
- renderTenMarkEvaluation(s)+
  '</div></div>';
 };
 restoreRouteFromUrl();
