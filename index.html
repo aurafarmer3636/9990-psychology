@@ -1162,6 +1162,40 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *:before,html[
 .tenmark-list-heading p{font-size:14px;color:var(--ink2);margin:0}
 @media(max-width:1000px){.tenmark-grave-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tenmark-framework-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.tenmark-grave-grid,.tenmark-data-grid,.tenmark-framework-grid,.tenmark-example-list{grid-template-columns:1fr}.tenmark-study-card,.tenmark-framework{padding:15px}.tenmark-study-heading{align-items:flex-start;flex-wrap:wrap}.tenmark-study-heading .tag{margin-left:55px}}
+
+/* Compact overview and independent top-level study resources */
+#view .overview-intro{max-width:980px;margin:clamp(10px,3vh,28px) auto 34px}
+#view .overview-attribution{display:flex;align-items:center;gap:20px;margin:16px 0 25px}
+#view .overview-attribution>div{display:flex;flex-direction:column;gap:3px}
+#view .overview-attribution span{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--muted)}
+#view .overview-attribution strong{font-size:17px;line-height:1.2;font-weight:800;color:var(--ink)}
+#view .overview-credit-person strong{font-size:22px;color:var(--accent-deep)}
+#view .overview-credit-divider{width:1px;height:34px;background:var(--line)}
+#view .overview-title{font:500 clamp(42px,5vw,56px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0;color:var(--ink)}
+#view .overview-prompt{font-size:14px;color:var(--muted);margin:10px 0 0}
+#view .overview-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px;margin:0 auto}
+#view .overview-level-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:225px;padding:27px 29px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s}
+#view .overview-level-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(35,34,48,.07)}
+#view .overview-level-card.overview-level-a2{background:var(--sage-soft);border-color:transparent}
+#view .overview-level-index{font-size:10px;font-weight:850;letter-spacing:.14em;color:var(--accent-deep)}
+#view .overview-level-card h2{font:500 clamp(25px,3vw,32px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:27px 0 8px;color:var(--ink)}
+#view .overview-level-card p{font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:440px}
+#view .overview-level-link{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:22px;font-size:12px;font-weight:800;color:var(--accent-deep)}
+#view .assessment-page-block{margin-top:30px}
+#view .assessment-page-block>h2{font:500 27px Georgia,"Times New Roman",serif;margin:0 0 16px;color:var(--ink)}
+#nav button[data-view="tenmarks"],#nav button[data-view="assessment"]{color:var(--accent-deep)}
+@media(max-width:760px){
+ .sidebar{height:auto!important;min-height:0!important;flex-wrap:wrap!important;gap:7px!important;padding:9px 14px 0!important}
+ .brand{width:100%!important;padding:0!important}
+ .nav{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow-x:auto!important;scrollbar-width:none;padding:0 0 5px!important}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:none!important}
+ #view .overview-intro{margin-top:8px}
+ #view .overview-levels{grid-template-columns:1fr}
+ #view .overview-level-card{min-height:195px;padding:22px}
+ #view .overview-credit-person strong{font-size:20px}
+}
+
 </style>
 </head>
 <body>
@@ -1181,7 +1215,9 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *:before,html[
  <nav class="nav" id="nav" aria-label="Main navigation">
   <button data-view="home" class="active">Overview</button>
   <button data-view="as">AS Level</button>
-  <button data-view="alevel">A2 Level</button>
+  <button data-view="alevel">A Level</button>
+  <button data-view="tenmarks">10-Marker</button>
+  <button data-view="assessment">Assessment</button>
  </nav>
 </header>
 <main class="main">
@@ -1422,9 +1458,9 @@ if(systemThemeQuery){
 }
 initialiseSettings();
 function updateNavigationChrome(){
- const topView=['studies','methods','debates','approaches','tenmarks'].includes(currentView)?'as':currentView;
+ const topView=['studies','methods','debates','approaches'].includes(currentView)?'as':currentView;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===topView));
- document.getElementById('crumb').textContent=({home:'OVERVIEW',as:'AS LEVEL CONTENT',alevel:'A2 LEVEL CONTENT',studies:'CORE STUDIES',methods:'RESEARCH METHODS',debates:'ISSUES & DEBATES',approaches:'APPROACHES',tenmarks:'10-MARK EVALUATIONS'})[currentView]||'OVERVIEW';
+ document.getElementById('crumb').textContent=({home:'OVERVIEW',as:'AS LEVEL CONTENT',alevel:'A LEVEL CONTENT',studies:'CORE STUDIES',methods:'RESEARCH METHODS',debates:'ISSUES & DEBATES',approaches:'APPROACHES',tenmarks:'10-MARK EVALUATIONS',assessment:'ASSESSMENT'})[currentView]||'OVERVIEW';
 }
 function pushRoute(route){
  const nextHash='#'+route;
@@ -1450,7 +1486,7 @@ function restoreRouteFromUrl(){
   else currentView='home';
  }else if(route==='methods'){
   currentView='methods';
- }else if(['home','as','alevel','studies','approaches','debates','tenmarks'].includes(route)){
+ }else if(['home','as','alevel','studies','approaches','debates','tenmarks','assessment'].includes(route)){
   currentView=route;
  }else{
   currentView='home';
@@ -1461,73 +1497,33 @@ function restoreRouteFromUrl(){
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
 window.addEventListener('popstate',restoreRouteFromUrl);
 window.addEventListener('hashchange',restoreRouteFromUrl);
-function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,}[currentView]||renderHome)();}
+function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,assessment:renderAssessment,}[currentView]||renderHome)();}
 function renderHome(){
- const pathways=[
-  {id:'bio',symbol:'◉',name:'Biological',desc:'How the brain, body, hormones and evolution may shape behaviour.',sample:'Sleep, dreaming and mindfulness'},
-  {id:'cognitive',symbol:'◇',name:'Cognitive',desc:'How people notice, process, remember and interpret information.',sample:'Doodling, eye-reading and line-ups'},
-  {id:'learning',symbol:'↗',name:'Learning',desc:'How behaviour develops through experience, conditioning and observation.',sample:'Aggression, elephant learning and phobias'},
-  {id:'social',symbol:'◎',name:'Social',desc:'How other people and social situations influence what we do.',sample:'Obedience, personal space and helping'}
- ];
- const pathwayMarkup=pathways.map(p=>'<button class="approach-tile approach-'+p.id+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="approach-symbol">'+p.symbol+'</span><span class="approach-name">'+p.name+'</span><span class="approach-description">'+p.desc+'</span><span class="approach-examples">'+p.sample+'</span><span class="approach-open">Explore these studies ↗</span></button>').join('');
  view.innerHTML=
- '<div class="landing">'+
-  '<section class="opening-hero">'+
-   '<div class="opening-copy">'+
-    '<div class="opening-kicker">CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</div>'+
-    '<div class="opening-credit">Content by <strong>Huy Duong</strong><span aria-hidden="true">·</span> Designed &amp; built by <strong>ChatGPT</strong></div>'+
-    '<h1>Understand the method. <em>Then explore the research.</em></h1>'+
-    '<p class="opening-lede">Psychologists do not simply collect answers. They design investigations to produce evidence. Start by learning how research works, then use that knowledge to understand the twelve AS core studies.</p>'+
-    '<div class="opening-actions"><button class="action-button action-primary" onclick="nav(&quot;methods&quot;)">Start with research methods <span>↗</span></button><button class="action-button action-secondary" onclick="nav(&quot;as&quot;)">View the learning route <span>→</span></button></div>'+
-    '<a class="opening-syllabus" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus <span>↗</span></a>'+
+ '<div class="landing overview-landing">'+
+  '<section class="overview-intro">'+
+   '<div class="opening-kicker">CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</div>'+
+   '<div class="overview-attribution">'+
+    '<div class="overview-credit-person"><span>CONTENT PROVIDED BY</span><strong>Huy Duong</strong></div>'+
+    '<span class="overview-credit-divider" aria-hidden="true"></span>'+
+    '<div class="overview-credit-maker"><span>DESIGN &amp; DEVELOPMENT</span><strong>ChatGPT</strong></div>'+
    '</div>'+
-   '<div class="opening-visual">'+
-    '<div class="visual-heading"><span>START HERE · RESEARCH METHODS</span><span>LEARNING ROUTE 01</span></div>'+
-    '<div class="visual-question"><span class="visual-label">BEFORE READING A STUDY</span><strong>How do researchers turn a question into reliable evidence?</strong><small>Learn the research decisions before examining the findings.</small></div>'+
-    '<div class="visual-flow">'+
-     '<div class="visual-step"><span class="visual-step-no">01</span><b>Question</b><small>What is being studied?</small></div>'+
-     '<span class="visual-arrow">→</span>'+
-     '<div class="visual-step"><span class="visual-step-no">02</span><b>Method</b><small>How will it be tested?</small></div>'+
-     '<span class="visual-arrow">→</span>'+
-     '<div class="visual-step"><span class="visual-step-no">03</span><b>Evidence</b><small>What will be recorded?</small></div>'+
-    '</div>'+
-    '<div class="visual-note"><span class="visual-note-mark">✳</span><span>Learn the method first. Then ask whether each study used it well.</span></div>'+
-    '<div class="visual-footer"><span>STAGE 01 · RESEARCH METHODOLOGY</span><button onclick="nav(&quot;methods&quot;)">Begin learning ↗</button></div>'+
-    '<div class="visual-orbit visual-orbit-one"></div><div class="visual-orbit visual-orbit-two"></div>'+
-   '</div>'+
+   '<h1 class="overview-title">Psychology</h1>'+
+   '<p class="overview-prompt">Choose a level to explore.</p>'+
   '</section>'+
-  '<div class="fact-strip"><div><strong>13</strong><span>research-method topics to learn first</span></div><div><strong>12</strong><span>core studies to apply them to</span></div><div><strong>4</strong><span>approaches to explain behaviour</span></div></div>'+
-  '<section class="home-section discovery-section">'+
-   '<div class="section-heading"><div><span class="section-overline">THE LEARNING ROUTE</span><h2>Learn the tools before analysing the research.</h2></div><p>Follow the sequence below to build your understanding step by step.</p></div>'+
-   '<div class="entry-grid">'+
-    '<button class="entry-card entry-card-main" onclick="nav(&quot;methods&quot;)"><span class="entry-number">01 / START HERE</span><span class="entry-icon">⌁</span><h3>Learn research methods</h3><p>Understand experiments, observations, self-reports, case studies, variables, sampling and the quality of evidence.</p><span class="entry-link">Start research methodology ↗</span></button>'+
-    '<button class="entry-card" onclick="nav(&quot;studies&quot;)"><span class="entry-number">02 / APPLY IT</span><span class="entry-icon">⌕</span><h3>Study the research</h3><p>Use your method knowledge to understand how each of the twelve core studies was designed and conducted.</p><span class="entry-link">Explore the 12 core studies ↗</span></button>'+
-    '<button class="entry-card" onclick="nav(&quot;approaches&quot;)"><span class="entry-number">03 / EXPLAIN</span><span class="entry-icon">◎</span><h3>Connect the explanations</h3><p>Compare the four approaches and use them to understand different explanations of behaviour.</p><span class="entry-link">Meet the four approaches ↗</span></button>'+
-   '</div>'+
-  '</section>'+
-  '<section class="research-feature">'+
-   '<div class="research-feature-intro"><span class="section-overline">STAGE 01 · LEARN THE PROCESS FIRST</span><h2>How do psychologists design research?</h2><p>Before studying individual investigations, learn how psychologists frame a question, choose a method, collect evidence and evaluate what their results can support.</p><button class="action-button action-light" onclick="nav(&quot;methods&quot;)">Start the research methods section <span>↗</span></button></div>'+
-   '<div class="research-steps">'+
-    '<div class="research-step"><span>01</span><b>Define the question</b><p>Identify the behaviour or psychological process to investigate.</p></div>'+
-    '<div class="research-step"><span>02</span><b>Select the method</b><p>Choose a suitable design, sample and data-collection technique.</p></div>'+
-    '<div class="research-step"><span>03</span><b>Collect the data</b><p>Record observations, responses or measurements systematically.</p></div>'+
-    '<div class="research-step"><span>04</span><b>Evaluate the evidence</b><p>Consider validity, reliability, limitations and ethical issues.</p></div>'+
-   '</div>'+
-  '</section>'+
-  '<section class="home-section approach-section">'+
-   '<div class="section-heading"><div><span class="section-overline">FOUR PERSPECTIVES</span><h2>One subject. Four ways of explaining behaviour.</h2></div><p>After learning how research is conducted, compare the perspectives psychologists use to explain behaviour.</p></div>'+
-   '<div class="approach-grid-home">'+pathwayMarkup+'</div>'+
-  '</section>'+
-  '<section class="home-section featured-study-section">'+
-   '<div class="featured-study-copy"><span class="section-overline">STAGE 02 · AFTER LEARNING THE METHODS</span><h2>Now apply that knowledge to a real study.</h2><p>Dement and Kleitman investigated the relationship between rapid eye movements and dreaming. Their study provides an example of how physiological recordings and participants’ reports can be combined to investigate a psychological question.</p><div class="featured-tags"><span>LABORATORY EXPERIMENT</span><span>EEG / EOG</span><span>SELF-REPORT</span></div><button class="text-action" onclick="openStudy(&quot;dement&quot;)">Read Dement and Kleitman (sleep and dreams) <span>↗</span></button></div>'+
-   '<div class="featured-study-aside"><span class="aside-label">LOOK FOR THESE DETAILS</span><div><b>The aim</b><small>What were the researchers trying to find out?</small></div><div><b>The procedure</b><small>What happened, and what did they record?</small></div><div><b>The evidence</b><small>What did the results actually show?</small></div><div><b>The evaluation</b><small>How strong are the conclusions?</small></div></div>'+
-  '</section>'+
-  '<section class="home-section qualification-section">'+
-   '<div class="section-heading"><div><span class="section-overline">THE QUALIFICATION</span><h2>AS and A2 course content</h2></div><p>Choose a level to explore its content or view the assessment structure.</p></div>'+
-   '<div class="qualification-grid">'+
-    '<section class="qualification-card"><div class="qualification-card-top"><span>AS LEVEL</span><span>01</span></div><h3>Build the foundations.</h3><p>Research methodology first, followed by the twelve core studies, four psychological approaches, and issues and debates.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;as&quot;)">Explore AS content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;as&quot;)" aria-controls="home-as-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-as-assessment" hidden>'+asAssessmentMarkup()+'</div></section>'+
-    '<section class="qualification-card qualification-card-a2"><div class="qualification-card-top"><span>A2 LEVEL</span><span>02</span></div><h3>Continue to specialist study.</h3><p>A separate section for the A2 stage of the qualification.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;alevel&quot;)">Explore A2 content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></section>'+
-   '</div>'+
+  '<section class="overview-levels" aria-label="Course content">'+
+   '<button class="overview-level-card" onclick="nav(&quot;as&quot;)">'+
+    '<span class="overview-level-index">01 · AS LEVEL</span>'+
+    '<h2>AS Level Content</h2>'+
+    '<p>Research methodology, core studies, psychological approaches, and issues and debates.</p>'+
+    '<span class="overview-level-link">Explore AS Level <span aria-hidden="true">↗</span></span>'+
+   '</button>'+
+   '<button class="overview-level-card overview-level-a2" onclick="nav(&quot;alevel&quot;)">'+
+    '<span class="overview-level-index">02 · A LEVEL</span>'+
+    '<h2>A Level Content</h2>'+
+    '<p>This section is reserved for A Level content and is currently empty.</p>'+
+    '<span class="overview-level-link">View A Level section <span aria-hidden="true">↗</span></span>'+
+   '</button>'+
   '</section>'+
   '<footer class="landing-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus ↗</a></footer>'+
  '</div>';
@@ -1542,12 +1538,18 @@ function renderAS(){
  '<button class="as-card" onclick="nav(&quot;studies&quot;)"><span class="as-number">02</span><span class="as-card-label">APPLY IT · 12 STUDIES</span><h3>Core studies</h3><p>Use your research-method knowledge to understand the twelve compulsory studies, from their procedures to findings and evaluation.</p><span class="as-card-link">Open the study library ↗</span></button>'+
  '<button class="as-card" onclick="nav(&quot;approaches&quot;)"><span class="as-number">03</span><span class="as-card-label">THE EXPLANATIONS · 4 APPROACHES</span><h3>Psychological approaches</h3><p>Compare the biological, cognitive, learning and social perspectives, including their main assumptions.</p><span class="as-card-link">Compare the approaches ↗</span></button>'+
  '<button class="as-card" onclick="nav(&quot;debates&quot;)"><span class="as-number">04</span><span class="as-card-label">THE BIG QUESTIONS · 5 DEBATES</span><h3>Issues and debates</h3><p>Consider broader questions and connect them to evidence from the core studies.</p><span class="as-card-link">Explore issues and debates ↗</span></button>'+
-'<button class="as-card" onclick="nav(&quot;tenmarks&quot;)"><span class="as-number">05</span><span class="as-card-label">PAPER 1 · 10-MARK QUESTIONS</span><h3>10-mark evaluations</h3><p>Practise building evidence-based evaluation paragraphs for each of the twelve core studies.</p><span class="as-card-link">Open 10-mark evaluations ↗</span></button>'+
+
  '</div>'+
  '<div class="as-page-note"><span class="note-mark">↳</span><p><b>Suggested learning sequence</b><br>Begin with research methodology. Once you understand the methods and research decisions, move on to the core studies and identify how each researcher applied them.</p></div>';
 }
 function renderALevel(){
- view.innerHTML='<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>A2 Level</h1><p>A separate section for the A2 stage of the qualification.</p></div><div class="level-intro-mark">A2<span>02</span></div></div><section class="level-empty"><span class="section-overline">A2 CONTENT</span><h2>No A2 study content has been added yet.</h2><p>This section is reserved for A2 specialist-option content.</p></section>';
+ view.innerHTML='<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>A Level</h1><p>A separate section reserved for A Level content.</p></div><div class="level-intro-mark">A<span>02</span></div></div><section class="level-empty"><span class="section-overline">A LEVEL CONTENT</span><h2>No A Level content has been added yet.</h2><p>This section is currently empty.</p></section>';
+}
+function renderAssessment(){
+ view.innerHTML=
+ '<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>Assessment</h1><p>Assessment structure for the AS and full A Level qualification.</p></div></div>'+
+ '<section class="assessment-page-block"><h2>AS Level</h2>'+asAssessmentMarkup()+'</section>'+
+ '<section class="assessment-page-block"><h2>A Level</h2>'+a2AssessmentMarkup()+'</section>';
 }
 
 const tenMarkEvaluation={
