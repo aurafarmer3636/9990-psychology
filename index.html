@@ -1527,6 +1527,58 @@ function renderDebates(){view.innerHTML=`<div class="page-title"><div><div class
 function renderGlossary(){const list=glossary.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(searchTerm.toLowerCase()));view.innerHTML=`<div class="page-title"><div><div class="eyebrow">Key terminology</div><h1>Glossary</h1><p>Key definitions for core-study and research-method language.</p></div><div class="search"><input id="searchInput" placeholder="Find a term…" value="${escapeHtml(searchTerm)}"></div></div><div class="glossary-grid">${list.map(x=>`<article class="glossary-item"><b>${x[0]}</b><p>${x[1]}</p></article>`).join('')}</div>${list.length===0?'<div class="empty">No matching term. Try a shorter search.</div>':''}`;document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderGlossary();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function truncate(s,n){return s.length>n?s.slice(0,n-1)+'…':s;}
+Object.assign(studies.find(x=>x.id==="dement"),{
+ sourceStatus:"coursebook-covered",bookPages:"67–74",
+ psych:"Sleep, dreaming, REM and non-REM sleep, circadian and ultradian rhythms",
+ method:"Laboratory experiment (repeated measures); correlational method; interview/self-report",
+ aims:[
+  "Does dream recall differ between rapid eye movement (REM) and quiescent (nREM) stages of sleep?",
+  "Is there a positive correlation between subjective estimates of dream duration and the length of the REM period before waking?",
+  "Are eye-movement patterns related to dream content?"
+ ],
+ sample:"Nine adults took part: seven males and two females. Five participants were studied in detail; results from the remaining four were used to confirm findings from the first five.",
+ procedure:[
+  "Participants slept in a dark, quiet laboratory room. EEG electrodes on the scalp recorded electrical activity in the brain, and EOG electrodes around the eyes recorded eye movements. Recordings were sent to the experimenter in a separate room.",
+  "Participants avoided caffeine-containing drinks and alcohol before the study. They were woken by a doorbell at different points during the night and asked whether they had been dreaming. If they had, they described the dream into a recorder; the experimenter could ask brief follow-up questions.",
+  "For the REM/non-REM comparison, participants were woken after REM or non-REM sleep. The order of awakenings differed between participants: some were selected using a random number table, while others experienced set sequences. One participant was told they would be woken only from REM sleep, although they were sometimes woken from non-REM sleep.",
+  "For dream-duration estimates, participants were woken after different lengths of REM sleep and asked to estimate whether they had been dreaming for five or 15 minutes. The researchers also counted the number of words in each dream narrative.",
+  "For eye-movement patterns, participants were woken after a particular pattern had continued for more than a minute and asked to report the dream. The researchers compared the direction and pattern of recorded eye movements with reported dream content."
+ ],
+ results:[
+  "Dream recall followed 152 of 191 REM awakenings (79.6%). No dream was recalled after 149 of 160 non-REM awakenings (93.1%).",
+  "In 17 non-REM awakenings occurring within eight minutes of the end of a REM period, dreams were recalled on 29% of occasions. After longer intervals, recall was much less frequent.",
+  "Participants’ estimates of dream duration were accurate on 88% of five-minute estimates and 78% of 15-minute estimates. Correlations between REM-period duration and the number of words in dream narratives were positive and significant for each participant, ranging from r = 0.40 to r = 0.71.",
+  "Some eye-movement patterns corresponded with reported dream content. Vertical movements were associated with dreams involving looking up and down, such as climbing a ladder; horizontal movements were associated with horizontal activity."
+ ],
+ conclusion:"Dream reports were much more likely after REM than non-REM awakenings. Estimates of dream duration were related to REM-period length, and some eye-movement patterns corresponded with reported dream content.",
+ strengths:["EEG and EOG provided physiological records of brain activity and eye movements, rather than relying only on participants’ descriptions.","The laboratory setting allowed control over the room, waking signal and timing of questions.","Dream content was operationalised as a report of a dream and compared with recorded eye movements.","Both quantitative and qualitative data were collected."],
+ limitations:["The sample was small (nine participants), so findings may not represent the wider population. Participants were volunteers who agreed to sleep in a laboratory.","Sleeping in a laboratory with electrodes attached and being woken by a doorbell is unlike ordinary sleep, reducing ecological validity.","Dream narratives are self-reports. Their length and detail may reflect how expressive a participant is as well as the dream itself.","Participants differed in their ability to remember and describe dreams."],
+ ethics:"One participant was misled about the stage of sleep from which they would be woken. This involved deception and meant that fully informed consent about this part of the procedure was not obtained. Repeatedly waking participants also meant possible discomfort and sleep disruption."
+});
+Object.assign(studies.find(x=>x.id==="hassett"),{
+ sourceStatus:"coursebook-covered",bookPages:"75–80",
+ psych:"Sex differences, socialisation, play and the role of hormones",
+ method:"Field experiment; controlled observation; behavioural checklist; correlational analysis; comparison with separate child data",
+ aim:"To investigate whether toy preferences in monkeys resemble those in children, in order to test whether sex differences in toy choice are biologically determined by sex.",
+ sample:"The researchers initially observed 21 male and 61 female rhesus monkeys from a larger group of 135 at the Yerkes primate research station in the USA. Fourteen adults who had received hormone treatments and 39 young infants whose birth dates could not be reliably identified were excluded. Animals with fewer than five total recorded interactions were also excluded from the main analyses, leaving 11 males and 23 females.",
+ procedure:[
+  "The researchers observed rhesus monkeys interacting with two categories of toys. Wheeled toys were grouped as stereotypically masculine toys; plush toys were grouped as stereotypically feminine toys. The classification was based on the toys’ physical properties.",
+  "Groups of seven monkeys were observed for 25 minutes. One wheeled toy and one plush toy were placed in the outdoor enclosure, 10 metres apart. The side on which each toy type was placed was changed between trials. Video cameras recorded interactions.",
+  "Two observers coded the recordings using a behavioural checklist. They recorded the frequency and duration of defined behaviours, such as holding, touching, carrying, sniffing, manipulating or destroying a toy. The observers worked towards a consensus when coding.",
+  "The researchers considered the monkeys’ age and social rank and compared the monkey findings with data on children obtained from a separate study. Children were not participants in the Hassett study."
+ ],
+ results:[
+  "Male monkeys showed a higher frequency of interaction with wheeled toys than with plush toys. Female monkeys interacted with the two toy types more similarly; their preferences were more variable.",
+  "For males, the mean frequency of interactions was 9.77 for wheeled toys and 2.06 for plush toys. For females, the corresponding means were 6.96 and 7.97.",
+  "The mean duration of interaction was 4.76 minutes for males with wheeled toys and 0.53 minutes with plush toys. Females spent 1.27 minutes with wheeled toys and 1.49 minutes with plush toys.",
+  "Among individual monkeys, 73% of males preferred wheeled toys, 9% preferred plush toys and 18% showed no significant preference. Among females, 39% preferred wheeled toys, 30% preferred plush toys and 30% showed no significant preference."
+ ],
+ conclusion:"Male rhesus monkeys showed a clear preference for wheeled toys, while female monkeys’ preferences were more varied. The researchers argued that the similarity between the monkey pattern and the pattern reported in children supports a biological contribution to toy preferences. The study does not show that socialisation has no effect on children’s preferences.",
+ strengths:["Using rhesus monkeys allowed the researchers to examine toy preferences in a species that does not experience the same human gender socialisation as children.","The researchers considered possible confounding variables, including age and social rank.","Observation was structured with a behavioural checklist. Video recordings allowed observers to review behaviour and compare their coding.","Toy positions were changed between trials, reducing the possibility that a side preference explained the pattern."],
+ limitations:["The comparison data for children came from a separate study. The two studies did not use identical participants, toys or measures, so the comparison is not a direct controlled comparison.","The monkeys were observed in groups, whereas the children in the comparison study were assessed individually. Group behaviour could affect interactions with toys.","Categorising toys as masculine or feminine applies human cultural classifications to objects used with monkeys.","The final analysed sample was smaller than the initial observed group, and findings may not generalise to all rhesus monkeys or children."],
+ ethics:"The study used captive rhesus monkeys housed in family groups with access to indoor and outdoor enclosures, food and water. Researchers observed interactions with toys using cameras. Animal welfare still requires consideration, including possible stress, housing, social needs and whether the research benefits justify the use of animals."
+});
+
 restoreRouteFromUrl();
 </script>
 </body>
