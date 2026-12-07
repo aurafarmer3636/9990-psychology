@@ -1077,6 +1077,12 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *:before,html[
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
+<style id="coursebook-source-status">
+.study-source-status{display:block;margin-top:7px;font-size:8px;line-height:1.4;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.source-not-available{border-left:4px solid var(--accent)!important;background:var(--panel)}
+.source-not-available h3{color:var(--accent-deep)!important}
+.source-not-available p{line-height:1.8!important}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1465,7 +1471,7 @@ function renderStudies(){
  const filtered=studies.filter(s=>(activeApproach==='all'||s.approach===activeApproach)&&(`${s.name} ${s.short} ${s.psych} ${s.method}`.toLowerCase().includes(searchTerm.toLowerCase())));
  const cards=filtered.map(s=>{
   const n=String(studies.indexOf(s)+1).padStart(2,'0');
-  return '<button class="study-card" onclick="openStudy(&quot;'+s.id+'&quot;)"><div class="study-card-top"><span class="tag '+s.approach+'">'+approaches[s.approach].name+'</span><span class="study-year">'+s.year+'</span></div><span class="study-index">STUDY '+n+'</span><h3>'+s.name+'</h3><p class="study-summary">'+s.psych+'</p><div class="study-method"><span>RESEARCH DESIGN</span><b>'+s.method+'</b></div><span class="study-card-link">Read the study <span>↗</span></span></button>';
+  return '<button class="study-card" onclick="openStudy(&quot;'+s.id+'&quot;)"><div class="study-card-top"><span class="tag '+s.approach+'">'+approaches[s.approach].name+'</span><span class="study-year">'+s.year+'</span></div><span class="study-index">STUDY '+n+'</span><span class="study-source-status">'+(s.sourceStatus==="not-in-upload"?"TEXTBOOK PAGES NOT UPLOADED":s.sourceStatus==="coursebook-partial"?"PARTIAL TEXTBOOK EXTRACT":"COURSEBOOK SECTION AVAILABLE")+'</span><h3>'+s.name+'</h3><p class="study-summary">'+s.psych+'</p><div class="study-method"><span>RESEARCH DESIGN</span><b>'+s.method+'</b></div><span class="study-card-link">Read the study <span>↗</span></span></button>';
  }).join('');
  view.innerHTML=
  '<div class="library-heading"><div><span class="section-overline">THE AS CORE STUDIES</span><h1>12 studies. 12 research questions.</h1><p>Explore the research behind the findings: what psychologists wanted to discover, how they investigated it, and how the evidence should be evaluated.</p></div><div class="library-count"><b>12</b><span>CORE STUDIES</span></div></div>'+
@@ -1750,6 +1756,47 @@ for(const [id,v] of Object.entries(syllabusOnly)){
  ["results","strengths","limitations","debates"].forEach(k=>t[k]=[]);
 }
 
+
+Object.assign(studies.find(x=>x.id==="dement"),{background:"Aserinsky and Kleitman’s earlier EEG research found that participants woken from rapid eye movement (REM) sleep were more likely to report vivid dreams than those woken from other sleep stages. Dement and Kleitman extended this work by investigating whether dream recall, estimated dream duration and dream content were related to REM sleep and eye movements."});
+Object.assign(studies.find(x=>x.id==="hassett"),{background:"Research with children cannot easily separate biological influences on toy preferences from gendered socialisation, because children have already experienced social expectations about play. By observing rhesus monkeys, the researchers investigated whether sex differences in toy interaction could also be found in a species that does not experience human gender socialisation."});
+Object.assign(studies.find(x=>x.id==="holzel"),{background:"Earlier research into mindfulness often compared people who already meditated with people who did not. Such comparisons could not establish whether differences in brain structure existed before meditation began. Hölzel et al. used MRI scans before and after an eight-week mindfulness course, with a waiting-list comparison group, to investigate change over time."});
+Object.assign(studies.find(x=>x.id==="andrade"),{background:"Doodling is often treated as a distraction from a primary task, and divided-attention theory suggests that doing a second task can reduce performance. Andrade considered whether simple doodling might instead help maintain attention and reduce daydreaming during a monotonous listening task, thereby improving recall."});
+Object.assign(studies.find(x=>x.id==="baron"),{background:"Theory of mind is the ability to understand that other people have their own thoughts, beliefs, feelings and desires. The original Reading the Mind in the Eyes test had practical weaknesses, including too few response options, a ceiling effect and the use of basic emotions. The revised test was designed to assess mental-state recognition in adults, including adults with Asperger syndrome or high-functioning autism."});
+Object.assign(studies.find(x=>x.id==="pozzulo"),{background:"Eyewitness information can be affected by post-event information and the way questions are asked. A line-up asks a witness to identify a suspect from a group of people or photographs, even when the culprit may not be present. Pozzulo et al. investigated whether children and adults differed in identifying targets and rejecting target-absent line-ups, and whether the type of target mattered."});
+
+const methodStudyLinksCoursebook={
+ experiments:[
+  ["Dement and Kleitman","A laboratory sleep setting was used to control the room, waking signal and timing of dream reports."],
+  ["Andrade","Participants were assigned to doodling and control conditions; recall was measured after a standardised recorded message."],
+  ["Bandura et al.","Children observed different model conditions before their later behaviour was recorded in a controlled setting."],
+  ["Baron-Cohen et al.","Diagnostic group was a pre-existing participant characteristic, so the group comparison was quasi-experimental rather than random allocation."]
+ ],
+ selfreports:[
+  ["Dement and Kleitman","Participants described their dreams after being woken; these verbal reports were compared with EEG and EOG records."],
+  ["Hölzel et al.","The Five Facet Mindfulness Questionnaire (FFMQ) was completed before and after the mindfulness course."],
+  ["Baron-Cohen et al.","The Autism Spectrum Quotient (AQ) was used alongside the Eyes Test."]
+ ],
+ observations:[
+  ["Hassett et al.","Monkeys’ interactions with wheeled and plush toys were recorded on video and coded using a behavioural checklist."],
+  ["Bandura et al.","Children’s behaviour was recorded in five-second intervals using defined categories; a second observer rated a proportion of the children."],
+  ["Fagen et al. (partial extract)","Elephant training progress was recorded using a structured behavioural checklist. The uploaded pages do not contain the full study."]
+ ],
+ correlations:[
+  ["Dement and Kleitman","The relationship between REM-period duration and the number of words in dream reports was examined; reported correlations ranged from r = 0.40 to r = 0.71."],
+  ["Baron-Cohen et al.","Eyes Test and AQ scores were negatively correlated (r = −0.53). This relationship does not establish that one variable causes the other."]
+ ],
+ longitudinal:[
+  ["Hölzel et al.","Participants completed MRI scans before and after an eight-week mindfulness course; a waiting-list group provided a comparison over a similar period."]
+ ],
+ casestudies:[
+  ["Saavedra and Silverman","The 2027 AS core-study list identifies this as a case study. Its detailed textbook pages are not included in the uploaded extract."]
+ ]
+};
+for(const methodIdCoursebook of Object.keys(methodStudyLinksCoursebook)){
+ const methodCoursebook=methods.find(x=>x.id===methodIdCoursebook);
+ if(methodCoursebook)methodCoursebook.sections.push(["Connections to the AS core studies",methodStudyLinksCoursebook[methodIdCoursebook]]);
+}
+
 renderStudyDetail = function(){
  const s=studies.find(x=>x.id===activeStudy);if(!s)return;
  const a=approaches[s.approach];
@@ -1766,7 +1813,7 @@ renderStudyDetail = function(){
  '<div class="detail-header"><div class="study-meta"><span class="tag '+s.approach+'">'+a.name+' approach</span><span class="page-ref">'+s.year+'</span></div><h1>'+s.name+'</h1><p>'+s.psych+'. <b>Research method:</b> '+s.method+'.</p></div>'+
  (partial?'<section class="detail-section source-not-available"><h3>Incomplete textbook extract</h3><p>The uploaded coursebook ends on printed page 136, during this study’s results. Only information visible in the uploaded pages is included below. The remaining results, conclusion, evaluation and ethical discussion have not been added.</p></section>':'')+
  '<div class="detail-grid"><div class="detail-col">'+
- (s.background?'<section class="detail-section"><h3>Background</h3>'+block(s.background)+'</section>':'')+
+ (s.background||studyBackgrounds[s.id]?'<section class="detail-section"><h3>Background</h3>'+block(s.background||studyBackgrounds[s.id])+'</section>':'')+
  '<section class="detail-section"><h3>Aim'+(Array.isArray(aims)?'s':'')+'</h3>'+block(aims)+'</section>'+
  (s.hypotheses&&s.hypotheses.length?'<section class="detail-section"><h3>Hypotheses / predictions</h3>'+block(s.hypotheses)+'</section>':'')+
  '<section class="detail-section"><h3>Method, design and procedure</h3>'+block(s.procedure)+'<div class="subhead">Sample</div>'+block(s.sample)+'</section>'+
