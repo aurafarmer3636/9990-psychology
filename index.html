@@ -722,6 +722,9 @@ button{cursor:pointer}
 .opening-credit{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 -5px;font-size:12px;line-height:1.5;color:var(--muted)}
 .opening-credit strong{color:var(--ink);font-weight:800}
 .opening-credit strong:first-of-type{font-size:16px;color:var(--accent-deep)}
+.development-notice{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:11px 15px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px;line-height:1.6}
+.development-notice strong{color:var(--ink);font-size:11px;white-space:nowrap}
+@media(max-width:560px){.development-notice{display:block}.development-notice strong{display:block;margin-bottom:2px}}
 
 .landing-footer a{color:var(--accent-deep);text-decoration:none;letter-spacing:0}
 .landing-footer a:hover{text-decoration:underline}
@@ -1541,6 +1544,7 @@ function renderHome(){
  const pathwayMarkup=pathways.map(p=>'<button class="approach-tile approach-'+p.id+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="approach-symbol">'+p.symbol+'</span><span class="approach-name">'+p.name+'</span><span class="approach-description">'+p.desc+'</span><span class="approach-examples">'+p.sample+'</span><span class="approach-open">Explore these studies ↗</span></button>').join('');
  view.innerHTML=
  '<div class="landing">'+
+  '<div class="development-notice"><strong>Website under development</strong><span>Bugs may occur, and some content may be incomplete or inaccurate. Please verify information while the site is being reviewed.</span></div>'+
   '<section class="opening-hero">'+
    '<div class="opening-copy">'+
     '<div class="opening-kicker">CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</div>'+
