@@ -719,12 +719,12 @@ button{cursor:pointer}
 .level-assessment .assessment-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .level-assessment .assessment-summary>div{background:var(--paper);border-color:var(--line);padding:10px}
 .landing-footer{display:flex;justify-content:space-between;gap:18px;padding-top:19px;border-top:1px solid var(--line);margin-top:64px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.11em}
-.opening-credit{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 -5px;font-size:12px;line-height:1.5;color:var(--muted)}
-.opening-credit strong{color:var(--ink);font-weight:800}
-.opening-credit strong:first-of-type{font-size:16px;color:var(--accent-deep)}
-.development-notice{display:flex;align-items:center;gap:10px;margin:0 0 18px;padding:11px 15px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px;line-height:1.6}
-.development-notice strong{color:var(--ink);font-size:11px;white-space:nowrap}
-@media(max-width:560px){.development-notice{display:block}.development-notice strong{display:block;margin-bottom:2px}}
+.opening-credit{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:13px 0 -4px;font-size:15px;line-height:1.6;color:var(--muted)}
+.opening-credit strong{color:var(--ink);font-weight:850;font-size:19px}
+.opening-credit strong:first-of-type{font-size:21px;color:var(--accent-deep)}
+.development-notice{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding:13px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;background:var(--panel);color:var(--muted);font-size:12px;line-height:1.65}
+.development-notice strong{color:var(--ink);font-size:12px;white-space:nowrap;font-weight:800}
+@media(max-width:560px){.development-notice{display:block}.development-notice strong{display:block;margin-bottom:3px}.opening-credit{font-size:13px;gap:7px}.opening-credit strong,.opening-credit strong:first-of-type{font-size:17px}}
 
 .landing-footer a{color:var(--accent-deep);text-decoration:none;letter-spacing:0}
 .landing-footer a:hover{text-decoration:underline}
@@ -1544,11 +1544,11 @@ function renderHome(){
  const pathwayMarkup=pathways.map(p=>'<button class="approach-tile approach-'+p.id+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="approach-symbol">'+p.symbol+'</span><span class="approach-name">'+p.name+'</span><span class="approach-description">'+p.desc+'</span><span class="approach-examples">'+p.sample+'</span><span class="approach-open">Explore these studies ↗</span></button>').join('');
  view.innerHTML=
  '<div class="landing">'+
-  '<div class="development-notice"><strong>Website under development</strong><span>Bugs may occur, and some content may be incomplete or inaccurate. Please verify information while the site is being reviewed.</span></div>'+
+  '<div class="development-notice"><strong>Development notice</strong><span>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</span></div>'+
   '<section class="opening-hero">'+
    '<div class="opening-copy">'+
-    '<div class="opening-kicker">CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</div>'+
-    '<div class="opening-credit">Content by <strong>Huy Duong</strong><span aria-hidden="true">·</span> Designed &amp; built by <strong>ChatGPT</strong></div>'+
+    ''+
+    '<div class="opening-credit">Content provided by <strong>Huy Duong</strong><span aria-hidden="true">·</span> Designed &amp; developed by <strong>ChatGPT</strong></div>'+
     '<h1>Psychology</h1>'+
     '<p class="opening-lede">Psychologists do not simply collect answers. They design investigations to produce evidence. Start by learning how research works, then use that knowledge to understand the twelve AS core studies.</p>'+
     '<div class="opening-actions"><button class="action-button action-primary" onclick="nav(&quot;methods&quot;)">Start with research methods <span>↗</span></button><button class="action-button action-secondary" onclick="nav(&quot;as&quot;)">View the learning route <span>→</span></button></div>'+
