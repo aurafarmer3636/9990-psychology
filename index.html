@@ -1481,6 +1481,11 @@ html[data-theme="dark"] .settings-open{background:var(--panel)!important;color:v
   .visual-question strong{font-size:20px!important}
   .visual-flow{grid-template-columns:minmax(0,1fr) 7px minmax(0,1fr) 7px minmax(0,1fr)!important}
 }
+/* Preserve the existing Settings content-width control. */
+html[data-content-width="narrow"] .content{max-width:1060px!important}
+html[data-content-width="standard"] .content{max-width:1240px!important}
+html[data-content-width="wide"] .content{max-width:1480px!important}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
