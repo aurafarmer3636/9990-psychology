@@ -1508,6 +1508,40 @@ html[data-content-width="wide"] .content{max-width:1480px!important}
 </style>
 
 
+<style id="compact-layout-fix">
+/* Compact layout corrections: remove oversized section gaps and keep content aligned. */
+.content{padding:18px 26px 30px!important;max-width:1240px!important}
+#view .landing{gap:0!important}
+#view .development-notice{margin:0 0 12px!important;padding:9px 12px!important}
+#view .opening-hero{margin:0!important;gap:18px!important}
+#view .opening-credit{margin:0 0 10px!important}
+#view .opening-level-links{margin-top:10px!important;gap:8px!important}
+#view .opening-level-choice{min-height:92px!important;padding:11px!important}
+#view .opening-syllabus{margin-top:10px!important}
+#view .fact-strip{margin:14px 0!important}
+#view .home-section{margin:18px 0!important;padding:0!important}
+#view .section-heading{margin:0 0 10px!important}
+#view .landing-footer{margin-top:20px!important;padding-top:10px!important}
+#view .assessment-toggle{margin-top:5px!important;padding:7px 10px!important}
+.assessment-page{max-width:1080px;margin:0 auto}
+.assessment-page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px}
+.assessment-page-heading h1{font:500 30px/1.1 Georgia,'Times New Roman',serif;margin:4px 0 0;color:var(--ink)}
+.assessment-back{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700}
+.assessment-level-tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);margin:0 0 14px;padding-bottom:9px}
+.assessment-level-tabs button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:8px 12px;font-size:11px;font-weight:750}
+.assessment-level-tabs button.active{background:var(--accent-strong);border-color:var(--accent-strong);color:white}
+.assessment-page-content>.home-assessment-title{display:none}
+.assessment-page-content>.sub{margin:0 0 12px!important}
+.assessment-page-content .assessment-summary{margin:10px 0 12px!important;gap:8px!important}
+.assessment-page-content .assessment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+.assessment-page-content .method-block{padding:14px!important}
+.assessment-page-content .method-block h2{font-size:16px!important;margin:6px 0!important}
+.assessment-page-content .method-block h4{margin:11px 0 5px!important}
+.assessment-page-content .assessment-section{margin-top:10px!important}
+.assessment-page-content .ao-grid{gap:8px!important}
+.assessment-page-content .footer-note{margin-top:12px!important;padding-top:8px!important}
+@media(max-width:760px){.content{padding:14px 14px 24px!important}.assessment-page-content .assessment-grid{grid-template-columns:1fr}.assessment-level-tabs{flex-wrap:wrap}.assessment-page-heading h1{font-size:26px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1771,7 +1805,7 @@ initialiseSettings();
 function updateNavigationChrome(){
  const topView=['studies','methods','debates','approaches'].includes(currentView)?'as':currentView;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===topView));
- document.getElementById('crumb').textContent=({home:'OVERVIEW',as:'AS LEVEL CONTENT',alevel:'A LEVEL CONTENT',studies:'CORE STUDIES',methods:'RESEARCH METHODS',debates:'ISSUES & DEBATES',approaches:'APPROACHES',tenmarks:'10-MARK EVALUATIONS'})[currentView]||'OVERVIEW';
+ document.getElementById('crumb').textContent=({home:'OVERVIEW',as:'AS LEVEL CONTENT',alevel:'A LEVEL CONTENT',studies:'CORE STUDIES',methods:'RESEARCH METHODS',debates:'ISSUES & DEBATES',approaches:'APPROACHES',tenmarks:'10-MARK EVALUATIONS',assessment:'ASSESSMENT'})[currentView]||'OVERVIEW';
 }
 function pushRoute(route){
  const nextHash='#'+route;
@@ -1797,7 +1831,7 @@ function restoreRouteFromUrl(){
   else currentView='home';
  }else if(route==='methods'){
   currentView='methods';
- }else if(['home','as','alevel','studies','approaches','debates','tenmarks'].includes(route)){
+ }else if(['home','as','alevel','studies','approaches','debates','tenmarks','assessment'].includes(route)){
   currentView=route;
  }else{
   currentView='home';
@@ -1808,7 +1842,7 @@ function restoreRouteFromUrl(){
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
 window.addEventListener('popstate',restoreRouteFromUrl);
 window.addEventListener('hashchange',restoreRouteFromUrl);
-function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,}[currentView]||renderHome)();}
+function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,assessment:renderAssessment,}[currentView]||renderHome)();}
 function renderHome(){
  const pathways=[
   {id:'bio',symbol:'◉',name:'Biological',desc:'How the brain, body, hormones and evolution may shape behaviour.',sample:'Sleep, dreaming and mindfulness'},
@@ -1824,8 +1858,8 @@ function renderHome(){
    '<div class="opening-copy">'+
     '<div class="opening-credit">Content provided by <strong>Huy Duong</strong><span aria-hidden="true">·</span> Designed &amp; developed by <strong>ChatGPT</strong></div>'+
     '<div class="opening-level-links">'+
-     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;as&quot;)"><span class="level-choice-mark">AS</span><span class="level-choice-copy"><strong>AS Level Content</strong><small>Research methods, core studies, approaches, and issues and debates.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;as&quot;)" aria-controls="home-as-assessment" aria-expanded="false">View AS assessment +</button><div class="level-assessment" id="home-as-assessment" hidden>'+asAssessmentMarkup()+'</div></div>'+
-     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;alevel&quot;)"><span class="level-choice-mark">A2</span><span class="level-choice-copy"><strong>A2 Level Content</strong><small>A separate section for A2 topics and study materials.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View A2 assessment +</button><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></div>'+
+     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;as&quot;)"><span class="level-choice-mark">AS</span><span class="level-choice-copy"><strong>AS Level Content</strong><small>Research methods, core studies, approaches, and issues and debates.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="openAssessment(&quot;as&quot;)">View AS assessment ↗</button></div>'+
+     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;alevel&quot;)"><span class="level-choice-mark">A2</span><span class="level-choice-copy"><strong>A2 Level Content</strong><small>A separate section for A2 topics and study materials.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="openAssessment(&quot;a2&quot;)">View A2 assessment ↗</button></div>'+
     '</div>'+
     '<a class="opening-syllabus" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus <span>↗</span></a>'+
    '</div>'+
@@ -1874,7 +1908,9 @@ function renderHome(){
  '</div>';
 }
 function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
-function toggleHomeAssessment(level){const panel=document.getElementById('home-'+level+'-assessment');const button=document.querySelector('[aria-controls="home-'+level+'-assessment"]');if(!panel||!button)return;const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Hide assessment −':'View assessment +';}
+let assessmentLevel='as';
+function openAssessment(level){assessmentLevel=level;nav('assessment');}
+function renderAssessment(){view.innerHTML='<div class="assessment-page"><div class="assessment-page-heading"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>Assessment</h1></div><button class="assessment-back" onclick="nav(\'home\')">← Overview</button></div><div class="assessment-level-tabs"><button class="'+(assessmentLevel==='as'?'active':'')+'" onclick="assessmentLevel=\'as\';renderAssessment()">AS assessment · Papers 1–2</button><button class="'+(assessmentLevel==='a2'?'active':'')+'" onclick="assessmentLevel=\'a2\';renderAssessment()">A2 assessment · Papers 3–4</button></div><div class="assessment-page-content">'+(assessmentLevel==='as'?asAssessmentMarkup():a2AssessmentMarkup())+'</div></div>';}
 function renderAS(){
  view.innerHTML=
  '<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>AS Level</h1><p>Learn the research process first. Then apply it to the twelve core studies, the four approaches and the wider issues in psychology.</p></div><div class="level-intro-mark">AS<span>01</span></div></div>'+
