@@ -1051,9 +1051,9 @@ button{cursor:pointer}
 .development-notice strong{flex:none;color:var(--ink)!important;font-size:13px!important;font-weight:800}
 .opening-hero{
   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  align-items:stretch!important;gap:28px!important;padding:6px 0 20px!important;
+  align-items:start!important;gap:28px!important;padding:6px 0 20px!important;
 }
-.opening-copy{display:flex;flex-direction:column;justify-content:center;max-width:none!important;min-width:0}
+.opening-copy{display:flex;flex-direction:column;justify-content:flex-start!important;align-items:stretch;max-width:none!important;min-width:0}
 .opening-credit{
   display:flex;align-items:center;flex-wrap:wrap;gap:8px;
   margin:0 0 17px!important;color:var(--muted)!important;
@@ -1105,8 +1105,8 @@ button{cursor:pointer}
 }
 .opening-syllabus:hover{color:var(--accent-deep)!important;border-color:var(--accent)!important}
 .opening-visual{
-  min-width:0!important;min-height:350px!important;height:100%!important;
-  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  min-width:0!important;min-height:350px!important;height:auto!important;align-self:start!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
   padding:22px!important;border-radius:16px!important;
   background:#293b43!important;color:#f2f3ed!important;
   box-shadow:0 10px 26px rgba(32,49,56,.12)!important;
@@ -1488,6 +1488,22 @@ html[data-content-width="wide"] .content{max-width:1480px!important}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* Expanded assessment uses a full-width reading flow; the visual never stretches. */
+.opening-hero:has(.level-assessment:not([hidden])){
+  grid-template-columns:minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:24px!important;
+}
+.opening-hero:has(.level-assessment:not([hidden])) .opening-copy{
+  width:100%!important;max-width:none!important;
+}
+.opening-hero:has(.level-assessment:not([hidden])) .opening-level-links{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.opening-hero:has(.level-assessment:not([hidden])) .opening-visual{
+  width:100%!important;min-height:300px!important;margin-top:0!important;
 }
 </style>
 
