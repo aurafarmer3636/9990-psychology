@@ -1237,6 +1237,52 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *:before,html[
 
 
 
+
+<style id="header-home-level-choices">
+/* Header wording and responsive layout */
+.brand-copy{display:grid!important;gap:4px!important;line-height:1.12!important;min-width:0!important}
+.brand-copy span{display:block!important;font-size:11px!important;letter-spacing:.02em!important;font-weight:750!important;color:var(--ink-soft)!important;white-space:nowrap!important}
+.brand-copy b{display:block!important;font-family:Georgia,"Times New Roman",serif!important;font-size:18px!important;letter-spacing:-.02em!important;color:var(--ink)!important;white-space:nowrap!important}
+
+/* High-contrast, theme-aware level choices */
+.opening-level-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:27px}
+.opening-level-item{min-width:0}
+.opening-level-choice{width:100%;min-height:126px;display:grid;grid-template-columns:40px minmax(0,1fr) 15px;align-items:center;gap:10px;padding:15px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-align:left;transition:transform .18s,border-color .18s,background .18s}
+.opening-level-choice:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--paper)}
+.level-choice-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:var(--sage-soft);color:var(--accent-deep);font-size:12px;font-weight:850;letter-spacing:.03em}
+.level-choice-copy{display:block;min-width:0}
+.level-choice-copy strong{display:block;font:500 18px/1.2 Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:-.02em}
+.level-choice-copy small{display:block;margin-top:7px;color:var(--ink-soft);font-size:11px;line-height:1.5}
+.level-choice-arrow{align-self:start;margin-top:2px;color:var(--accent-deep);font-size:15px;font-weight:800}
+.opening-level-item .assessment-toggle{margin-top:7px;font-size:11px!important;color:var(--ink)!important}
+.opening-level-item .level-assessment{margin-top:12px;padding-top:12px}
+.opening-syllabus{margin-top:18px}
+
+/* Keep both header lines and navigation readable on tablets and phones. */
+@media(max-width:920px){
+ .sidebar{height:auto!important;min-height:100px!important;padding:10px 20px 7px!important;gap:8px 14px!important;flex-wrap:wrap!important;align-items:center!important}
+ .brand{max-width:calc(100% - 118px)!important;min-width:0!important;gap:9px!important}
+ .brand-copy span{font-size:10px!important;white-space:normal!important}
+ .brand-copy b{font-size:16px!important}
+ .nav{order:3!important;flex:1 0 100%!important;width:100%!important;margin:0!important;justify-content:center!important;gap:5px!important}
+ .nav button{font-size:10px!important;padding:7px 12px!important}
+ .topbar{top:-85px!important;right:18px!important;height:42px!important}
+}
+@media(max-width:560px){
+ .sidebar{min-height:96px!important;padding:8px 12px 6px!important;gap:5px 9px!important}
+ .brand{max-width:calc(100% - 108px)!important;gap:7px!important}
+ .brand-mark{width:35px!important;height:35px!important}
+ .brand-copy span{font-size:8px!important;letter-spacing:0!important}
+ .brand-copy b{font-size:15px!important}
+ .nav{gap:1px!important;justify-content:space-between!important}
+ .nav button{font-size:9px!important;padding:7px 5px!important}
+ .topbar{top:-81px!important;right:10px!important}
+ .opening-level-links{grid-template-columns:1fr;gap:8px;margin-top:22px}
+ .opening-level-choice{min-height:90px}
+ .opening-level-item .assessment-toggle{margin-top:5px}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -1250,7 +1296,7 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *:before,html[
    <path d="M8 45c9-6 17-4 24 2 7-6 15-8 24-2v9c-9-5-17-4-24 2-7-6-15-7-24-2z" fill="#e7e8d9" stroke="#8589b0" stroke-width="2" stroke-linejoin="round"/>
    <path d="M32 47v9" stroke="#8589b0" stroke-width="1.8"/>
   </svg></span>
-  <span class="brand-copy"><span>CAMBRIDGE INTERNATIONAL</span><b>9990 · AS / A LEVEL</b></span>
+  <span class="brand-copy"><span>Cambridge International AS &amp; A Level</span><b>9990 Psychology</b></span>
  </a>
  <nav class="nav" id="nav" aria-label="Main navigation">
   <button data-view="home" class="active">Overview</button>
@@ -1550,11 +1596,11 @@ function renderHome(){
   '<div class="development-notice"><strong>Development notice</strong><span>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</span></div>'+
   '<section class="opening-hero">'+
    '<div class="opening-copy">'+
-    ''+
     '<div class="opening-credit">Content provided by <strong>Huy Duong</strong><span aria-hidden="true">·</span> Designed &amp; developed by <strong>ChatGPT</strong></div>'+
-    '<h1>Psychology</h1>'+
-    '<p class="opening-lede">Psychologists do not simply collect answers. They design investigations to produce evidence. Start by learning how research works, then use that knowledge to understand the twelve AS core studies.</p>'+
-    '<div class="opening-actions"><button class="action-button action-primary" onclick="nav(&quot;methods&quot;)">Start with research methods <span>↗</span></button><button class="action-button action-secondary" onclick="nav(&quot;as&quot;)">View the learning route <span>→</span></button></div>'+
+    '<div class="opening-level-links">'+
+     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;as&quot;)"><span class="level-choice-mark">AS</span><span class="level-choice-copy"><strong>AS Level Content</strong><small>Research methods, core studies, approaches, and issues and debates.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;as&quot;)" aria-controls="home-as-assessment" aria-expanded="false">View AS assessment +</button><div class="level-assessment" id="home-as-assessment" hidden>'+asAssessmentMarkup()+'</div></div>'+
+     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;alevel&quot;)"><span class="level-choice-mark">A2</span><span class="level-choice-copy"><strong>A2 Level Content</strong><small>A separate section for A2 topics and study materials.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View A2 assessment +</button><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></div>'+
+    '</div>'+
     '<a class="opening-syllabus" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus <span>↗</span></a>'+
    '</div>'+
    '<div class="opening-visual">'+
@@ -1597,13 +1643,6 @@ function renderHome(){
   '<section class="home-section featured-study-section">'+
    '<div class="featured-study-copy"><span class="section-overline">STAGE 02 · AFTER LEARNING THE METHODS</span><h2>Now apply that knowledge to a real study.</h2><p>Dement and Kleitman investigated the relationship between rapid eye movements and dreaming. Their study provides an example of how physiological recordings and participants’ reports can be combined to investigate a psychological question.</p><div class="featured-tags"><span>LABORATORY EXPERIMENT</span><span>EEG / EOG</span><span>SELF-REPORT</span></div><button class="text-action" onclick="openStudy(&quot;dement&quot;)">Read Dement and Kleitman (sleep and dreams) <span>↗</span></button></div>'+
    '<div class="featured-study-aside"><span class="aside-label">LOOK FOR THESE DETAILS</span><div><b>The aim</b><small>What were the researchers trying to find out?</small></div><div><b>The procedure</b><small>What happened, and what did they record?</small></div><div><b>The evidence</b><small>What did the results actually show?</small></div><div><b>The evaluation</b><small>How strong are the conclusions?</small></div></div>'+
-  '</section>'+
-  '<section class="home-section qualification-section">'+
-   '<div class="section-heading"><div><span class="section-overline">THE QUALIFICATION</span><h2>AS and A2 course content</h2></div><p>Choose a level to explore its content or view the assessment structure.</p></div>'+
-   '<div class="qualification-grid">'+
-    '<section class="qualification-card"><div class="qualification-card-top"><span>AS LEVEL</span><span>01</span></div><h3>Build the foundations.</h3><p>Research methodology first, followed by the twelve core studies, four psychological approaches, and issues and debates.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;as&quot;)">Explore AS content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;as&quot;)" aria-controls="home-as-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-as-assessment" hidden>'+asAssessmentMarkup()+'</div></section>'+
-    '<section class="qualification-card qualification-card-a2"><div class="qualification-card-top"><span>A LEVEL</span><span>02</span></div><h3>Continue to specialist study.</h3><p>A separate section for the A2 stage of the qualification.</p><div class="qualification-actions"><button class="action-button action-primary" onclick="nav(&quot;alevel&quot;)">Explore A Level content ↗</button><button class="assessment-toggle" type="button" onclick="toggleHomeAssessment(&quot;a2&quot;)" aria-controls="home-a2-assessment" aria-expanded="false">View assessment +</button></div><div class="level-assessment" id="home-a2-assessment" hidden>'+a2AssessmentMarkup()+'</div></section>'+
-   '</div>'+
   '</section>'+
   '<footer class="landing-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus ↗</a></footer>'+
  '</div>';
