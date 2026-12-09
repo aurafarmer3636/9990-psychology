@@ -1713,12 +1713,10 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
 <style id="motion-first-home">
 /* A visually-led landing page with restrained, accessible motion. */
 .motion-home{width:100%;max-width:1320px;margin:0 auto}
-.motion-notice{display:block;margin:0 0 12px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px}
-.motion-notice summary{display:flex;align-items:center;gap:8px;min-height:34px;cursor:pointer;list-style:none;font-weight:750;color:var(--ink)}
-.motion-notice summary::-webkit-details-marker{display:none}
-.motion-notice-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
-.motion-notice-action{margin-left:auto;color:var(--accent-deep);font-size:10px}
-.motion-notice p{max-width:800px;margin:0 0 11px;padding-left:15px;line-height:1.6}
+.motion-notice{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--panel);color:var(--muted);font-size:11px;line-height:1.5}
+.motion-notice strong{flex:0 0 auto;color:var(--ink);font-size:11px;font-weight:800}
+.motion-notice-dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+
 .motion-credit{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 13px;color:var(--muted);font-size:12px}
 .motion-credit strong{color:var(--ink);font-size:14px;font-weight:850}
 .motion-credit strong:first-of-type{color:var(--accent-deep)}
@@ -2150,7 +2148,7 @@ function renderHome(){
  const pathwayMarkup=pathways.map((p,i)=>'<button class="motion-approach motion-reveal" style="--motion-delay:'+i*75+'ms" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="motion-approach-icon">'+p.symbol+'</span><span class="motion-approach-name">'+p.name+'</span><span class="motion-approach-tag">'+p.tag+'</span><span class="motion-approach-arrow">↗</span></button>').join('');
  view.innerHTML=
  '<div class="motion-home">'+
-  '<details class="motion-notice"><summary><span class="motion-notice-dot"></span>Development notice <span class="motion-notice-action">Read</span></summary><p>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</p></details>'+
+  '<div class="motion-notice" role="note"><span class="motion-notice-dot" aria-hidden="true"></span><strong>Development notice</strong><span>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</span></div>'+
   '<div class="motion-credit"><span>Content provided by <strong>Huy Duong</strong></span><i aria-hidden="true">·</i><span>Designed &amp; developed by <strong>ChatGPT</strong></span></div>'+
   '<section class="motion-levels" aria-label="Choose a level">'+
    '<button class="motion-level motion-reveal" style="--motion-delay:0ms" onclick="nav(&quot;as&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">01 / COURSE</span><span class="motion-level-code">AS</span><span class="motion-level-title">AS Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
