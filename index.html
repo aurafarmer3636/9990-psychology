@@ -1709,6 +1709,113 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
   #view .fact-strip span{font-size:8px!important}
 }
 </style>
+
+<style id="motion-first-home">
+/* A visually-led landing page with restrained, accessible motion. */
+.motion-home{width:100%;max-width:1320px;margin:0 auto}
+.motion-notice{display:block;margin:0 0 12px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);font-size:11px}
+.motion-notice summary{display:flex;align-items:center;gap:8px;min-height:34px;cursor:pointer;list-style:none;font-weight:750;color:var(--ink)}
+.motion-notice summary::-webkit-details-marker{display:none}
+.motion-notice-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.motion-notice-action{margin-left:auto;color:var(--accent-deep);font-size:10px}
+.motion-notice p{max-width:800px;margin:0 0 11px;padding-left:15px;line-height:1.6}
+.motion-credit{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 13px;color:var(--muted);font-size:12px}
+.motion-credit strong{color:var(--ink);font-size:14px;font-weight:850}
+.motion-credit strong:first-of-type{color:var(--accent-deep)}
+.motion-credit i{font-style:normal;color:var(--accent)}
+.motion-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.motion-level{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+ min-width:0;min-height:170px;padding:17px 20px 15px;text-align:left;
+ border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);
+ box-shadow:0 3px 12px rgba(25,40,48,.035);cursor:pointer;
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+}
+.motion-level:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-80px;top:-120px;border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);border-radius:50%;box-shadow:0 0 0 23px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 48px color-mix(in srgb,var(--accent) 4%,transparent);transition:transform .6s}
+.motion-level:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 30px rgba(25,40,48,.10)}
+.motion-level:hover:before{transform:scale(1.2) rotate(18deg)}
+.motion-level-a2{background:var(--soft-surface)}
+.motion-level-index{font-size:9px;font-weight:850;letter-spacing:.14em;color:var(--muted)}
+.motion-level-code{position:absolute;right:22px;top:33px;font:500 62px/.9 Georgia,serif;color:color-mix(in srgb,var(--accent) 35%,transparent);letter-spacing:-.08em;transition:transform .4s}
+.motion-level:hover .motion-level-code{transform:translateY(-5px) rotate(-5deg)}
+.motion-level-title{margin-top:24px;font:500 clamp(24px,3vw,34px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.motion-level-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:13px;font-size:11px;font-weight:750;color:var(--accent-deep)}
+.motion-level-bottom b{font-size:17px;transition:transform .2s}
+.motion-level:hover .motion-level-bottom b{transform:translate(3px,-3px)}
+.motion-level-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 1px 0}
+.motion-level-links button,.motion-level-links a{padding:3px 0;border:0;background:none;color:var(--accent-deep);font-size:10px;font-weight:750;text-decoration:none;cursor:pointer}
+.motion-level-links button:hover,.motion-level-links a:hover{text-decoration:underline}
+.motion-route-section,.motion-approaches-section{margin:30px 0 0}
+.motion-section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:12px}
+.motion-kicker{display:block;margin-bottom:5px;color:var(--accent-deep);font-size:9px;font-weight:850;letter-spacing:.15em}
+.motion-section-heading h2{margin:0;color:var(--ink);font:500 clamp(23px,2.7vw,32px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.motion-route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.motion-route-line{position:absolute;z-index:0;left:8%;right:8%;top:29px;height:2px;overflow:hidden;background:var(--line)}
+.motion-route-line:after{content:"";display:block;width:34%;height:100%;background:linear-gradient(90deg,transparent,var(--accent),transparent);animation:route-sweep 4s ease-in-out infinite}
+.motion-route-step{
+ position:relative;z-index:1;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;
+ align-items:center;gap:4px 9px;min-width:0;min-height:92px;padding:12px;
+ border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);
+ text-align:left;cursor:pointer;transition:transform .24s,border-color .24s,box-shadow .24s;
+}
+.motion-route-step:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 10px 22px rgba(25,40,48,.08)}
+.motion-route-number{grid-column:1/-1;color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.12em}
+.motion-route-symbol{grid-row:2;grid-column:1;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:var(--soft-surface);color:var(--accent-deep);font-size:16px;transition:transform .3s}
+.motion-route-step:hover .motion-route-symbol{transform:rotate(12deg) scale(1.12)}
+.motion-route-step strong{align-self:end;font-size:12px;line-height:1.2}
+.motion-route-step small{grid-column:2;color:var(--muted);font-size:9px}
+.motion-approaches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.motion-approach{
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+ min-width:0;min-height:116px;padding:13px;text-align:left;
+ border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);
+ cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.motion-approach:after{content:"";position:absolute;width:90px;height:90px;right:-44px;bottom:-49px;border:1px solid color-mix(in srgb,var(--accent) 27%,transparent);border-radius:50%;transition:transform .45s}
+.motion-approach:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 25px rgba(25,40,48,.08)}
+.motion-approach:hover:after{transform:scale(1.6)}
+.motion-approach-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--soft-surface);color:var(--accent-deep);font-size:17px;transition:transform .35s}
+.motion-approach:hover .motion-approach-icon{transform:rotate(-10deg) scale(1.12)}
+.motion-approach-name{font:500 17px/1.1 Georgia,"Times New Roman",serif}
+.motion-approach-tag{font-size:10px;color:var(--muted)}
+.motion-approach-arrow{position:absolute;right:13px;top:15px;color:var(--accent-deep);font-size:12px;opacity:.65;transition:transform .2s,opacity .2s}
+.motion-approach:hover .motion-approach-arrow{transform:translate(3px,-3px);opacity:1}
+.motion-footer{display:flex;justify-content:space-between;gap:15px;margin-top:24px;padding:11px 0 0;border-top:1px solid var(--line);font-size:8px;font-weight:800;letter-spacing:.09em;color:var(--muted)}
+.motion-footer a{color:var(--accent-deep);text-decoration:none;letter-spacing:0}
+.motion-footer a:hover{text-decoration:underline}
+.motion-reveal{opacity:0;transform:translateY(17px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--motion-index,0)*85ms)}
+.motion-reveal.motion-in{opacity:1;transform:translateY(0)}
+@keyframes route-sweep{0%{transform:translateX(-110%)}55%,100%{transform:translateX(330%)}}
+@media(max-width:800px){
+ .motion-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .motion-route-line{display:none}
+ .motion-approaches{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .motion-home{width:100%}
+ .motion-levels{gap:8px}
+ .motion-level{min-height:138px;padding:12px}
+ .motion-level-title{font-size:23px;margin-top:20px}
+ .motion-level-code{right:13px;top:29px;font-size:48px}
+ .motion-level-bottom{font-size:9px}
+ .motion-credit{gap:6px;font-size:10px}
+ .motion-credit strong{font-size:12px}
+ .motion-level-links{gap:12px}
+ .motion-route{gap:7px}
+ .motion-route-step{min-height:82px;padding:9px;gap:4px 7px}
+ .motion-route-step strong{font-size:11px}
+ .motion-approaches{gap:7px}
+ .motion-approach{min-height:102px;padding:10px}
+ .motion-approach-name{font-size:15px}
+ .motion-footer{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-reveal{opacity:1;transform:none;transition:none}
+ .motion-level,.motion-approach,.motion-route-step,.motion-level:before,.motion-level-code,.motion-approach-icon,.motion-approach-arrow{transition:none!important}
+ .motion-route-line:after{animation:none}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -2012,67 +2119,50 @@ window.addEventListener('hashchange',restoreRouteFromUrl);
 function render(){if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,assessment:renderAssessment,}[currentView]||renderHome)();}
 function renderHome(){
  const pathways=[
-  {id:'bio',symbol:'◉',name:'Biological',desc:'How the brain, body, hormones and evolution may shape behaviour.',sample:'Sleep, dreaming and mindfulness'},
-  {id:'cognitive',symbol:'◇',name:'Cognitive',desc:'How people notice, process, remember and interpret information.',sample:'Doodling, eye-reading and line-ups'},
-  {id:'learning',symbol:'↗',name:'Learning',desc:'How behaviour develops through experience, conditioning and observation.',sample:'Aggression, elephant learning and phobias'},
-  {id:'social',symbol:'◎',name:'Social',desc:'How other people and social situations influence what we do.',sample:'Obedience, personal space and helping'}
+  {id:'bio',symbol:'◉',name:'Biological',tag:'Brain & body'},
+  {id:'cognitive',symbol:'◇',name:'Cognitive',tag:'Thought & memory'},
+  {id:'learning',symbol:'↗',name:'Learning',tag:'Experience & behaviour'},
+  {id:'social',symbol:'◎',name:'Social',tag:'People & groups'}
  ];
- const pathwayMarkup=pathways.map(p=>'<button class="approach-tile approach-'+p.id+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="approach-symbol">'+p.symbol+'</span><span class="approach-name">'+p.name+'</span><span class="approach-description">'+p.desc+'</span><span class="approach-examples">'+p.sample+'</span><span class="approach-open">Explore these studies ↗</span></button>').join('');
+ const pathwayMarkup=pathways.map((p,i)=>'<button class="motion-approach motion-reveal" style="--motion-index:'+i+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="motion-approach-icon">'+p.symbol+'</span><span class="motion-approach-name">'+p.name+'</span><span class="motion-approach-tag">'+p.tag+'</span><span class="motion-approach-arrow">↗</span></button>').join('');
  view.innerHTML=
- '<div class="landing">'+
-  '<div class="development-notice"><strong>Development notice</strong><span>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</span></div>'+
-  '<section class="opening-hero">'+
-   '<div class="opening-copy">'+
-    '<div class="opening-credit">Content provided by <strong>Huy Duong</strong><span aria-hidden="true">·</span> Designed &amp; developed by <strong>ChatGPT</strong></div>'+
-    '<div class="opening-level-links">'+
-     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;as&quot;)"><span class="level-choice-mark">AS</span><span class="level-choice-copy"><strong>AS Level Content</strong><small>Research methods, core studies, approaches, and issues and debates.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="openAssessment(&quot;as&quot;)">View AS assessment ↗</button></div>'+
-     '<div class="opening-level-item"><button class="opening-level-choice" onclick="nav(&quot;alevel&quot;)"><span class="level-choice-mark">A2</span><span class="level-choice-copy"><strong>A2 Level Content</strong><small>A separate section for A2 topics and study materials.</small></span><span class="level-choice-arrow">↗</span></button><button class="assessment-toggle" type="button" onclick="openAssessment(&quot;a2&quot;)">View A2 assessment ↗</button></div>'+
-    '</div>'+
-    '<a class="opening-syllabus" href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus <span>↗</span></a>'+
-   '</div>'+
-   '<div class="opening-visual">'+
-    '<div class="visual-heading"><span>START HERE · RESEARCH METHODS</span><span>LEARNING ROUTE 01</span></div>'+
-    '<div class="visual-question"><span class="visual-label">BEFORE READING A STUDY</span><strong>How do researchers turn a question into reliable evidence?</strong><small>Learn the research decisions before examining the findings.</small></div>'+
-    '<div class="visual-flow">'+
-     '<div class="visual-step"><span class="visual-step-no">01</span><b>Question</b><small>What is being studied?</small></div>'+
-     '<span class="visual-arrow">→</span>'+
-     '<div class="visual-step"><span class="visual-step-no">02</span><b>Method</b><small>How will it be tested?</small></div>'+
-     '<span class="visual-arrow">→</span>'+
-     '<div class="visual-step"><span class="visual-step-no">03</span><b>Evidence</b><small>What will be recorded?</small></div>'+
-    '</div>'+
-    '<div class="visual-note"><span class="visual-note-mark">✳</span><span>Learn the method first. Then ask whether each study used it well.</span></div>'+
-    '<div class="visual-footer"><span>STAGE 01 · RESEARCH METHODOLOGY</span><button onclick="nav(&quot;methods&quot;)">Begin learning ↗</button></div>'+
-    '<div class="visual-orbit visual-orbit-one"></div><div class="visual-orbit visual-orbit-two"></div>'+
+ '<div class="motion-home">'+
+  '<details class="motion-notice"><summary><span class="motion-notice-dot"></span>Development notice <span class="motion-notice-action">Read</span></summary><p>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</p></details>'+
+  '<div class="motion-credit"><span>Content provided by <strong>Huy Duong</strong></span><i aria-hidden="true">·</i><span>Designed &amp; developed by <strong>ChatGPT</strong></span></div>'+
+  '<section class="motion-levels" aria-label="Choose a level">'+
+   '<button class="motion-level motion-reveal" style="--motion-index:0" onclick="nav(&quot;as&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">01 / COURSE</span><span class="motion-level-code">AS</span><span class="motion-level-title">AS Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
+   '<button class="motion-level motion-level-a2 motion-reveal" style="--motion-index:1" onclick="nav(&quot;alevel&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">02 / COURSE</span><span class="motion-level-code">A2</span><span class="motion-level-title">A2 Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
+  '</section>'+
+  '<div class="motion-level-links"><button onclick="openAssessment(&quot;as&quot;)">AS assessment ↗</button><button onclick="openAssessment(&quot;a2&quot;)">A2 assessment ↗</button><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official syllabus ↗</a></div>'+
+  '<section class="motion-route-section motion-reveal">'+
+   '<div class="motion-section-heading"><span class="motion-kicker">YOUR LEARNING PATH</span><h2>Start anywhere. Build understanding.</h2></div>'+
+   '<div class="motion-route" aria-label="Recommended learning sequence">'+
+    '<span class="motion-route-line" aria-hidden="true"></span>'+
+    '<button class="motion-route-step" onclick="nav(&quot;methods&quot;)"><span class="motion-route-number">01</span><span class="motion-route-symbol">⌁</span><strong>Research methods</strong><small>Start here</small></button>'+
+    '<button class="motion-route-step" onclick="nav(&quot;studies&quot;)"><span class="motion-route-number">02</span><span class="motion-route-symbol">◉</span><strong>Core studies</strong><small>12 studies</small></button>'+
+    '<button class="motion-route-step" onclick="nav(&quot;approaches&quot;)"><span class="motion-route-number">03</span><span class="motion-route-symbol">◇</span><strong>Approaches</strong><small>4 perspectives</small></button>'+
+    '<button class="motion-route-step" onclick="nav(&quot;debates&quot;)"><span class="motion-route-number">04</span><span class="motion-route-symbol">◎</span><strong>Issues &amp; debates</strong><small>Explore ideas</small></button>'+
    '</div>'+
   '</section>'+
-  '<div class="fact-strip"><div><strong>13</strong><span>research-method topics to learn first</span></div><div><strong>12</strong><span>core studies to apply them to</span></div><div><strong>4</strong><span>approaches to explain behaviour</span></div></div>'+
-  '<section class="home-section discovery-section">'+
-   '<div class="section-heading"><div><span class="section-overline">THE LEARNING ROUTE</span><h2>Learn the tools before analysing the research.</h2></div><p>Follow the sequence below to build your understanding step by step.</p></div>'+
-   '<div class="entry-grid">'+
-    '<button class="entry-card entry-card-main" onclick="nav(&quot;methods&quot;)"><span class="entry-number">01 / START HERE</span><span class="entry-icon">⌁</span><h3>Learn research methods</h3><p>Understand experiments, observations, self-reports, case studies, variables, sampling and the quality of evidence.</p><span class="entry-link">Start research methodology ↗</span></button>'+
-    '<button class="entry-card" onclick="nav(&quot;studies&quot;)"><span class="entry-number">02 / APPLY IT</span><span class="entry-icon">⌕</span><h3>Study the research</h3><p>Use your method knowledge to understand how each of the twelve core studies was designed and conducted.</p><span class="entry-link">Explore the 12 core studies ↗</span></button>'+
-    '<button class="entry-card" onclick="nav(&quot;approaches&quot;)"><span class="entry-number">03 / EXPLAIN</span><span class="entry-icon">◎</span><h3>Connect the explanations</h3><p>Compare the four approaches and use them to understand different explanations of behaviour.</p><span class="entry-link">Meet the four approaches ↗</span></button>'+
-   '</div>'+
+  '<section class="motion-approaches-section motion-reveal">'+
+   '<div class="motion-section-heading"><span class="motion-kicker">THE FOUR APPROACHES</span><h2>Explore psychology</h2></div>'+
+   '<div class="motion-approaches">'+pathwayMarkup+'</div>'+
   '</section>'+
-  '<section class="research-feature">'+
-   '<div class="research-feature-intro"><span class="section-overline">STAGE 01 · LEARN THE PROCESS FIRST</span><h2>How do psychologists design research?</h2><p>Before studying individual investigations, learn how psychologists frame a question, choose a method, collect evidence and evaluate what their results can support.</p><button class="action-button action-light" onclick="nav(&quot;methods&quot;)">Start the research methods section <span>↗</span></button></div>'+
-   '<div class="research-steps">'+
-    '<div class="research-step"><span>01</span><b>Define the question</b><p>Identify the behaviour or psychological process to investigate.</p></div>'+
-    '<div class="research-step"><span>02</span><b>Select the method</b><p>Choose a suitable design, sample and data-collection technique.</p></div>'+
-    '<div class="research-step"><span>03</span><b>Collect the data</b><p>Record observations, responses or measurements systematically.</p></div>'+
-    '<div class="research-step"><span>04</span><b>Evaluate the evidence</b><p>Consider validity, reliability, limitations and ethical issues.</p></div>'+
-   '</div>'+
-  '</section>'+
-  '<section class="home-section approach-section">'+
-   '<div class="section-heading"><div><span class="section-overline">FOUR PERSPECTIVES</span><h2>One subject. Four ways of explaining behaviour.</h2></div><p>After learning how research is conducted, compare the perspectives psychologists use to explain behaviour.</p></div>'+
-   '<div class="approach-grid-home">'+pathwayMarkup+'</div>'+
-  '</section>'+
-  '<section class="home-section featured-study-section">'+
-   '<div class="featured-study-copy"><span class="section-overline">STAGE 02 · AFTER LEARNING THE METHODS</span><h2>Now apply that knowledge to a real study.</h2><p>Dement and Kleitman investigated the relationship between rapid eye movements and dreaming. Their study provides an example of how physiological recordings and participants’ reports can be combined to investigate a psychological question.</p><div class="featured-tags"><span>LABORATORY EXPERIMENT</span><span>EEG / EOG</span><span>SELF-REPORT</span></div><button class="text-action" onclick="openStudy(&quot;dement&quot;)">Read Dement and Kleitman (sleep and dreams) <span>↗</span></button></div>'+
-   '<div class="featured-study-aside"><span class="aside-label">LOOK FOR THESE DETAILS</span><div><b>The aim</b><small>What were the researchers trying to find out?</small></div><div><b>The procedure</b><small>What happened, and what did they record?</small></div><div><b>The evidence</b><small>What did the results actually show?</small></div><div><b>The evaluation</b><small>How strong are the conclusions?</small></div></div>'+
-  '</section>'+
-  '<footer class="landing-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official 2027 syllabus ↗</a></footer>'+
+  '<footer class="motion-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">2027 syllabus ↗</a></footer>'+
  '</div>';
+ initHomeMotion();
+}
+function initHomeMotion(){
+ const items=document.querySelectorAll('#view .motion-reveal');
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  items.forEach(item=>item.classList.add('motion-in'));return;
+ }
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('motion-in');observer.unobserve(entry.target);}
+  });
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ items.forEach(item=>observer.observe(item));
 }
 function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
 let assessmentLevel='as';
