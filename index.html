@@ -1837,6 +1837,45 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
 }
 </style>
 
+
+<style id="psychology-neural-visual">
+.neuro-stage{position:relative;isolation:isolate;overflow:hidden;margin:24px 0 0;border:1px solid #40535a;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#304b50 0%,#243b43 55%,#1d3039 100%);color:#e9eee8;box-shadow:0 16px 38px rgba(26,46,52,.13)}
+.neuro-stage:before,.neuro-stage:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(191,211,198,.09);border-radius:50%;pointer-events:none}
+.neuro-stage:before{width:590px;height:590px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.neuro-stage:after{width:430px;height:430px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.neuro-stage-bar{display:flex;align-items:center;gap:10px;padding:12px 16px 0;color:#b6c9c3;font-size:8px;font-weight:850;letter-spacing:.16em}
+.neuro-stage-bar>span:first-child{display:flex;align-items:center;gap:8px}
+.neuro-stage-bar i{width:7px;height:7px;border-radius:50%;background:#c4b08c;box-shadow:0 0 0 4px rgba(196,176,140,.12)}
+.neuro-stage-bar>span:nth-child(2){margin-left:auto;color:#93aaa7}
+.neuro-motion-control{padding:6px 9px;border:1px solid rgba(219,232,222,.22);border-radius:7px;background:rgba(255,255,255,.045);color:#dbe7de;font-size:9px;font-weight:700;letter-spacing:0;cursor:pointer;transition:background .2s,border-color .2s}
+.neuro-motion-control:hover{background:rgba(255,255,255,.11);border-color:rgba(219,232,222,.48)}
+.neuro-svg{display:block;width:min(100%,960px);height:auto;max-height:310px;margin:0 auto}
+.neuro-orbits{fill:none;stroke:rgba(177,211,196,.16);stroke-width:1;stroke-dasharray:2 8;transform-origin:420px 168px;animation:neuro-orbit 46s linear infinite}
+.neuro-orbits ellipse:nth-child(2){stroke:rgba(207,180,143,.15);stroke-dasharray:1 11;animation:neuro-orbit 56s linear infinite reverse}
+.neuro-orbits ellipse:nth-child(3){stroke:rgba(177,211,196,.1);stroke-dasharray:3 14;animation:neuro-orbit 64s linear infinite}
+.neuro-brain-fill{fill:url(#neuroBrainFill);stroke:none}
+.neuro-brain-outline{fill:none;stroke:#b7d4c9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(159,211,192,.15))}
+.neuro-folds path{fill:none;stroke:#a8c6bd;stroke-width:1.5;stroke-linecap:round;opacity:.58}
+.neuro-midline{fill:none;stroke:#c3ae8b;stroke-width:1.1;stroke-dasharray:3 6;opacity:.7}
+.neuro-connections path{fill:none;stroke:#9ecab9;stroke-width:1.15;stroke-dasharray:2 11;stroke-linecap:round;opacity:.64;animation:neuro-signal 5.8s linear infinite}
+.neuro-connections path:nth-child(2n){animation-duration:7.4s;animation-direction:reverse;stroke:#d5bc96}
+.neuro-connections path:nth-child(3n){animation-delay:-2.2s}
+.neuro-nodes circle{fill:#d7c39e;filter:url(#neuroSoftGlow);transform-box:fill-box;transform-origin:center;animation:neuro-pulse 3.8s ease-in-out infinite}
+.neuro-nodes circle:nth-child(2n){fill:#b8ddd0;animation-delay:-1.6s}
+.neuro-nodes circle:nth-child(3n){animation-delay:-2.6s}
+.neuro-sparks circle{fill:#f0d6a9;opacity:.4;animation:neuro-spark 3s ease-in-out infinite}
+.neuro-sparks circle:nth-child(even){animation-delay:-1.5s}
+.neuro-stage-footer{display:flex;justify-content:center;gap:clamp(25px,8vw,90px);padding:0 12px 13px;color:#8eaaa3;font-size:8px;font-weight:800;letter-spacing:.2em}
+.neuro-stage.neuro-paused *{animation-play-state:paused!important}
+@keyframes neuro-orbit{to{transform:rotate(360deg)}}
+@keyframes neuro-signal{to{stroke-dashoffset:-104}}
+@keyframes neuro-pulse{0%,100%{opacity:.42;transform:scale(.82)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes neuro-spark{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:.9;transform:scale(1.4)}}
+@media(max-width:600px){.neuro-stage{margin-top:18px;border-radius:12px}.neuro-stage-bar{padding:10px 10px 0;font-size:7px;letter-spacing:.1em;gap:6px}.neuro-motion-control{font-size:8px;padding:5px 7px}.neuro-svg{width:115%;max-width:none;margin-left:-7.5%;max-height:220px}.neuro-stage-footer{font-size:7px;gap:23px;padding-bottom:11px}}
+@media(prefers-reduced-motion:reduce){.neuro-stage *{animation:none!important;transition:none!important}}
+html[data-reduce-motion="true"] .neuro-stage *{animation:none!important;transition:none!important}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -2155,19 +2194,45 @@ function renderHome(){
    '<button class="motion-level motion-level-a2 motion-reveal" style="--motion-delay:80ms" onclick="nav(&quot;alevel&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">02 / COURSE</span><span class="motion-level-code">A2</span><span class="motion-level-title">A2 Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
   '</section>'+
   '<div class="motion-level-links"><button onclick="openAssessment(&quot;as&quot;)">AS assessment ↗</button><button onclick="openAssessment(&quot;a2&quot;)">A2 assessment ↗</button><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official syllabus ↗</a></div>'+
-  '<section class="motion-route-section motion-reveal">'+
-   '<div class="motion-section-heading"><span class="motion-kicker">YOUR LEARNING PATH</span><h2>Start anywhere. Build understanding.</h2></div>'+
-   '<div class="motion-route" aria-label="Recommended learning sequence">'+
-    '<span class="motion-route-line" aria-hidden="true"></span>'+
-    '<button class="motion-route-step" onclick="nav(&quot;methods&quot;)"><span class="motion-route-number">01</span><span class="motion-route-symbol">⌁</span><strong>Research methods</strong><small>Start here</small></button>'+
-    '<button class="motion-route-step" onclick="nav(&quot;studies&quot;)"><span class="motion-route-number">02</span><span class="motion-route-symbol">◉</span><strong>Core studies</strong><small>12 studies</small></button>'+
-    '<button class="motion-route-step" onclick="nav(&quot;approaches&quot;)"><span class="motion-route-number">03</span><span class="motion-route-symbol">◇</span><strong>Approaches</strong><small>4 perspectives</small></button>'+
-    '<button class="motion-route-step" onclick="nav(&quot;debates&quot;)"><span class="motion-route-number">04</span><span class="motion-route-symbol">◎</span><strong>Issues &amp; debates</strong><small>Explore ideas</small></button>'+
-   '</div>'+
-  '</section>'+
-  '<section class="motion-approaches-section motion-reveal">'+
-   '<div class="motion-section-heading"><span class="motion-kicker">THE FOUR APPROACHES</span><h2>Explore psychology</h2></div>'+
-   '<div class="motion-approaches">'+pathwayMarkup+'</div>'+
+  '<section class="neuro-stage motion-reveal" aria-label="Animated illustration of neural activity">'+
+   '<div class="neuro-stage-bar"><span><i></i> NEURAL NETWORK</span><span>PSYCHOLOGY 9990</span><button type="button" class="neuro-motion-control" aria-pressed="false" onclick="toggleNeuroMotion(this)">Pause motion</button></div>'+
+   '<svg class="neuro-svg" viewBox="0 0 840 340" role="img" aria-labelledby="neuroTitle neuroDesc">'+
+    '<title id="neuroTitle">Animated brain and neural connections</title>'+
+    '<desc id="neuroDesc">An abstract brain illustration with connected neurons and gently travelling signal pulses.</desc>'+
+    '<defs>'+
+     '<linearGradient id="neuroBrainFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc6ba" stop-opacity=".19"/><stop offset="1" stop-color="#c9aa86" stop-opacity=".08"/></linearGradient>'+
+     '<radialGradient id="neuroGlow"><stop offset="0" stop-color="#d2c19e" stop-opacity=".55"/><stop offset="1" stop-color="#d2c19e" stop-opacity="0"/></radialGradient>'+
+     '<filter id="neuroSoftGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+    '</defs>'+
+    '<g class="neuro-orbits"><ellipse cx="420" cy="168" rx="338" ry="116"/><ellipse cx="420" cy="168" rx="280" ry="145" transform="rotate(-17 420 168)"/><ellipse cx="420" cy="168" rx="365" ry="82" transform="rotate(13 420 168)"/></g>'+
+    '<circle cx="420" cy="168" r="150" fill="url(#neuroGlow)" opacity=".23"/>'+
+    '<g class="neuro-brain">'+
+     '<path class="neuro-brain-fill" d="M420 72 C389 42 348 45 324 68 C289 52 249 70 241 104 C205 110 184 140 194 174 C166 198 172 235 202 252 C198 282 225 304 257 296 C278 324 316 324 340 302 C370 319 401 304 420 284 C439 304 470 319 500 302 C524 324 562 324 583 296 C615 304 642 282 638 252 C668 235 674 198 646 174 C656 140 635 110 599 104 C591 70 551 52 516 68 C492 45 451 42 420 72 Z"/>'+
+     '<path class="neuro-brain-outline" d="M420 72 C389 42 348 45 324 68 C289 52 249 70 241 104 C205 110 184 140 194 174 C166 198 172 235 202 252 C198 282 225 304 257 296 C278 324 316 324 340 302 C370 319 401 304 420 284 C439 304 470 319 500 302 C524 324 562 324 583 296 C615 304 642 282 638 252 C668 235 674 198 646 174 C656 140 635 110 599 104 C591 70 551 52 516 68 C492 45 451 42 420 72 Z"/>'+
+     '<g class="neuro-folds">'+
+      '<path d="M420 82 C394 105 404 130 383 145 C361 159 349 139 330 150 C310 162 321 186 340 192 C360 198 369 181 385 189 C402 198 387 225 368 232 C347 239 329 220 313 234 C300 246 310 268 333 275"/>'+
+      '<path d="M420 82 C446 105 436 130 457 145 C479 159 491 139 510 150 C530 162 519 186 500 192 C480 198 471 181 455 189 C438 198 453 225 472 232 C493 239 511 220 527 234 C540 246 530 268 507 275"/>'+
+      '<path d="M265 115 C285 102 310 110 312 130 C314 148 295 156 278 149"/>'+
+      '<path d="M575 115 C555 102 530 110 528 130 C526 148 545 156 562 149"/>'+
+      '<path d="M225 189 C245 173 269 179 275 198 C281 217 263 228 246 222"/>'+
+      '<path d="M615 189 C595 173 571 179 565 198 C559 217 577 228 594 222"/>'+
+      '<path d="M355 82 C343 101 350 117 370 124"/><path d="M485 82 C497 101 490 117 470 124"/>'+
+     '</g>'+
+     '<path class="neuro-midline" d="M420 82 C412 123 428 146 420 182 C413 218 428 250 420 284"/>'+
+    '</g>'+
+    '<g class="neuro-connections">'+
+     '<path d="M235 134 Q310 80 382 139 T420 157"/><path d="M213 220 Q302 165 368 205 T420 202"/><path d="M280 282 Q342 243 399 260 L420 244"/>'+
+     '<path d="M605 134 Q530 80 458 139 T420 157"/><path d="M627 220 Q538 165 472 205 T420 202"/><path d="M560 282 Q498 243 441 260 L420 244"/>'+
+     '<path d="M280 95 Q340 132 355 190"/><path d="M560 95 Q500 132 485 190"/>'+
+     '<path d="M245 263 Q319 308 370 268"/><path d="M595 263 Q521 308 470 268"/>'+
+    '</g>'+
+    '<g class="neuro-nodes">'+
+     '<circle cx="235" cy="134" r="5"/><circle cx="213" cy="220" r="4"/><circle cx="280" cy="282" r="4"/><circle cx="605" cy="134" r="5"/><circle cx="627" cy="220" r="4"/><circle cx="560" cy="282" r="4"/>'+
+     '<circle cx="355" cy="190" r="4"/><circle cx="485" cy="190" r="4"/><circle cx="420" cy="157" r="5"/><circle cx="420" cy="202" r="4"/><circle cx="420" cy="244" r="5"/>'+
+    '</g>'+
+    '<g class="neuro-sparks"><circle cx="310" cy="110" r="2.5"/><circle cx="530" cy="110" r="2.5"/><circle cx="330" cy="248" r="2"/><circle cx="510" cy="248" r="2"/><circle cx="420" cy="111" r="2"/></g>'+
+   '</svg>'+
+   '<div class="neuro-stage-footer"><span>NEURONS</span><span>SIGNALS</span><span>CONNECTIONS</span></div>'+
   '</section>'+
   '<footer class="motion-footer"><span>CAMBRIDGE INTERNATIONAL AS &amp; A LEVEL PSYCHOLOGY 9990</span><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">2027 syllabus ↗</a></footer>'+
  '</div>';
@@ -2184,6 +2249,13 @@ function initHomeMotion(){
   });
  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  items.forEach(item=>observer.observe(item));
+}
+function toggleNeuroMotion(button){
+ const stage=button.closest('.neuro-stage');
+ if(!stage)return;
+ const paused=stage.classList.toggle('neuro-paused');
+ button.setAttribute('aria-pressed',String(paused));
+ button.textContent=paused?'Play motion':'Pause motion';
 }
 function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
 let assessmentLevel='as';
