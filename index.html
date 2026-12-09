@@ -1950,6 +1950,63 @@ html[data-reduce-motion="true"] .psychology-identity *{animation:none!important;
 html[data-reduce-motion="true"] #view .study-grid .study-card,html[data-reduce-motion="true"] #view .study-note-header,html[data-reduce-motion="true"] #view .study-fact,html[data-reduce-motion="true"] #view .study-notes .detail-section{animation:none!important;transition:none!important;transform:none!important}
 </style>
 
+
+<style id="study-balance-and-site-motion">
+#view .as-path-grid .as-card,
+#view .as-path-grid .as-card-feature{
+  background:var(--panel)!important;border:1px solid var(--line)!important;
+  border-top:3px solid var(--accent)!important;color:var(--ink)!important;
+}
+#view .as-path-grid .as-card .as-number{color:var(--accent)!important}
+#view .as-path-grid .as-card:hover{
+  transform:translateY(-4px)!important;border-color:var(--accent)!important;
+  box-shadow:var(--shadow)!important;
+}
+#view .as-path-grid .as-card:focus-visible{outline:3px solid var(--accent)!important;outline-offset:3px!important}
+#view .study-notes{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;align-items:stretch!important}
+#view .study-note-row{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;align-items:stretch!important;min-width:0!important;
+}
+#view .study-note-row>.detail-section{height:100%!important;min-width:0!important;margin:0!important}
+#view .study-note-row:nth-child(2) .detail-section{animation-delay:65ms}
+#view .study-note-row:nth-child(3) .detail-section{animation-delay:130ms}
+#view .study-note-row:nth-child(4) .detail-section{animation-delay:195ms}
+#view .study-note-row:nth-child(5) .detail-section{animation-delay:260ms}
+#view .study-note-row:nth-child(6) .detail-section{animation-delay:325ms}
+.psychology-identity:before{animation:identity-ring-breathe 10s ease-in-out infinite}
+.psychology-identity:after{animation:identity-ring-breathe 13s ease-in-out infinite reverse}
+.identity-neural-link{animation:identity-network-breathe 7s ease-in-out infinite}
+.identity-symbol-fill{animation:identity-symbol-breathe 6s ease-in-out infinite}
+@keyframes identity-ring-breathe{
+  0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.985)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.025)}
+}
+@keyframes identity-network-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes identity-symbol-breathe{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes as-card-rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+#view .as-path-grid .as-card{
+  animation:as-card-rise .55s cubic-bezier(.2,.7,.25,1) both;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+#view .as-path-grid .as-card:nth-child(2){animation-delay:90ms}
+@media(max-width:760px){#view .study-note-row{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){
+  .psychology-identity:before,.psychology-identity:after,.identity-neural-link,.identity-symbol-fill,
+  #view .as-path-grid .as-card,#view .study-note-row>.detail-section{
+    animation:none!important;transition:none!important;transform:none!important;
+  }
+}
+html[data-reduce-motion="true"] .psychology-identity:before,
+html[data-reduce-motion="true"] .psychology-identity:after,
+html[data-reduce-motion="true"] .identity-neural-link,
+html[data-reduce-motion="true"] .identity-symbol-fill,
+html[data-reduce-motion="true"] #view .as-path-grid .as-card,
+html[data-reduce-motion="true"] #view .study-note-row>.detail-section{
+  animation:none!important;transition:none!important;transform:none!important;
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -2304,15 +2361,11 @@ function openAssessment(level){assessmentLevel=level;nav('assessment');}
 function renderAssessment(){view.innerHTML='<div class="assessment-page"><div class="assessment-page-heading"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>Assessment</h1></div><button class="assessment-back" onclick="nav(\'home\')">← Overview</button></div><div class="assessment-level-tabs"><button class="'+(assessmentLevel==='as'?'active':'')+'" onclick="assessmentLevel=\'as\';renderAssessment()">AS assessment · Papers 1–2</button><button class="'+(assessmentLevel==='a2'?'active':'')+'" onclick="assessmentLevel=\'a2\';renderAssessment()">A2 assessment · Papers 3–4</button></div><div class="assessment-page-content">'+(assessmentLevel==='as'?asAssessmentMarkup():a2AssessmentMarkup())+'</div></div>';}
 function renderAS(){
  view.innerHTML=
- '<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>AS Level</h1><p>Learn the research process first. Then apply it to the twelve core studies, the four approaches and the wider issues in psychology.</p></div><div class="level-intro-mark">AS<span>01</span></div></div>'+
+ '<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>AS Level</h1><p>Learn the research process first, then apply it to the twelve compulsory core studies.</p></div><div class="level-intro-mark">AS<span>01</span></div></div>'+
  '<div class="as-path-grid">'+
  '<button class="as-card as-card-feature" onclick="nav(&quot;methods&quot;)"><span class="as-number">01</span><span class="as-card-label">START HERE · 13 TOPICS</span><h3>Research methodology</h3><p>Learn how psychologists design investigations, select participants, collect data and evaluate the quality of evidence.</p><span class="as-card-link">Begin research methods ↗</span></button>'+
  '<button class="as-card" onclick="nav(&quot;studies&quot;)"><span class="as-number">02</span><span class="as-card-label">APPLY IT · 12 STUDIES</span><h3>Core studies</h3><p>Use your research-method knowledge to understand the twelve compulsory studies, from their procedures to findings and evaluation.</p><span class="as-card-link">Open the study library ↗</span></button>'+
- '<button class="as-card" onclick="nav(&quot;approaches&quot;)"><span class="as-number">03</span><span class="as-card-label">THE EXPLANATIONS · 4 APPROACHES</span><h3>Psychological approaches</h3><p>Compare the biological, cognitive, learning and social perspectives, including their main assumptions.</p><span class="as-card-link">Compare the approaches ↗</span></button>'+
- '<button class="as-card" onclick="nav(&quot;debates&quot;)"><span class="as-number">04</span><span class="as-card-label">THE BIG QUESTIONS · 5 DEBATES</span><h3>Issues and debates</h3><p>Consider broader questions and connect them to evidence from the core studies.</p><span class="as-card-link">Explore issues and debates ↗</span></button>'+
-
- '</div>'+
- '<div class="as-page-note"><span class="note-mark">↳</span><p><b>Suggested learning sequence</b><br>Begin with research methodology. Once you understand the methods and research decisions, move on to the core studies and identify how each researcher applied them.</p></div>';
+ '</div>';
 }
 function renderALevel(){
  view.innerHTML='<div class="level-intro"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>A Level</h1><p>A separate section reserved for A Level content.</p></div><div class="level-intro-mark">A<span>02</span></div></div><section class="level-empty"><span class="section-overline">A LEVEL CONTENT</span><h2>No A Level content has been added yet.</h2><p>This section is currently empty.</p></section>';
@@ -2844,29 +2897,26 @@ function studySafe(value){return String(value==null?'':value).replace(/[&<>"']/g
 function studyBlock(value){if(Array.isArray(value))return '<ul>'+value.map(item=>'<li>'+studySafe(item)+'</li>').join('')+'</ul>';return '<p>'+studySafe(value||'')+'</p>';}
 function studySection(title,value,extra){if(value==null||value===''||(Array.isArray(value)&&!value.length))return '';return '<section class="detail-section '+(extra||'')+'"><h3>'+studySafe(title)+'</h3>'+studyBlock(value)+'</section>';}
 renderStudyDetail = function(){
- const s=studies.find(x=>x.id===activeStudy);if(!s)return;const a=approaches[s.approach];
+ const s=studies.find(x=>x.id===activeStudy);if(!s)return;
+ const a=approaches[s.approach];
  const facts=[['Research method',s.method],['Research design',s.design],['Main measures',(s.variables||[]).join(' ')]];
  const cards=facts.map(([label,value])=>'<div class="study-fact"><span>'+studySafe(label)+'</span><p>'+studySafe(value)+'</p></div>').join('');
+ const balancedPairs=[
+  [studySection('Background',s.background),studySection('Aim and hypotheses',s.hypotheses?[s.aim].concat(s.hypotheses):s.aim)],
+  [studySection('Research method, design and variables',[s.method+'. '+s.design].concat(s.variables||[])),studySection('Sample and sampling',s.sample)],
+  [studySection('Procedure',s.procedure),studySection('Results',s.results)],
+  [studySection('Conclusion',s.conclusion),studySection('Strengths',s.strengths)],
+  [studySection('Limitations',s.limitations),studySection('Ethical considerations',s.ethics)],
+  [studySection('Application to everyday life',s.applications),studySection('Exam focus',s.exam,'study-exam-focus')]
+ ];
+ const rows=balancedPairs.map(pair=>{
+  const cells=pair.filter(Boolean);
+  return cells.length?'<div class="study-note-row">'+cells.join('')+'</div>':'';
+ }).join('');
  view.innerHTML='<button class="detail-back" onclick="activeStudy=null;nav(\'studies\')">← Back to core studies</button>'+
  '<div class="detail-header study-note-header"><div class="study-meta"><span class="tag '+s.approach+'">'+studySafe(a.name)+' approach</span><span class="page-ref">'+s.year+'</span></div><h1>'+studySafe(s.name)+'</h1><p>'+studySafe(s.psych)+'</p></div>'+
  '<div class="study-note-intro"><div class="study-fact-grid">'+cards+'</div><p class="study-note-hint">Read the research question first, then follow how the evidence was collected and what the findings can and cannot show.</p></div>'+
- '<div class="study-notes"><div class="study-note-column">'+
- studySection('Psychology being investigated and key concepts',s.psych)+
- studySection('Background',s.background)+
- studySection('Aim and hypotheses',s.hypotheses?[s.aim].concat(s.hypotheses):s.aim)+
- studySection('Research method, design and variables',[s.method+'. '+s.design].concat(s.variables||[]))+
- studySection('Sample and sampling',s.sample)+
- studySection('Procedure',s.procedure)+
- studySection('Results',s.results)+
- studySection('Conclusion',s.conclusion)+
- '</div><div class="study-note-column">'+
- studySection('Strengths',s.strengths)+
- studySection('Limitations',s.limitations)+
- studySection('Ethical considerations',s.ethics)+
- studySection('Application to everyday life',s.applications)+
- studySection('Issues and debates',s.debates)+
- studySection('Exam focus',s.exam,'study-exam-focus')+
- '</div></div>';
+ '<div class="study-notes">'+rows+'</div>';
 };
 restoreRouteFromUrl();
 </script>
