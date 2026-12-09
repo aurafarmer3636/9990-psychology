@@ -1984,7 +1984,7 @@ html[data-reduce-motion="true"] #view .study-grid .study-card,html[data-reduce-m
 }
 @keyframes identity-network-breathe{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes identity-symbol-breathe{0%,100%{opacity:.65}50%{opacity:1}}
-@keyframes as-card-rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes as-card-rise{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
 #view .as-path-grid .as-card{
   animation:as-card-rise .55s cubic-bezier(.2,.7,.25,1) both;
   transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
@@ -1994,7 +1994,7 @@ html[data-reduce-motion="true"] #view .study-grid .study-card,html[data-reduce-m
 @media(prefers-reduced-motion:reduce){
   .psychology-identity:before,.psychology-identity:after,.identity-neural-link,.identity-symbol-fill,
   #view .as-path-grid .as-card,#view .study-note-row>.detail-section{
-    animation:none!important;transition:none!important;transform:none!important;
+    animation:none!important;transition:none!important;transform:none!important;translate:none!important;
   }
 }
 html[data-reduce-motion="true"] .psychology-identity:before,
@@ -2003,7 +2003,7 @@ html[data-reduce-motion="true"] .identity-neural-link,
 html[data-reduce-motion="true"] .identity-symbol-fill,
 html[data-reduce-motion="true"] #view .as-path-grid .as-card,
 html[data-reduce-motion="true"] #view .study-note-row>.detail-section{
-  animation:none!important;transition:none!important;transform:none!important;
+  animation:none!important;transition:none!important;transform:none!important;translate:none!important;
 }
 </style>
 
