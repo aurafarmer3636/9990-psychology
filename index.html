@@ -1846,37 +1846,31 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
 
 <style id="psychology-identity-visual">
 .psychology-identity{
- position:relative;isolation:isolate;overflow:hidden;display:grid;
- grid-template-columns:minmax(0,.88fr) minmax(300px,1.12fr);
- align-items:center;gap:20px;min-height:300px;margin:0 0 25px;padding:26px clamp(22px,4vw,42px);
+ position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+ min-height:365px;margin:0 0 25px;padding:15px clamp(12px,3vw,30px);
  border:1px solid rgba(197,215,199,.2);border-radius:18px;
- background:radial-gradient(ellipse at 73% 48%,#36585c 0%,#29464d 43%,#203a43 100%);
- color:#f4f0e7;box-shadow:0 16px 38px rgba(28,47,51,.13);
- opacity:1!important;transform:none!important
+ background:radial-gradient(ellipse at 50% 48%,#3b6263 0%,#29494f 52%,#203a43 100%);
+ box-shadow:0 16px 38px rgba(28,47,51,.13)
 }
 .psychology-identity:before,.psychology-identity:after{
- content:"";position:absolute;z-index:-1;border:1px solid rgba(215,222,204,.1);
- border-radius:50%;pointer-events:none
+ content:"";position:absolute;z-index:-1;left:50%;top:50%;border:1px solid rgba(215,229,214,.12);
+ border-radius:50%;transform:translate(-50%,-50%);pointer-events:none
 }
-.psychology-identity:before{width:520px;height:520px;right:-95px;top:50%;transform:translateY(-50%)}
-.psychology-identity:after{width:390px;height:390px;right:-25px;top:50%;transform:translateY(-50%)}
-.psychology-identity-copy{position:relative;z-index:2;min-width:0}
-#view .psychology-identity-title{
- display:block;margin:0!important;color:#f4f0e7!important;
- font:500 clamp(46px,5.7vw,72px)/.98 Georgia,"Times New Roman",serif!important;
- letter-spacing:-.055em!important
-}
-.psychology-identity-art{position:relative;display:grid;place-items:center;min-width:0;min-height:245px}
-.psychology-identity-art svg{display:block;width:min(100%,510px);height:auto;overflow:visible}
-.identity-orbit{transform-origin:260px 145px;animation:identity-orbit 46s linear infinite}
-.identity-orbit-reverse{transform-origin:260px 145px;animation:identity-orbit-reverse 58s linear infinite}
-.identity-head-outline{fill:rgba(200,220,204,.035);stroke:#d6e2d5;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-.identity-face-detail{fill:none;stroke:#d6e2d5;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.84}
-.identity-brain-outline{fill:rgba(213,195,157,.08);stroke:#e1cda7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.identity-brain-fold{fill:none;stroke:#c6d9cc;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-.identity-neural-link{fill:none;stroke:#c6d9cc;stroke-width:1.25;stroke-linecap:round;opacity:.75}
-.identity-neural-node{fill:#e6cca0;filter:drop-shadow(0 0 4px rgba(230,204,160,.45))}
-.identity-neural-node.muted{fill:#c2dfd0;filter:drop-shadow(0 0 4px rgba(194,223,208,.42))}
+.psychology-identity:before{width:min(76vw,610px);aspect-ratio:1}
+.psychology-identity:after{width:min(61vw,485px);aspect-ratio:1;border-style:dashed;border-color:rgba(224,202,162,.2)}
+.psychology-identity-art{position:relative;display:grid;place-items:center;width:100%;min-height:325px}
+.psychology-identity-art svg{display:block;width:min(100%,760px);height:auto;overflow:visible}
+.identity-orbit{transform-origin:380px 175px;animation:identity-orbit 48s linear infinite}
+.identity-orbit-reverse{transform-origin:380px 175px;animation:identity-orbit-reverse 60s linear infinite}
+.identity-head-outline{fill:rgba(200,220,204,.07);stroke:#e0e8dc;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.identity-face-detail{fill:none;stroke:#e0e8dc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.88}
+.identity-brain-outline{fill:rgba(225,202,160,.13);stroke:#e4cda5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.identity-brain-fold{fill:none;stroke:#d2e2d4;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.identity-neural-link{fill:none;stroke:#c6d9cc;stroke-width:1.5;stroke-linecap:round;opacity:.8}
+.identity-neural-node{fill:#efd6aa;filter:drop-shadow(0 0 5px rgba(239,214,170,.5))}
+.identity-neural-node.muted{fill:#c7e1d2;filter:drop-shadow(0 0 5px rgba(199,225,210,.45))}
+.identity-symbol{fill:none;stroke:#e2d2b2;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.identity-symbol-fill{fill:rgba(224,210,178,.12);stroke:#e2d2b2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .identity-pulse{animation:identity-pulse 4.2s ease-in-out infinite}
 .identity-pulse.delay-one{animation-delay:-1.5s}
 .identity-pulse.delay-two{animation-delay:-2.9s}
@@ -1884,18 +1878,15 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
 @keyframes identity-orbit-reverse{to{transform:rotate(-360deg)}}
 @keyframes identity-pulse{0%,100%{opacity:.48;transform:scale(.82)}50%{opacity:1;transform:scale(1.35)}}
 @media(max-width:760px){
- .psychology-identity{grid-template-columns:1fr;gap:0;min-height:0;margin-bottom:20px;padding:25px 21px 8px}
- #view .psychology-identity-title{font-size:clamp(45px,10vw,62px)!important}
- .psychology-identity-art{min-height:210px;margin-top:3px}
- .psychology-identity-art svg{width:min(100%,440px)}
+ .psychology-identity{min-height:260px;padding:8px 6px;margin-bottom:20px}
+ .psychology-identity-art{min-height:245px}
+ .psychology-identity-art svg{width:100%}
 }
 @media(max-width:420px){
- .psychology-identity{padding:22px 17px 5px}
- .psychology-identity-art{min-height:178px}
+ .psychology-identity{min-height:215px;padding:5px 2px}
+ .psychology-identity-art{min-height:205px}
 }
-@media(prefers-reduced-motion:reduce){
- .psychology-identity *{animation:none!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){.psychology-identity *{animation:none!important;transition:none!important}}
 html[data-reduce-motion="true"] .psychology-identity *{animation:none!important;transition:none!important}
 </style>
 
@@ -2205,25 +2196,24 @@ function renderHome(){
  '<div class="motion-home">'+
   '<div class="motion-notice" role="note"><span class="motion-notice-dot" aria-hidden="true"></span><strong>Development notice</strong><span>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</span></div>'+
   '<div class="motion-credit"><span>Content provided by <strong>Huy Duong</strong></span><i aria-hidden="true">·</i><span>Designed &amp; developed by <strong>ChatGPT</strong></span></div>'+
-  '<section class="psychology-identity" aria-label="Psychology">'+
-   '<div class="psychology-identity-copy"><h1 class="psychology-identity-title">Psychology</h1></div>'+
+  '<section class="psychology-identity" aria-label="Psychology illustration">'+
    '<div class="psychology-identity-art" aria-hidden="true">'+
-    '<svg viewBox="0 0 520 290" role="presentation" focusable="false">'+
-     '<defs><radialGradient id="identity-glow"><stop offset="0" stop-color="#cce0d1" stop-opacity=".2"/><stop offset="1" stop-color="#cce0d1" stop-opacity="0"/></radialGradient></defs>'+
-     '<circle cx="260" cy="145" r="126" fill="url(#identity-glow)"/>'+
-     '<g class="identity-orbit"><ellipse cx="260" cy="145" rx="220" ry="91" fill="none" stroke="#d0dfd2" stroke-opacity=".23" stroke-width="1"/><circle cx="40" cy="145" r="4" fill="#e2c99d"/><circle cx="480" cy="145" r="3.5" fill="#c2dfd0"/></g>'+
-     '<g class="identity-orbit-reverse"><ellipse cx="260" cy="145" rx="184" ry="122" fill="none" stroke="#e0cba7" stroke-opacity=".23" stroke-width="1" stroke-dasharray="3 8"/><circle cx="260" cy="23" r="4" fill="#e2c99d"/><circle cx="260" cy="267" r="3.5" fill="#c2dfd0"/></g>'+
-     '<path class="identity-head-outline" d="M252 32 C183 28 128 72 119 137 C112 188 140 224 184 245 L184 263 Q184 273 197 273 H278 Q292 273 292 259 V235 C316 221 333 202 342 180 L366 165 Q375 159 367 151 L350 136 C349 78 310 38 252 32Z"/>'+
-     '<path class="identity-face-detail" d="M350 136 C342 126 334 119 329 108 M350 136 L367 151 M343 179 C334 181 329 179 323 174 M292 235 C281 239 271 240 258 238"/>'+
-     '<path class="identity-brain-outline" d="M244 60 C223 47 199 57 193 77 C174 78 162 95 168 113 C151 125 157 148 174 156 C169 177 187 192 206 187 C215 206 238 207 252 192 C269 205 292 197 295 178 C315 170 317 146 301 134 C309 113 296 95 278 94 C275 72 260 60 244 60Z"/>'+
-     '<path class="identity-brain-fold" d="M244 61 C236 77 239 90 250 99 C260 109 259 121 249 132 C238 143 238 157 249 168 C257 177 258 187 252 193 M194 79 C207 82 215 94 211 106 C207 119 195 123 179 117 M168 113 C183 114 192 127 189 140 C186 153 177 158 174 157 M278 95 C266 102 265 116 276 125 C287 134 289 145 280 156 M301 134 C288 134 279 143 280 156 C281 169 291 176 295 178 M206 187 C211 171 225 164 238 169 C248 173 251 184 252 193 M211 106 C223 111 227 124 220 135 M250 99 C264 90 276 91 278 95"/>'+
-     '<path class="identity-neural-link" d="M184 91 L207 101 L228 88 L250 99 L273 82 M179 137 L203 140 L220 124 L249 132 L276 125 L295 147 M193 168 L215 158 L238 169 L261 153 L280 156 M207 101 L203 140 L215 158 M228 88 L220 124 L238 169 M250 99 L249 132 L261 153 M273 82 L276 125 L280 156"/>'+
-     '<g>'+
-      '<circle class="identity-neural-node muted" cx="184" cy="91" r="4"/><circle class="identity-neural-node" cx="207" cy="101" r="4.2"/><circle class="identity-neural-node muted" cx="228" cy="88" r="4"/><circle class="identity-neural-node" cx="250" cy="99" r="4.5"/><circle class="identity-neural-node muted" cx="273" cy="82" r="4"/>'+
-      '<circle class="identity-neural-node" cx="179" cy="137" r="4"/><circle class="identity-neural-node muted" cx="203" cy="140" r="4.2"/><circle class="identity-neural-node" cx="220" cy="124" r="4"/><circle class="identity-neural-node muted" cx="249" cy="132" r="4.5"/><circle class="identity-neural-node" cx="276" cy="125" r="4"/><circle class="identity-neural-node muted" cx="295" cy="147" r="4"/>'+
-      '<circle class="identity-neural-node muted" cx="193" cy="168" r="4"/><circle class="identity-neural-node" cx="215" cy="158" r="4"/><circle class="identity-neural-node muted" cx="238" cy="169" r="4.3"/><circle class="identity-neural-node" cx="261" cy="153" r="4"/><circle class="identity-neural-node muted" cx="280" cy="156" r="4"/>'+
-     '</g>'+
-     '<circle class="identity-neural-node identity-pulse" cx="166" cy="113" r="4.5"/><circle class="identity-neural-node muted identity-pulse delay-one" cx="307" cy="111" r="4.5"/><circle class="identity-neural-node identity-pulse delay-two" cx="252" cy="61" r="4.5"/>'+
+    '<svg viewBox="0 0 760 350" role="presentation" focusable="false">'+
+     '<defs><radialGradient id="identity-glow"><stop offset="0" stop-color="#d5e5d6" stop-opacity=".22"/><stop offset="1" stop-color="#d5e5d6" stop-opacity="0"/></radialGradient></defs>'+
+     '<circle cx="380" cy="175" r="150" fill="url(#identity-glow)"/>'+
+     '<g class="identity-orbit"><ellipse cx="380" cy="175" rx="315" ry="125" fill="none" stroke="#d0dfd2" stroke-opacity=".25" stroke-width="1.2"/><circle cx="65" cy="175" r="5" fill="#e2c99d"/><circle cx="695" cy="175" r="4" fill="#c2dfd0"/></g>'+
+     '<g class="identity-orbit-reverse"><ellipse cx="380" cy="175" rx="260" ry="157" fill="none" stroke="#e0cba7" stroke-opacity=".23" stroke-width="1.2" stroke-dasharray="4 9"/><circle cx="380" cy="18" r="4.5" fill="#e2c99d"/><circle cx="380" cy="332" r="4" fill="#c2dfd0"/></g>'+
+     '<path class="identity-head-outline" d="M367 42 C278 36 209 95 199 174 C191 235 226 280 282 306 L282 327 Q282 340 298 340 H405 Q421 340 421 323 V291 C453 273 475 247 486 218 L518 197 Q530 188 518 178 L495 159 C494 91 444 48 367 42Z"/>'+
+     '<path class="identity-face-detail" d="M495 159 C484 146 474 137 467 123 M495 159 L518 178 M486 218 C474 220 464 217 455 210 M421 291 C404 297 388 298 369 294"/>'+
+     '<path class="identity-brain-outline" d="M356 76 C329 59 298 72 291 99 C265 100 249 124 257 148 C235 165 243 194 266 205 C259 233 284 253 310 246 C324 272 354 274 372 253 C395 270 426 260 430 234 C457 224 460 192 439 176 C449 148 431 124 407 122 C403 93 382 76 356 76Z"/>'+
+     '<path class="identity-brain-fold" d="M356 77 C346 98 350 116 365 128 C379 141 377 157 363 172 C348 187 348 206 363 220 C374 232 376 246 372 253 M292 101 C311 105 322 121 316 138 C310 156 294 160 273 153 M257 148 C277 149 289 167 285 184 C281 200 268 206 266 205 M407 123 C391 133 390 151 405 164 C420 177 423 192 411 209 M439 176 C421 176 409 188 411 209 C413 226 427 233 430 234 M310 246 C317 224 336 214 354 221 C367 227 371 241 372 253 M316 138 C333 145 338 163 328 178 M365 128 C384 116 401 117 407 123"/>'+
+     '<path class="identity-neural-link" d="M279 117 L309 131 L337 111 L365 128 L397 103 M273 174 L305 177 L328 157 L363 172 L405 164 L435 192 M294 215 L323 201 L354 221 L383 194 L411 209 M309 131 L305 177 L323 201 M337 111 L328 157 L354 221 M365 128 L363 172 L383 194 M397 103 L405 164 L411 209"/>'+
+     '<g><circle class="identity-neural-node muted" cx="279" cy="117" r="4.8"/><circle class="identity-neural-node" cx="309" cy="131" r="5"/><circle class="identity-neural-node muted" cx="337" cy="111" r="4.5"/><circle class="identity-neural-node" cx="365" cy="128" r="5.2"/><circle class="identity-neural-node muted" cx="397" cy="103" r="4.8"/><circle class="identity-neural-node" cx="273" cy="174" r="4.5"/><circle class="identity-neural-node muted" cx="305" cy="177" r="4.8"/><circle class="identity-neural-node" cx="328" cy="157" r="4.8"/><circle class="identity-neural-node muted" cx="363" cy="172" r="5.2"/><circle class="identity-neural-node" cx="405" cy="164" r="4.8"/><circle class="identity-neural-node muted" cx="435" cy="192" r="4.5"/><circle class="identity-neural-node muted" cx="294" cy="215" r="4.5"/><circle class="identity-neural-node" cx="323" cy="201" r="4.8"/><circle class="identity-neural-node muted" cx="354" cy="221" r="5"/><circle class="identity-neural-node" cx="383" cy="194" r="4.8"/><circle class="identity-neural-node muted" cx="411" cy="209" r="4.5"/></g>'+
+     '<circle class="identity-neural-node identity-pulse" cx="238" cy="148" r="5"/><circle class="identity-neural-node muted identity-pulse delay-one" cx="449" cy="126" r="5"/><circle class="identity-neural-node identity-pulse delay-two" cx="365" cy="64" r="5"/>'+
+     '<g transform="translate(111 92)"><circle class="identity-symbol-fill" cx="0" cy="0" r="27"/><path class="identity-symbol" d="M-13 2 Q0 -12 13 2 Q0 16 -13 2Z M0 -5 V9"/><circle cx="0" cy="2" r="3" fill="#e2c99d"/></g>'+
+     '<g transform="translate(624 105)"><circle class="identity-symbol-fill" cx="0" cy="0" r="27"/><path class="identity-symbol" d="M-13 -8 H13 Q17 -8 17 -3 V8 Q17 13 12 13 H-2 L-11 20 V13 H-13 Q-17 13 -17 8 V-3 Q-17 -8 -13 -8Z"/><circle cx="-7" cy="2" r="1.8" fill="#e2c99d"/><circle cx="0" cy="2" r="1.8" fill="#e2c99d"/><circle cx="7" cy="2" r="1.8" fill="#e2c99d"/></g>'+
+     '<g transform="translate(139 258)"><circle class="identity-symbol-fill" cx="0" cy="0" r="25"/><path class="identity-symbol" d="M0 14 C-5 9 -16 1 -13 -7 C-10 -16 -1 -13 0 -7 C4 -16 14 -15 14 -6 C14 2 5 10 0 14Z"/></g>'+
+     '<g transform="translate(607 256)"><circle class="identity-symbol-fill" cx="0" cy="0" r="25"/><path class="identity-symbol" d="M-11 -12 H3 L12 -3 V12 H-11Z M3 -12 V-3 H12 M-5 3 H6 M-5 8 H6"/></g>'+
     '</svg>'+
    '</div>'+
   '</section>'+
