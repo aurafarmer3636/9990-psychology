@@ -1783,9 +1783,31 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
 .motion-footer{display:flex;justify-content:space-between;gap:15px;margin-top:24px;padding:11px 0 0;border-top:1px solid var(--line);font-size:8px;font-weight:800;letter-spacing:.09em;color:var(--muted)}
 .motion-footer a{color:var(--accent-deep);text-decoration:none;letter-spacing:0}
 .motion-footer a:hover{text-decoration:underline}
-.motion-reveal{opacity:0;transform:translateY(17px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1);transition-delay:calc(var(--motion-index,0)*85ms)}
+.motion-reveal{opacity:0;transform:translateY(17px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1);transition-delay:var(--motion-delay,0ms)}
 .motion-reveal.motion-in{opacity:1;transform:translateY(0)}
 @keyframes route-sweep{0%{transform:translateX(-110%)}55%,100%{transform:translateX(330%)}}
+/* Ambient motion and small interactions bring the course cards to life. */
+.motion-level-orbit{position:absolute;z-index:0;width:160px;height:160px;right:-35px;top:-28px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:50%;animation:level-orbit 22s linear infinite;pointer-events:none}
+.motion-level-orbit:before,.motion-level-orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 13%,transparent)}
+.motion-level-orbit:before{left:22px;top:20px}
+.motion-level-orbit:after{right:8px;bottom:34px;width:5px;height:5px;opacity:.55}
+.motion-level>*:not(.motion-level-orbit){position:relative;z-index:1}
+.motion-level-code{animation:code-drift 5.5s ease-in-out infinite}
+.motion-level-a2 .motion-level-code{animation-delay:-2.4s}
+.motion-level:after{content:"";position:absolute;z-index:0;top:-70%;left:-120%;width:65%;height:240%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);animation:card-shine 8s ease-in-out infinite;pointer-events:none}
+.motion-level-a2:after{animation-delay:-4s}
+.motion-route-symbol{animation:symbol-bob 3.4s ease-in-out infinite}
+.motion-route-step:nth-child(3) .motion-route-symbol{animation-delay:-1.1s}
+.motion-route-step:nth-child(4) .motion-route-symbol{animation-delay:-2.1s}
+.motion-approach-icon{animation:symbol-bob 4.2s ease-in-out infinite}
+.motion-approach:nth-child(2) .motion-approach-icon{animation-delay:-1s}
+.motion-approach:nth-child(3) .motion-approach-icon{animation-delay:-2s}
+.motion-approach:nth-child(4) .motion-approach-icon{animation-delay:-3s}
+@keyframes level-orbit{to{transform:rotate(360deg)}}
+@keyframes code-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes card-shine{0%,58%{left:-120%}78%,100%{left:150%}}
+@keyframes symbol-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
 @media(max-width:800px){
  .motion-route{grid-template-columns:repeat(2,minmax(0,1fr))}
  .motion-route-line{display:none}
@@ -1813,6 +1835,7 @@ html[data-content-width="wide"] .content{max-width:1580px!important}
  .motion-reveal{opacity:1;transform:none;transition:none}
  .motion-level,.motion-approach,.motion-route-step,.motion-level:before,.motion-level-code,.motion-approach-icon,.motion-approach-arrow{transition:none!important}
  .motion-route-line:after{animation:none}
+ .motion-level-orbit,.motion-level-code,.motion-level:after,.motion-route-symbol,.motion-approach-icon{animation:none!important}
 }
 </style>
 
@@ -2124,14 +2147,14 @@ function renderHome(){
   {id:'learning',symbol:'↗',name:'Learning',tag:'Experience & behaviour'},
   {id:'social',symbol:'◎',name:'Social',tag:'People & groups'}
  ];
- const pathwayMarkup=pathways.map((p,i)=>'<button class="motion-approach motion-reveal" style="--motion-index:'+i+'" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="motion-approach-icon">'+p.symbol+'</span><span class="motion-approach-name">'+p.name+'</span><span class="motion-approach-tag">'+p.tag+'</span><span class="motion-approach-arrow">↗</span></button>').join('');
+ const pathwayMarkup=pathways.map((p,i)=>'<button class="motion-approach motion-reveal" style="--motion-delay:'+i*75+'ms" onclick="exploreApproach(&quot;'+p.id+'&quot;)"><span class="motion-approach-icon">'+p.symbol+'</span><span class="motion-approach-name">'+p.name+'</span><span class="motion-approach-tag">'+p.tag+'</span><span class="motion-approach-arrow">↗</span></button>').join('');
  view.innerHTML=
  '<div class="motion-home">'+
   '<details class="motion-notice"><summary><span class="motion-notice-dot"></span>Development notice <span class="motion-notice-action">Read</span></summary><p>This website is currently under development. Some features may not function as intended, and the educational content may contain omissions or inaccuracies. Please independently verify information before relying on it.</p></details>'+
   '<div class="motion-credit"><span>Content provided by <strong>Huy Duong</strong></span><i aria-hidden="true">·</i><span>Designed &amp; developed by <strong>ChatGPT</strong></span></div>'+
   '<section class="motion-levels" aria-label="Choose a level">'+
-   '<button class="motion-level motion-reveal" style="--motion-index:0" onclick="nav(&quot;as&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">01 / COURSE</span><span class="motion-level-code">AS</span><span class="motion-level-title">AS Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
-   '<button class="motion-level motion-level-a2 motion-reveal" style="--motion-index:1" onclick="nav(&quot;alevel&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">02 / COURSE</span><span class="motion-level-code">A2</span><span class="motion-level-title">A2 Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
+   '<button class="motion-level motion-reveal" style="--motion-delay:0ms" onclick="nav(&quot;as&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">01 / COURSE</span><span class="motion-level-code">AS</span><span class="motion-level-title">AS Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
+   '<button class="motion-level motion-level-a2 motion-reveal" style="--motion-delay:80ms" onclick="nav(&quot;alevel&quot;)"><span class="motion-level-orbit" aria-hidden="true"></span><span class="motion-level-index">02 / COURSE</span><span class="motion-level-code">A2</span><span class="motion-level-title">A2 Level</span><span class="motion-level-bottom">Explore content <b>↗</b></span></button>'+
   '</section>'+
   '<div class="motion-level-links"><button onclick="openAssessment(&quot;as&quot;)">AS assessment ↗</button><button onclick="openAssessment(&quot;a2&quot;)">A2 assessment ↗</button><a href="https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf" target="_blank" rel="noopener">Official syllabus ↗</a></div>'+
   '<section class="motion-route-section motion-reveal">'+
