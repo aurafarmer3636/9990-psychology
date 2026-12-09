@@ -1542,6 +1542,173 @@ html[data-content-width="wide"] .content{max-width:1480px!important}
 .assessment-page-content .footer-note{margin-top:12px!important;padding-top:8px!important}
 @media(max-width:760px){.content{padding:14px 14px 24px!important}.assessment-page-content .assessment-grid{grid-template-columns:1fr}.assessment-level-tabs{flex-wrap:wrap}.assessment-page-heading h1{font-size:26px}}
 </style>
+<style id="course-layout-redesign">
+/* Structural redesign: one compact course landing flow, no empty two-column hero. */
+.content{max-width:1400px!important;margin:0 auto!important;padding:22px clamp(16px,2.2vw,34px) 48px!important}
+html[data-content-width="narrow"] .content{max-width:1080px!important}
+html[data-content-width="standard"] .content{max-width:1400px!important}
+html[data-content-width="wide"] .content{max-width:1580px!important}
+
+#view .landing{width:100%;min-width:0}
+#view .development-notice{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  margin:0 0 14px!important;padding:9px 12px!important;
+  border:1px solid var(--line)!important;border-left:3px solid var(--accent)!important;
+  border-radius:8px!important;background:var(--panel)!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+#view .development-notice strong{font-size:12px!important;white-space:nowrap!important}
+#view .opening-hero{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  align-items:stretch!important;gap:14px!important;padding:0 0 4px!important;
+}
+#view .opening-copy{width:100%!important;max-width:none!important;min-width:0!important}
+#view .opening-credit{margin:0 0 10px!important;gap:8px!important;font-size:13px!important}
+#view .opening-credit strong{font-size:17px!important}
+#view .opening-credit strong:first-of-type{font-size:18px!important}
+#view .opening-level-links{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:12px!important;margin:0!important;
+}
+#view .opening-level-choice{
+  min-height:82px!important;height:100%!important;padding:13px 15px!important;
+  border-radius:10px!important;background:var(--panel)!important;
+  border:1px solid var(--line)!important;box-shadow:none!important;
+}
+#view .opening-level-choice:hover{transform:translateY(-1px)!important;border-color:var(--accent)!important;background:var(--soft-surface)!important}
+#view .level-choice-copy strong{font-size:18px!important;line-height:1.25!important}
+#view .level-choice-copy small{font-size:12px!important;line-height:1.45!important;margin-top:4px!important}
+#view .level-choice-mark{width:34px!important;height:34px!important}
+#view .opening-level-item .assessment-toggle{
+  margin:4px 0 0 1px!important;padding:5px 0!important;
+  border:0!important;background:transparent!important;border-radius:0!important;
+  color:var(--accent-deep)!important;font-size:11px!important;font-weight:750!important;
+}
+#view .opening-level-item .assessment-toggle:hover{text-decoration:underline!important;background:transparent!important}
+#view .opening-syllabus{display:inline-flex!important;margin:7px 0 0!important;font-size:12px!important}
+#view .opening-visual{
+  display:grid!important;
+  grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr)!important;
+  grid-template-areas:"heading heading" "question flow" "question note" "footer footer"!important;
+  grid-template-rows:auto auto auto auto!important;
+  align-items:stretch!important;align-self:stretch!important;
+  gap:10px 18px!important;width:100%!important;min-width:0!important;
+  min-height:0!important;height:auto!important;margin:0!important;
+  padding:16px 18px!important;border:1px solid var(--line)!important;
+  border-radius:12px!important;background:var(--panel)!important;
+  color:var(--ink)!important;box-shadow:none!important;
+}
+#view .opening-visual:before,#view .opening-visual:after{display:none!important}
+#view .visual-heading{grid-area:heading!important;color:var(--muted)!important;font-size:9px!important;letter-spacing:.12em!important}
+#view .visual-question{
+  grid-area:question!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;max-width:none!important;min-height:116px!important;
+  margin:0!important;padding:13px 15px!important;border:1px solid var(--line)!important;
+  border-radius:9px!important;background:var(--soft-surface)!important;
+}
+#view .visual-label{color:var(--accent-deep)!important;font-size:8px!important;margin-bottom:7px!important}
+#view .visual-question strong{max-width:420px!important;color:var(--ink)!important;font-size:clamp(19px,2vw,24px)!important;line-height:1.2!important}
+#view .visual-question small{margin-top:7px!important;color:var(--muted)!important;font-size:11px!important;line-height:1.45!important}
+#view .visual-flow{
+  grid-area:flow!important;align-self:end!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr)!important;
+  gap:5px!important;width:100%!important;max-width:none!important;
+}
+#view .visual-step{
+  min-width:0!important;min-height:72px!important;padding:9px!important;
+  border:1px solid var(--line)!important;border-radius:8px!important;
+  background:var(--soft-surface)!important;
+}
+#view .visual-step-no{color:var(--accent-deep)!important}
+#view .visual-step b{margin-top:5px!important;color:var(--ink)!important;font-size:12px!important}
+#view .visual-step small{color:var(--muted)!important;font-size:10px!important;line-height:1.35!important}
+#view .visual-arrow{color:var(--accent-deep)!important;font-size:13px!important}
+#view .visual-note{grid-area:note!important;align-self:start!important;margin:0!important;color:var(--muted)!important;font-size:11px!important;line-height:1.45!important}
+#view .visual-note-mark{background:var(--soft-surface)!important;color:var(--accent-deep)!important}
+#view .visual-footer{
+  grid-area:footer!important;margin:2px 0 0!important;padding:9px 0 0!important;
+  border-top:1px solid var(--line)!important;color:var(--muted)!important;
+  font-size:9px!important;letter-spacing:.08em!important;
+}
+#view .visual-footer button{color:var(--accent-deep)!important;font-size:11px!important}
+#view .fact-strip{
+  margin:16px 0 26px!important;padding:11px 0!important;
+  border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;
+}
+#view .fact-strip>div{padding:0 16px!important;gap:8px!important}
+#view .fact-strip strong{font-size:28px!important}
+#view .fact-strip span{font-size:12px!important;line-height:1.4!important}
+#view .home-section{margin:28px 0!important;padding:0!important}
+#view .section-heading{align-items:end!important;gap:16px!important;margin:0 0 13px!important}
+#view .section-heading h2{font-size:clamp(26px,3vw,36px)!important;line-height:1.15!important}
+#view .section-heading>p{font-size:13px!important;line-height:1.55!important}
+#view .entry-grid,#view .approach-grid-home,#view .featured-study-section{gap:12px!important}
+#view .entry-card{min-height:0!important;padding:17px!important}
+#view .approach-tile{min-height:0!important;padding:17px!important}
+#view .landing-footer{margin-top:25px!important;padding-top:12px!important}
+
+#view .page-title{margin:0 0 17px!important;gap:14px!important}
+#view .level-intro{padding:2px 0 18px!important;margin:0 0 18px!important}
+#view .method-layout{gap:14px!important}
+#view .method-content{gap:10px!important}
+#view .method-block{padding:17px!important}
+#view .method-block h4{margin:13px 0 6px!important}
+#view .library-heading{margin-bottom:16px!important}
+#view .library-tools{margin-bottom:12px!important}
+#view .study-grid{gap:11px!important}
+#view .study-card{min-height:0!important;padding:16px!important}
+#view .detail-back{margin-bottom:8px!important}
+#view .detail-header{margin-bottom:12px!important;padding:19px 21px!important}
+#view .detail-grid{gap:12px!important}
+#view .detail-col{gap:10px!important}
+#view .detail-section{padding:15px!important}
+#view .tenmark-approach-grid,#view .tenmark-study-choices{gap:10px!important}
+
+@media(max-width:900px){
+  #view .opening-visual{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:9px 12px!important}
+  #view .visual-step{padding:8px 7px!important}
+}
+@media(max-width:700px){
+  .content{padding:16px 15px 32px!important}
+  #view .development-notice{display:block!important}
+  #view .development-notice strong{display:inline!important;margin-right:6px!important}
+  #view .opening-hero{gap:12px!important}
+  #view .opening-credit{font-size:12px!important}
+  #view .opening-credit strong,#view .opening-credit strong:first-of-type{font-size:15px!important}
+  #view .opening-level-links{grid-template-columns:1fr!important;gap:7px!important}
+  #view .opening-level-choice{min-height:0!important;padding:11px 12px!important}
+  #view .opening-visual{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"heading" "question" "flow" "note" "footer"!important;
+    gap:9px!important;padding:13px!important;
+  }
+  #view .visual-question{min-height:0!important;padding:12px!important}
+  #view .visual-question strong{font-size:20px!important}
+  #view .visual-flow{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 8px minmax(0,1fr)!important;gap:3px!important}
+  #view .visual-step{min-height:68px!important;padding:7px 6px!important}
+  #view .visual-step b{font-size:11px!important}
+  #view .visual-step small{font-size:9px!important}
+  #view .visual-note{font-size:10px!important}
+  #view .fact-strip{margin:12px 0 21px!important;padding:9px 0!important}
+  #view .fact-strip>div{padding:0 8px!important;gap:4px!important}
+  #view .fact-strip strong{font-size:23px!important}
+  #view .fact-strip span{font-size:9px!important}
+  #view .home-section{margin:23px 0!important}
+  #view .section-heading{display:block!important}
+  #view .section-heading>p{margin-top:6px!important}
+  #view .entry-grid,#view .approach-grid-home,#view .featured-study-section{grid-template-columns:1fr!important}
+  #view .method-block{padding:14px!important}
+  #view .detail-header{padding:15px!important}
+  #view .detail-section{padding:13px!important}
+}
+@media(max-width:390px){
+  #view .visual-flow{grid-template-columns:minmax(0,1fr) 5px minmax(0,1fr) 5px minmax(0,1fr)!important;gap:2px!important}
+  #view .visual-step small{font-size:8px!important}
+  #view .visual-arrow{font-size:10px!important}
+  #view .fact-strip>div{padding:0 5px!important}
+  #view .fact-strip span{font-size:8px!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
