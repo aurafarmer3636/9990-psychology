@@ -1917,6 +1917,39 @@ html[data-reduce-motion="true"] .psychology-identity *{animation:none!important;
 #view .study-card .card-bottom{margin-top:auto!important}
 </style>
 
+
+<style id="core-study-motion">
+@keyframes core-study-card-enter{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes core-study-section-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#view .study-grid .study-card{animation:core-study-card-enter .48s cubic-bezier(.2,.7,.25,1) both;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#view .study-grid .study-card:nth-child(2){animation-delay:45ms}
+#view .study-grid .study-card:nth-child(3){animation-delay:90ms}
+#view .study-grid .study-card:nth-child(4){animation-delay:135ms}
+#view .study-grid .study-card:nth-child(5){animation-delay:180ms}
+#view .study-grid .study-card:nth-child(6){animation-delay:225ms}
+#view .study-grid .study-card:nth-child(7){animation-delay:270ms}
+#view .study-grid .study-card:nth-child(8){animation-delay:315ms}
+#view .study-grid .study-card:nth-child(9){animation-delay:360ms}
+#view .study-grid .study-card:nth-child(10){animation-delay:405ms}
+#view .study-grid .study-card:nth-child(11){animation-delay:450ms}
+#view .study-grid .study-card:nth-child(12){animation-delay:495ms}
+#view .study-grid .study-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(24,47,62,.12)}
+#view .study-grid .study-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#view .study-note-header{animation:core-study-section-enter .42s ease both}
+#view .study-fact{animation:core-study-section-enter .46s ease both}
+#view .study-fact:nth-child(2){animation-delay:70ms}
+#view .study-fact:nth-child(3){animation-delay:140ms}
+#view .study-notes .detail-section{animation:core-study-section-enter .42s ease both}
+#view .study-note-column .detail-section:nth-child(2){animation-delay:55ms}
+#view .study-note-column .detail-section:nth-child(3){animation-delay:110ms}
+#view .study-note-column .detail-section:nth-child(4){animation-delay:165ms}
+#view .study-note-column .detail-section:nth-child(5){animation-delay:220ms}
+#view .study-note-column .detail-section:nth-child(6){animation-delay:275ms}
+#view .study-note-column .detail-section:nth-child(7){animation-delay:330ms}
+@media(prefers-reduced-motion:reduce){#view .study-grid .study-card,#view .study-note-header,#view .study-fact,#view .study-notes .detail-section{animation:none!important;transition:none!important;transform:none!important}}
+html[data-reduce-motion="true"] #view .study-grid .study-card,html[data-reduce-motion="true"] #view .study-note-header,html[data-reduce-motion="true"] #view .study-fact,html[data-reduce-motion="true"] #view .study-notes .detail-section{animation:none!important;transition:none!important;transform:none!important}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -2798,16 +2831,14 @@ for (const [id, note] of Object.entries(fullStudyNotes)) {
   delete target.missingSections;
 }
 function renderStudies(){
- const filtered=studies.filter(s=>(activeApproach==='all'||s.approach===activeApproach)&&(`${s.name} ${s.short} ${s.psych} ${s.method}`.toLowerCase().includes(searchTerm.toLowerCase())));
+ const filtered=studies.filter(s=>activeApproach==='all'||s.approach===activeApproach);
  const cards=filtered.map(s=>{
   const n=String(studies.indexOf(s)+1).padStart(2,'0');
   return '<button class="study-card '+s.approach+'" onclick="openStudy(&quot;'+s.id+'&quot;)"><div class="study-card-top"><span class="tag '+s.approach+'">'+approaches[s.approach].name+'</span></div><span class="study-index">STUDY '+n+'</span><h3>'+s.name+'</h3><div class="card-bottom"><span class="study-card-link">Explore study <span>↗</span></span></div></button>';
  }).join('');
- view.innerHTML='<div class="library-tools"><div class="filters"><button class="filter '+(activeApproach==='all'?'active':'')+'" onclick="setApproach(&quot;all&quot;)">All studies</button>'+Object.entries(approaches).map(([id,a])=>'<button class="filter approach-filter '+id+' '+(activeApproach===id?'active':'')+'" onclick="setApproach(&quot;'+id+'&quot;)">'+a.name+'</button>').join('')+'</div><div class="search"><input id="searchInput" placeholder="Search a study, topic or method…" value="'+escapeHtml(searchTerm)+'"></div></div>'+
- '<div class="grid study-grid">'+cards+'</div>'+(filtered.length===0?'<div class="empty">No study matches that search. Try another name, concept or method.</div>':'')+
+ view.innerHTML='<div class="library-tools"><div class="filters"><button class="filter '+(activeApproach==='all'?'active':'')+'" onclick="setApproach(&quot;all&quot;)">All studies</button>'+Object.entries(approaches).map(([id,a])=>'<button class="filter approach-filter '+id+' '+(activeApproach===id?'active':'')+'" onclick="setApproach(&quot;'+id+'&quot;)">'+a.name+'</button>').join('')+'</div></div>'+
+ '<div class="grid study-grid">'+cards+'</div>'+
  '<div class="library-footnote">Each study is organised around its background, aim, methodology, sample, procedure, results, conclusion, evaluation and ethical considerations.</div>';
- const input=document.getElementById('searchInput');
- input.addEventListener('input',e=>{searchTerm=e.target.value;renderStudies();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});
 }
 function studySafe(value){return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function studyBlock(value){if(Array.isArray(value))return '<ul>'+value.map(item=>'<li>'+studySafe(item)+'</li>').join('')+'</ul>';return '<p>'+studySafe(value||'')+'</p>';}
