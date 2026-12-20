@@ -1,0 +1,114 @@
+.bio-launch, .bio-title, .bio-ref, .bio-actions, .bio-part label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.bio-launch {
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  margin: 1.25rem 0;
+  padding: 1.3rem var(--card-pad);
+  color: var(--muted);
+}
+.bio-launch:hover, .bio-nav a:hover { border-color: var(--accent); }
+.bio-launch strong {
+  display: block;
+  font: 400 1.65rem/1.2 var(--serif);
+  color: var(--ink);
+  margin: .3rem 0;
+}
+.bio-launch .filter { flex-shrink: 0; }
+.bio-practice { max-width: 68rem; margin: auto; }
+.bio-title { margin-bottom: 1.6rem; flex-wrap: wrap; }
+.bio-title h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); margin-top: .3rem; }
+.bio-workspace {
+  display: grid;
+  grid-template-columns: minmax(14.5rem, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2.3rem);
+}
+.bio-nav { display: grid; gap: .45rem; }
+.bio-nav a {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem .85rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.bio-nav small { display: block; margin-top: .25rem; color: var(--muted); font-weight: 400; }
+.bio-nav [aria-current] { background: var(--soft); color: var(--accent); }
+.bio-number {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+}
+.bio-nav [aria-current] .bio-number { background: var(--accent-surface); color: var(--accent-text); }
+.bio-sheet, .bio-dialog {
+  color: var(--body);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  padding: var(--card-pad);
+  border-radius: var(--radius);
+}
+.bio-ref { color: var(--accent); margin-bottom: .6rem; }
+.bio-source, .bio-help { font-size: .92rem; color: var(--muted); margin-top: .45rem; }
+.bio-sheet h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.bio-part { margin-top: 1.35rem; }
+.bio-part label { align-items: baseline; color: var(--ink); line-height: 1.5; }
+.bio-part b { color: var(--accent); }
+.bio-part label > b { flex: none; white-space: nowrap; }
+.bio-part textarea {
+  display: block;
+  width: 100%;
+  margin-top: .55rem;
+  padding: .75rem 1rem;
+  min-height: 3.2rem;
+  resize: vertical;
+  border: 1px solid var(--edge);
+  border-radius: .8rem;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  scroll-margin-top: calc(var(--header) + 1rem);
+}
+.bio-part textarea::placeholder { color: var(--muted); }
+.bio-feedback, .bio-status, .bio-dialog strong, .bio-next, .bio-dialog a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.bio-feedback { margin-top: .4rem; font-size: .92rem; }
+.bio-actions { margin: 1.5rem 0 .8rem; flex-wrap: wrap; justify-content: flex-start; gap: .75rem; }
+.bio-actions :disabled { cursor: default; opacity: .65; }
+.bio-actions .active:enabled:hover { box-shadow: 0 0 0 3px var(--soft); }
+.bio-next { margin-left: auto; }
+.bio-next:hover, .bio-dialog a:hover { text-decoration: underline; }
+.bio-dialog { width: min(38rem, 92vw); max-height: 85dvh; overscroll-behavior: contain; }
+.bio-dialog::backdrop { background: rgb(8 10 34 / 64%); }
+.bio-guidance { margin: 1.25rem 0; }
+.bio-guidance section { border-top: 1px solid var(--edge); padding: .85rem 0; }
+.bio-guidance p { margin-top: .3rem; }
+@media (max-width: 850px) {
+  .bio-workspace { grid-template-columns: minmax(0,1fr); }
+  .bio-nav { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .bio-nav a { padding: .6rem .35rem; font-size: .9rem; flex-direction: column; text-align: center; gap: .35rem; overflow-wrap: anywhere; }
+  .bio-number { width: 1.7rem; height: 1.7rem; }
+}
+@media (max-width: 560px) {
+  .bio-launch { flex-direction: column; align-items: flex-start; }
+  .bio-title { gap: .6rem; margin-bottom: 1rem; }
+  .bio-sheet, .bio-dialog { padding: 1.1rem; }
+  .bio-actions > * { width: 100%; text-align: center; }
+  .bio-next { padding: .5rem; }
+}

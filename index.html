@@ -10,6 +10,7 @@
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="biological.css">
 </head>
 <body>
 <div class="app">
@@ -70,6 +71,7 @@
  </section>
 </div>
 
+<script src="biological.js"></script>
 <script>
 const approaches = {
  bio:{name:'Biological',symbol:'◉',desc:'Explains behaviour through brain activity, hormones, genetics and evolution.',assumptions:['Behaviour, cognitions and emotions can be explained in terms of the working of the brain and the effects of hormones, genetics and evolution.','Similarities and differences between people can be understood in terms of biological factors and their interaction with other factors.'],color:'bio'},
@@ -290,7 +292,13 @@ function nav(viewName){
 function restoreRouteFromUrl(){
  const route=decodeURIComponent(window.location.hash.slice(1));
  activeStudy=null;
- if(route.startsWith('study/')){
+ if(route.split('/')[0]==='biological-practice'){
+  currentView='studies';
+  activeApproach='bio';
+  updateNavigationChrome();
+  biologicalPractice.open(route.split('/')[1]);
+  return;
+ }else if(route.startsWith('study/')){
   const id=route.slice(6);
   if(studies.some(s=>s.id===id)){currentView='studies';activeStudy=id;}
   else currentView='home';
@@ -583,7 +591,7 @@ const debateContent = [
 ];
 function renderApproaches(){
  view.innerHTML='<div class="page-title"><div><div class="eyebrow">AS LEVEL CONTENT</div><h1>Psychological approaches</h1><p>The four approaches provide different frameworks for explaining behaviour, cognition and emotion.</p></div><button class="text-link" onclick="nav(&quot;as&quot;)">← AS Level Content</button></div><div class="method-content">'+
- Object.entries(approaches).map(([id,a],i)=>'<section class="method-block"><div class="eyebrow">APPROACH '+String(i+1).padStart(2,'0')+'</div><h2>'+a.name+'</h2><p class="sub">'+a.desc+'</p><h4>Main assumptions</h4><ul>'+a.assumptions.map(x=>'<li>'+x+'</li>').join('')+'</ul></section>').join('')+'</div>';
+ Object.entries(approaches).map(([id,a],i)=>'<section class="method-block"><div class="eyebrow">APPROACH '+String(i+1).padStart(2,'0')+'</div><h2>'+a.name+'</h2><p class="sub">'+a.desc+'</p><h4>Main assumptions</h4><ul>'+a.assumptions.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(id==='bio'?biologicalPractice.link():'')+'</section>').join('')+'</div>';
 }
 function asAssessmentMarkup(){return '<h3 class="home-assessment-title">AS assessment</h3><p class="sub">Two compulsory written papers. Both papers must be taken in the same examination series.</p>'+
 '<div class="assessment-summary"><div><span class="eyebrow">AS LEVEL</span><strong>2 papers</strong><small>120 marks in total</small></div><div><span class="eyebrow">EACH PAPER</span><strong>1 hour 30 minutes</strong><small>60 marks</small></div><div><span class="eyebrow">ASSESSMENT</span><strong>Externally assessed</strong><small>50% per paper</small></div></div>'+
@@ -912,6 +920,7 @@ function renderStudies(){
  }).join('');
  view.innerHTML='<div class="library-tools"><div class="filters"><button class="filter '+(activeApproach==='all'?'active':'')+'" onclick="setApproach(&quot;all&quot;)">All studies</button>'+Object.entries(approaches).map(([id,a])=>'<button class="filter approach-filter '+id+' '+(activeApproach===id?'active':'')+'" onclick="setApproach(&quot;'+id+'&quot;)">'+a.name+'</button>').join('')+'</div></div>'+
  '<div class="grid study-grid">'+cards+'</div>'+
+ (activeApproach==='bio'?biologicalPractice.link():'')+
  '<div class="library-footnote">Each study is organised around its background, aim, methodology, sample, procedure, results, conclusion, evaluation and ethical considerations.</div>';
 }
 function studySafe(value){return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
@@ -937,6 +946,7 @@ renderStudyDetail = function(){
  view.innerHTML='<button class="detail-back" onclick="activeStudy=null;nav(\'studies\')">← Back to core studies</button>'+
  '<div class="detail-header study-note-header"><div class="study-meta"><span class="tag '+s.approach+'">'+studySafe(a.name)+' approach</span><span class="page-ref">'+s.year+'</span></div><h1>'+studySafe(s.name)+'</h1><p>'+studySafe(s.psych)+'</p></div>'+
  '<div class="study-note-intro"><div class="study-fact-grid">'+cards+'</div><p class="study-note-hint">Read the research question first, then follow how the evidence was collected and what the findings can and cannot show.</p></div>'+
+ (s.approach==='bio'?biologicalPractice.link(s.id):'')+
  '<div class="study-notes">'+rows+'</div>';
 };
 restoreRouteFromUrl();
