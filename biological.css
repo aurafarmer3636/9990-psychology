@@ -64,6 +64,24 @@
 }
 .bio-ref { color: var(--accent); margin-bottom: .6rem; }
 .bio-source, .bio-help { font-size: .92rem; color: var(--muted); margin-top: .45rem; }
+.bio-paper {
+  display: block;
+  margin-top: 1.2rem;
+  color: var(--accent);
+  text-align: right;
+  font-weight: 700;
+  font-size: .92rem;
+}
+.bio-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: .45rem;
+  border: 1px solid var(--edge);
+  border-radius: .75rem;
+  cursor: zoom-in;
+}
+.bio-paper:hover span { text-decoration: underline; }
 .bio-sheet h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
 .bio-part { margin-top: 1.35rem; }
 .bio-part label { align-items: baseline; color: var(--ink); line-height: 1.5; }
