@@ -25,6 +25,7 @@ const biologicalPractice = (() => {
       id: 'hassett', study: 'Hassett et al.', topic: 'Monkey toy preferences',
       paper: 12, number: 1,
       image: 'hassett-9990-12-mj26-q1.webp',
+      schemeImage: 'hassett-9990-12-mj26-q1-ms.webp',
       stem: 'In the study by Hassett et al. (monkey toy preferences), there were two categories of toy used. One category was labelled ‘wheeled’.',
       parts: [
         {
@@ -285,8 +286,13 @@ const biologicalPractice = (() => {
           </nav>
           <form class="bio-sheet" autocomplete="off">
             <div class="bio-ref"><span class="eyebrow">Question ${index + 1} of 3</span><b>${total} marks</b></div>
-            <h2>${question.topic}</h2>
-            <p class="bio-source">${question.study} · ${question.image ? 'Cambridge' : 'Adapted from'} ${ref}</p>
+            <div class="bio-heading">
+              <div>
+                <h2>${question.topic}</h2>
+                <p class="bio-source">${question.study} · ${question.image ? 'Cambridge' : 'Adapted from'} ${ref}</p>
+              </div>
+              <button type="button" class="filter" id="bio-review" aria-haspopup="dialog" aria-controls="bio-scheme">Mark scheme</button>
+            </div>
             ${question.image ? `
               <a class="bio-paper" href="${question.image}" target="_blank" rel="noopener">
                 <img src="${question.image}" width="1728" height="1331" alt="${question.stem}">
@@ -300,20 +306,26 @@ const biologicalPractice = (() => {
             </div>`).join('')}
             <div class="bio-actions">
               <button type="submit" class="filter active">Mark my answer</button>
-              <button type="button" class="filter" id="bio-review" aria-haspopup="dialog" hidden>View mark scheme</button>
               ${next ? `<a class="bio-next" href="${route(next.id)}">Next question →</a>` : ''}
             </div>
             <p role="status" class="bio-status"></p>
-            <p class="bio-help">Marks are estimates. Your answers stay on this device. Submit an attempt to unlock the mark scheme.</p>
+            <p class="bio-help">Marks are estimates. Your answers stay on this device.</p>
           </form>
         </div>
-        <dialog class="bio-dialog" aria-labelledby="bio-scheme-title">
+        <dialog id="bio-scheme" class="bio-dialog${question.schemeImage ? ' bio-dialog-wide' : ''}" aria-labelledby="bio-scheme-title">
           <div class="bio-ref"><span class="eyebrow">${question.study}</span><button type="button" class="filter">Close</button></div>
-          <h2 id="bio-scheme-title">Practice mark scheme</h2>
+          <h2 id="bio-scheme-title">${question.schemeImage ? 'Cambridge mark scheme' : 'Practice mark scheme'}</h2>
           <p class="bio-source">${ref}</p>
-          <div class="bio-guidance"></div>
+          ${question.schemeImage ? `
+            <a class="bio-paper" href="${question.schemeImage}" target="_blank" rel="noopener">
+              <img src="${question.schemeImage}" width="2048" height="1174" alt="Hassett et al. mark scheme for parts (a), (b) and (c)">
+              <span>Open full-size mark scheme ↗</span>
+            </a>` : `
+            <div class="bio-guidance">${question.parts.map((part, i) =>
+              `<section><strong>${multi ? 'Part ' + partName(i) + ' · ' : ''}${part.max} ${part.max === 1 ? 'mark' : 'marks'}</strong>
+                <p>${part.guide}</p></section>`).join('')}</div>`}
           <a href="${source(question)}" target="_blank" rel="noopener noreferrer">Original question on PaperGrinder ↗</a>
-          <p class="bio-source">Select Answer there to see the original mark scheme.</p>
+          ${question.schemeImage ? '' : '<p class="bio-source">Select Answer there to see the original mark scheme.</p>'}
         </dialog>
       </section>`;
     const form = view.querySelector('.bio-sheet');
@@ -333,7 +345,6 @@ const biologicalPractice = (() => {
       const hasAnswer = state.answers.some(answer => answer.trim());
       submit.disabled = !hasAnswer || state.pending || !!state.scores;
       submit.textContent = state.pending ? 'Marking…' : state.scores ? 'Marked' : 'Mark my answer';
-      review.hidden = !state.scores;
       fields.forEach((field, i) => {
         field.readOnly = state.pending;
         feedback[i].hidden = !state.scores;
@@ -374,10 +385,6 @@ const biologicalPractice = (() => {
     };
     form.addEventListener('graded', refresh);
     review.onclick = () => {
-      if (!state.scores) return;
-      dialog.querySelector('.bio-guidance').innerHTML = question.parts.map((part, i) =>
-        `<section><strong>${multi ? 'Part ' + partName(i) : 'Your answer'} · ${state.scores[i]}/${part.max}</strong>
-          <p>${part.guide}</p></section>`).join('');
       dialog.showModal();
       dialog.scrollTop = 0;
     };

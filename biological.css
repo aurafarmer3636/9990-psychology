@@ -63,6 +63,14 @@
   border-radius: var(--radius);
 }
 .bio-ref { color: var(--accent); margin-bottom: .6rem; }
+.bio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .85rem;
+}
+.bio-heading button { background: var(--soft); }
 .bio-source, .bio-help { font-size: .92rem; color: var(--muted); margin-top: .45rem; }
 .bio-paper {
   display: block;
@@ -113,6 +121,9 @@
 .bio-next { margin-left: auto; }
 .bio-next:hover, .bio-dialog a:hover { text-decoration: underline; }
 .bio-dialog { width: min(38rem, 92vw); max-height: 85dvh; overscroll-behavior: contain; }
+.bio-dialog-wide { width: min(76rem, 96vw); max-height: 94dvh; }
+.bio-dialog-wide .bio-paper { margin: 1rem 0; }
+.bio-dialog-wide .bio-paper img { border-radius: 0; }
 .bio-dialog::backdrop { background: rgb(8 10 34 / 64%); }
 .bio-guidance { margin: 1.25rem 0; }
 .bio-guidance section { border-top: 1px solid var(--edge); padding: .85rem 0; }
