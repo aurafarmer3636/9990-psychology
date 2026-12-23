@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -173,6 +173,12 @@
 <script src="biological.js?v=3"></script>
 <script src="investigation.js"></script>
 <script>
+const approachCaptions = {
+ bio: 'How the brain and body shape behaviour',
+ cognitive: 'How we make sense of information',
+ learning: 'How experience changes what we do',
+ social: 'How other people influence what we do'
+};
 const approaches = {
  bio:{name:'Biological',symbol:'◉',desc:'Explains behaviour through brain activity, hormones, genetics and evolution.',assumptions:['Behaviour, cognitions and emotions can be explained in terms of the working of the brain and the effects of hormones, genetics and evolution.','Similarities and differences between people can be understood in terms of biological factors and their interaction with other factors.'],color:'bio'},
  cognitive:{name:'Cognitive',symbol:'◇',desc:'Studies information processing, attention, memory, thinking and individual differences.',assumptions:['Information is processed through the same route in all humans: input → process → output, in a similar way to a computer.','People have individual differences in cognitive processing, including attention, language, thinking and memory; these processes can help explain behaviour and emotion.'],color:'cognitive'},
@@ -543,7 +549,14 @@ function renderTenMarks(updateAnswers = false){
   const tiles=approachOrder.map(id=>{
    const meta=approachMeta[id];
    const count=studies.filter(st=>st.approach===id&&Array.isArray(tenMarkEvaluation[st.id])&&tenMarkEvaluation[st.id].length).length;
-   return '<button class="tenmark-approach-card '+id+'" onclick="openTenMarkApproach(&quot;'+id+'&quot;)"><span class="approach-art" aria-hidden="true"></span><span class="section-overline">'+String(count).padStart(2,'0')+' CORE STUDIES</span><h2>'+meta.name+'</h2><p>'+meta.description+'</p><span class="tenmark-card-link">View sample answers ↗</span></button>';
+   return `<button class="tenmark-approach-card ${id}" onclick="openTenMarkApproach('${id}')">
+    <span class="approach-art" aria-hidden="true"></span>
+    <span class="approach-caption">${approachCaptions[id]}</span>
+    <span class="section-overline">${String(count).padStart(2,'0')} CORE STUDIES</span>
+    <h2>${meta.name}</h2>
+    <p>${meta.description}</p>
+    <span class="tenmark-card-link">View sample answers ↗</span>
+   </button>`;
   }).join('');
   content+='<div class="tenmark-list-heading"><h2>Four psychological approaches</h2></div><div class="tenmark-approach-grid">'+tiles+'</div>'+framework;
  }else if(!tenMarkSelectedStudy){
@@ -967,8 +980,11 @@ function renderStudies() {
   <div class="study-grid">
    ${filtered.map(s => `
     <button class="study-card ${s.approach}" onclick="openStudy('${s.id}')">
-     <span class="tag ${s.approach}">${approaches[s.approach].name}</span>
-     <span class="approach-art" aria-hidden="true"></span>
+     <span class="study-approach">
+      <span class="tag ${s.approach}">${approaches[s.approach].name}</span>
+      <span class="approach-caption">${approachCaptions[s.approach]}</span>
+      <span class="approach-art" aria-hidden="true"></span>
+     </span>
      <h3>${studySafe(s.name)}</h3>
      <span class="card-bottom study-card-link">Explore study <span aria-hidden="true">→</span></span>
     </button>`).join('')}

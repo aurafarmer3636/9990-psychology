@@ -716,33 +716,60 @@ a.detail-back { display: inline-block; }
   width: var(--art-size);
   height: var(--art-size);
   margin: auto;
-  background: url('approaches.webp?v=6') no-repeat var(--art-position)/200% 200%;
+  background: url('approaches.webp?v=7') no-repeat var(--art-position)/200% 200%;
   mix-blend-mode: multiply;
   transition: transform .35s var(--ease);
 }
-button:hover > .approach-art::after { transform: scale(1.05); }
-.tenmark-approach-card { padding-top: 0; overflow: hidden; }
+button:hover .approach-art::after { transform: scale(1.05); }
+.approach-caption {
+  font-size: .9rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.tenmark-approach-card {
+  --card-inset: clamp(1.3rem, 2vw, 2rem);
+  padding: 0 var(--card-inset) var(--card-inset);
+  overflow: hidden;
+}
+.tenmark-approach-card :is(.approach-art, .approach-caption) {
+  margin-inline: calc(-1 * var(--card-inset));
+  align-self: stretch;
+}
 .tenmark-approach-card .approach-art {
   --art-size: min(11rem, 200px);
   height: var(--art-size);
-  margin: 0 calc(-1 * clamp(1.3rem, 2vw, 2rem)) 1.3rem;
-  align-self: stretch;
+}
+.tenmark-approach-card .approach-caption {
+  padding: .15rem 1rem .95rem;
+  margin-bottom: 1rem;
+  background: var(--paper);
+  color: var(--night);
+  text-align: center;
+  font-weight: 700;
 }
 .tenmark-approach-card .section-overline { font-size: .73rem; }
 .library-tools { display: flex; flex-wrap: wrap; gap: 1.3rem; align-items: center; justify-content: space-between; margin-bottom: 1.65rem; }
 .library-tools .filters { margin: 0; }
 .library-tools h1 { font-size: clamp(2.35rem, 4.1vw, 3.7rem); }
-.study-card .approach-art {
+.study-approach {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .45rem 1rem;
+  justify-items: start;
+  align-items: center;
+}
+.study-approach .approach-caption { color: var(--muted); }
+.study-approach .approach-art {
   --art-size: 4.75rem;
-  position: absolute;
-  right: 1.1rem;
-  top: .8rem;
+  grid-column: 2;
+  grid-row: 1 / 3;
   width: var(--art-size);
   height: var(--art-size);
   border-radius: 20%;
   overflow: hidden;
 }
-.study-card h3 { margin: 2.7rem 0 1.55rem; }
+.study-card h3 { margin: 1.3rem 0 1.55rem; }
 .study-card-link { display: flex; gap: .6rem; align-items: center; }
 .study-jump { display: flex; align-items: center; gap: .85rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .topic-picker { display: none; }
