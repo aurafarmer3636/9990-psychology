@@ -1,0 +1,69 @@
+.plan-guide { max-width: 68rem; margin: auto; }
+.plan-guide .detail-back { display: inline-block; }
+.plan-guide header h1 { margin: .4rem 0 .65rem; }
+.plan-guide header p { font-size: 1.12rem; max-width: 66ch; color: var(--muted); }
+.plan-intro {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--card-pad);
+  margin: 2rem 0 2.6rem;
+  padding: var(--card-pad);
+  background: var(--night);
+  color: var(--cream);
+  border-radius: var(--radius);
+}
+.plan-intro .eyebrow { color: var(--star); }
+.plan-intro h3 { margin: .5rem 0 .7rem; color: var(--cream); font-size: 1.45rem; }
+.plan-intro p { font-size: .97rem; color: #e4e2fb; }
+.plan-note { max-width: 82ch; margin: .7rem 0 1.25rem; color: var(--muted); }
+.plan-guide .filters { gap: .5rem; margin-bottom: 1.25rem; }
+.plan-guide .filter { padding: .63rem 1rem; }
+.plan-paper, .plan-sources {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.plan-task, .plan-text, .plan-eval, .plan-sources > div { padding: var(--card-pad); }
+.plan-task { background: var(--soft); }
+.plan-paper h3 { margin: .45rem 0 0; max-width: 56ch; line-height: 1.28; }
+.plan-bar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.plan-bar .filter { font-size: .85rem; padding: .5rem .8rem; }
+.plan-line {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 1.4rem;
+  padding-top: 1.05rem;
+  margin-top: 1.05rem;
+  border-top: 1px solid var(--edge);
+}
+.plan-line strong, .plan-paper aside strong, .plan-eval strong { color: var(--accent); }
+.plan-plain .plan-line { display: block; margin: .85rem auto 0; padding: 0; border: none; max-width: 74ch; }
+.plan-plain .plan-line strong { display: none; }
+.plan-paper aside {
+  border-left: .22rem solid var(--accent);
+  margin: 0 var(--card-pad) var(--card-pad);
+  padding: 1rem 1.3rem;
+  background: var(--soft);
+  border-radius: 0 .75rem .75rem 0;
+}
+.plan-paper aside strong, .plan-eval strong { margin-right: .4rem; }
+.plan-eval { border-top: 1px solid var(--edge); }
+.plan-eval p { margin-top: 1rem; max-width: 82ch; }
+.plan-sources { margin-top: 1.3rem; }
+.plan-sources summary { padding: 1.3rem var(--card-pad); cursor: pointer; font-weight: 700; color: var(--accent); }
+.plan-sources > div { padding-top: 0; }
+.plan-sources p { max-width: 80ch; margin: .6rem 0; }
+.plan-sources h3:not(:first-child) { margin-top: 1.6rem; }
+.plan-sources a { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 56rem) {
+  .plan-intro, .plan-line { grid-template-columns: 1fr; }
+  .plan-line { gap: .3rem; }
+  .plan-intro h3 { margin: .3rem 0; }
+  .plan-guide .filter { padding: .55rem .8rem; }
+}
+@media (max-width: 32rem) {
+  .plan-launch { flex-direction: column; align-items: flex-start; }
+  .plan-bar { flex-wrap: wrap; }
+}
