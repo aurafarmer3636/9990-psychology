@@ -716,7 +716,7 @@ a.detail-back { display: inline-block; }
   width: var(--art-size);
   height: var(--art-size);
   margin: auto;
-  background: url('approaches.webp') no-repeat var(--art-position)/200% 200%;
+  background: url('approaches.webp?v=2') no-repeat var(--art-position)/200% 200%;
   mix-blend-mode: multiply;
   transition: transform .35s var(--ease);
 }
