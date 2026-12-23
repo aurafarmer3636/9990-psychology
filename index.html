@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=15">
+<link rel="stylesheet" href="site.css?v=16">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -323,8 +323,32 @@ function restoreRouteFromUrl(){
 document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
 window.addEventListener('hashchange',restoreRouteFromUrl);
 function render(){
+ clearTimeout(examTimer);
  window.scrollTo({top:0,behavior:'instant'});
  if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,assessment:renderAssessment,}[currentView]||renderHome)();}
+let examTimer;
+function updateExamCountdowns(){
+ clearTimeout(examTimer);
+ const papers = view.querySelectorAll('.exam-paper');
+ if (!papers.length || document.hidden) return;
+ // Count calendar days in the exam time zone (UTC+7), regardless of visitor location.
+ const day = 86400000;
+ const now = Date.now() + 7 * 3600000;
+ const today = Math.floor(now / day);
+ for (const paper of papers) {
+  const date = paper.querySelector('time').dateTime;
+  const days = Date.parse(date) / day - today;
+  const count = paper.querySelector('.exam-count');
+  if (days > 0) {
+   count.innerHTML = `<strong>${days}</strong> ${days === 1 ? 'day' : 'days'} left`;
+  } else {
+   count.textContent = days === 0 ? 'Today' : 'Ended';
+  }
+ }
+ examTimer = setTimeout(updateExamCountdowns, day - (now % day) + 50);
+}
+document.addEventListener('visibilitychange', updateExamCountdowns);
+window.addEventListener('pageshow', updateExamCountdowns);
 function renderHome(){
  const syllabus = 'https://www.cambridgeinternational.org/Images/721433-2027-syllabus.pdf';
  view.innerHTML = `
@@ -341,6 +365,30 @@ function renderHome(){
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></svg>
       2027 syllabus <span>↗</span>
      </a>
+    </div>
+   </section>
+   <section class="exam-countdown" aria-labelledby="exam-heading">
+    <div class="exam-heading">
+     <h2 id="exam-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>AS Level exam countdown</h2>
+     <span>May/June 2027</span>
+    </div>
+    <div class="exam-papers">
+     <article class="exam-paper">
+      <div>
+       <span class="exam-code">Paper 1 · 9990/12</span>
+       <h3>Approaches, Issues and Debates</h3>
+       <time datetime="2027-04-27">Tuesday 27 April 2027</time> <span class="exam-session">AM</span>
+      </div>
+      <div class="exam-count"></div>
+     </article>
+     <article class="exam-paper">
+      <div>
+       <span class="exam-code">Paper 2 · 9990/22</span>
+       <h3>Research Methods</h3>
+       <time datetime="2027-04-29">Thursday 29 April 2027</time> <span class="exam-session">AM</span>
+      </div>
+      <div class="exam-count"></div>
+     </article>
     </div>
    </section>
    <section class="courses" aria-label="Choose a level">
@@ -370,6 +418,7 @@ function renderHome(){
     </a>
    </footer>
   </div>`;
+ updateExamCountdowns();
 }
 function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
 let assessmentLevel='as';
