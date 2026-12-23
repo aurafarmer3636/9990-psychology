@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -967,8 +967,10 @@ function renderStudies() {
   <div class="study-grid">
    ${filtered.map(s => `
     <button class="study-card ${s.approach}" onclick="openStudy('${s.id}')">
-     <span class="tag ${s.approach}">${approaches[s.approach].name}</span>
-     <span class="approach-art" aria-hidden="true"></span>
+     <span class="study-card-header">
+      <span class="tag ${s.approach}">${approaches[s.approach].name}</span>
+      <span class="approach-art" aria-hidden="true"></span>
+     </span>
      <h3>${studySafe(s.name)}</h3>
      <span class="card-bottom study-card-link">Explore study <span aria-hidden="true">→</span></span>
     </button>`).join('')}

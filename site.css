@@ -705,26 +705,23 @@ a.detail-back { display: inline-block; }
 .social { --art-position: right bottom; --paper: #ffebf2; }
 .approach-art {
   display: block;
-  position: relative;
   isolation: isolate;
+  overflow: hidden;
   background: var(--paper);
 }
 .approach-art::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  width: var(--art-size);
-  height: var(--art-size);
-  margin: auto;
-  background: url('approaches.webp?v=3') no-repeat var(--art-position)/200% 200%;
+  display: block;
+  width: min(100%, 21rem);
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
+  background: url('approaches.webp?v=4') no-repeat var(--art-position)/200% 200%;
   mix-blend-mode: multiply;
   transition: transform .35s var(--ease);
 }
-button:hover > .approach-art::after { transform: scale(1.05); }
+button:hover .approach-art::after { transform: scale(1.05); }
 .tenmark-approach-card { padding-top: 0; overflow: hidden; }
 .tenmark-approach-card .approach-art {
-  --art-size: 8.5rem;
-  height: var(--art-size);
   margin: 0 calc(-1 * clamp(1.3rem, 2vw, 2rem)) 1.3rem;
   align-self: stretch;
 }
@@ -732,17 +729,16 @@ button:hover > .approach-art::after { transform: scale(1.05); }
 .library-tools { display: flex; flex-wrap: wrap; gap: 1.3rem; align-items: center; justify-content: space-between; margin-bottom: 1.65rem; }
 .library-tools .filters { margin: 0; }
 .library-tools h1 { font-size: clamp(2.35rem, 4.1vw, 3.7rem); }
-.study-card .approach-art {
-  --art-size: 3.8rem;
-  position: absolute;
-  right: 1.1rem;
-  top: .95rem;
-  width: var(--art-size);
-  height: var(--art-size);
-  border-radius: 50%;
-  overflow: hidden;
+.study-card-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 11rem);
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
 }
-.study-card h3 { margin: 1.95rem 0 1.55rem; }
+.study-card-header .approach-art { border-radius: .75rem; }
+.study-card h3 { margin: 1.3rem 0 1.55rem; }
 .study-card-link { display: flex; gap: .6rem; align-items: center; }
 .study-jump { display: flex; align-items: center; gap: .85rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .topic-picker { display: none; }
@@ -1180,7 +1176,6 @@ i.preview-system::before {
   .course-title { margin: 0 0 1rem; }
   .course-link { padding: .5rem .8rem; gap: .45rem; }
   .practice-grid .bio-launch { flex-direction: column; align-items: flex-start; }
-  .tenmark-approach-card .approach-art { --art-size: 7.25rem; }
   .as-card h3 { font-size: min(1.85rem, 7vw); }
   .study-note-header h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
   .tenmark-answer-toggle { line-height: 1.3; }
@@ -1193,7 +1188,6 @@ i.preview-system::before {
   .as-card h3 { max-width: 78%; }
   .as-card { padding-inline: min(1.35rem,5.2vw); }
   .hero-label { font-size: min(.75rem, 3.1vw); }
-  .study-card .approach-art { --art-size: 3.25rem; }
   .as-card::after { right: 1.25%; width: 25%; }
   .a2-intro .text-link { gap: .5rem; line-height: 1.4; padding-inline: .85rem; }
   .as-card-label { font-size: min(.78rem, 3.25vw); letter-spacing: .07em; }
