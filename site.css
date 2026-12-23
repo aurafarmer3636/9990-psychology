@@ -293,7 +293,7 @@ body[data-view="home"] { background: var(--night); }
   background:
     linear-gradient(90deg, transparent 43%, #c6b8ff 48%, #ffd093 51%, transparent 57%) 0 0 / 250% 100% no-repeat,
     linear-gradient(90deg, #c6b8ff45, #ffd09345);
-  animation: exam-divider-shimmer 2.25s ease-in-out .25s both;
+  animation: exam-divider-shimmer 3.5s linear infinite;
 }
 @keyframes exam-divider-shimmer {
   from { background-position: 100% 0, 0 0; }
