@@ -834,6 +834,8 @@ button:hover .approach-art::after { transform: scale(1.05); }
 .study-card h3 { margin: 1.3rem 0 1.55rem; }
 .study-card-link { display: flex; gap: .6rem; align-items: center; }
 /* Learning core studies */
+.learning-notes { margin-top: 1.5rem; }
+.learning-notes .study-note-row:has(> :only-child) .learning-section > :is(p, ul, ol) { max-width: 85ch; }
 .learning-section { min-width: 0; }
 .learning-section h2 { font-size: 1.55rem; line-height: 1.18; }
 .learning-section > * + * { margin-top: .95rem; }
