@@ -149,23 +149,6 @@ li::marker { color: var(--accent); }
   color: #f4f2ff;
 }
 .settings-open:hover { background: #ffffff15; border-color: #fff9; }
-.header-actions { display: flex; align-items: center; gap: clamp(.35rem, 1vw, .9rem); }
-.account-link {
-  padding: .55rem .7rem;
-  border-radius: 2rem;
-  color: var(--star);
-  font-size: .94rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.account-link:hover { background: #ffffff15; }
-@media (max-width: 720px) {
-  .account-link { font-size: .83rem; padding-inline: .45rem; }
-}
-@media (max-width: 420px) {
-  .header-actions .settings-open { width: 40px; height: 40px; justify-content: center; padding: 7px; }
-  .header-actions .settings-open span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
 
 /* The overview */
 body[data-view="home"] { background: var(--night); }
