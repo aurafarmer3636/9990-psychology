@@ -377,9 +377,6 @@ const biologicalPractice = (() => {
       refresh();
       try {
         state.scores = await mark(question, state.answers);
-        const awarded = sum(state.scores);
-        const band = awarded === total ? 'Full credit' : awarded ? 'Partial credit' : 'Zero marks';
-        window.dispatchEvent(new CustomEvent('practice-marked', {detail: {id: question.id, band}}));
       } finally {
         state.pending = false;
         const active = view.querySelector('.bio-sheet');
