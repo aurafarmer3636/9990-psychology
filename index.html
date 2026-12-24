@@ -71,6 +71,7 @@
   document.getElementById('doneSettings').onclick = () => panel.close();
   form.addEventListener('change', event => {
    const control = event.target;
+   if (!Object.hasOwn(options, control.name)) return;
    const value = control.type === 'checkbox'
     ? options[control.name][Number(control.checked)]
     : control.value;
@@ -94,7 +95,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=19">
+<link rel="stylesheet" href="site.css?v=20">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -160,6 +161,18 @@
    <label class="settings-switch"><span>High contrast</span><input type="checkbox" name="contrast" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
    <label class="settings-switch"><span>Reduce motion</span><input type="checkbox" name="reduceMotion" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
   </div>
+  <section class="usage-options" aria-labelledby="usage-title">
+   <h3 id="usage-title">Privacy &amp; progress</h3>
+   <label class="settings-switch"><span>Anonymous usage counts</span><input type="checkbox" role="switch" id="usage-counts" aria-describedby="usage-notice"><span class="switch-track" aria-hidden="true"></span></label>
+   <p id="usage-notice">Help improve the site with totals for views, active time, practice results and performance. Written answers stay on this device.</p>
+   <a href="https://psychology-9990-usage.frozenknot512.chatgpt.site/" target="_blank" rel="noopener noreferrer">How statistics work</a>
+   <div class="progress-box">
+    <b>Revision in this tab</b>
+    <p id="revision-summary"></p>
+    <p>Sign in with ChatGPT to review, share or delete a summary. Only a summary you send includes your email.</p>
+    <a id="revision-login" target="_blank" rel="noopener noreferrer" href="https://psychology-9990-usage.frozenknot512.chatgpt.site/account">Sign in &amp; manage summary</a>
+   </div>
+  </section>
  </form>
  <footer class="settings-footer">
   <div>
@@ -170,7 +183,7 @@
  </footer>
 </dialog>
 
-<script src="biological.js?v=3"></script>
+<script src="biological.js?v=4"></script>
 <script src="investigation.js"></script>
 <script>
 const approaches = {
@@ -417,6 +430,7 @@ function renderHome(){
      Official syllabus <span>↗</span>
     </a>
    </footer>
+   <p class="usage-link">Anonymous usage counts · <button type="button" id="open-privacy">Privacy &amp; sign in</button></p>
   </div>`;
  updateExamCountdowns();
 }
@@ -1066,5 +1080,6 @@ renderStudyDetail = function(){
 };
 restoreRouteFromUrl();
 </script>
+<script src="usage.js?v=1"></script>
 </body>
 </html>
