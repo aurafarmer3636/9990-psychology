@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -1650,12 +1650,13 @@ function learningTable({caption, columns, rows}) {
   </table>`;
 }
 
-function learningSection({title, intro, points, ordered, table, after}) {
+function learningSection({title, intro, points, ordered, table, after}, index) {
+  const number = String(index + 1).padStart(2, '0');
   const list = ordered ? 'ol' : 'ul';
   const items = points?.map(point => `<li>${learningText(point)}</li>`).join('');
   return `
     <section class="detail-section learning-section">
-      <h2>${studySafe(title)}</h2>
+      <h2><span class="study-section-number">${number}</span> <span>${studySafe(title)}</span></h2>
       ${intro ? `<p>${learningText(intro)}</p>` : ''}
       ${table ? learningTable(table) : ''}
       ${after ? `<p>${learningText(after)}</p>` : ''}

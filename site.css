@@ -858,7 +858,25 @@ button:hover .approach-art::after { transform: scale(1.05); }
   }
 }
 .learning-section { min-width: 0; }
-.learning-section h2 { font-size: 1.55rem; line-height: 1.18; }
+.learning-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  font-size: 1.55rem;
+  line-height: 1.18;
+}
+.study-section-number {
+  flex: none;
+  min-width: 2rem;
+  padding: .22rem .35rem;
+  border-radius: .4rem;
+  background: var(--soft);
+  color: var(--accent);
+  font: 700 .85rem/1.25 'DM Sans', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-align: center;
+}
 .learning-section > * + * { margin-top: .95rem; }
 .learning-section :is(ul, ol) { padding-left: 1.25rem; margin-bottom: 0; }
 .learning-section li + li { margin-top: .85rem; }
