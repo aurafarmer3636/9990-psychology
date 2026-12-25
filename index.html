@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -262,7 +262,10 @@ const glossary = [
 ];
 let currentView='home', activeStudy=null, activeMethod='experiments', activeApproach='all', searchTerm='';
 const view=document.getElementById('view');
+let studyCardObserver;
 function updateNavigationChrome(){
+ studyCardObserver?.disconnect();
+ studyCardObserver = null;
  document.body.dataset.view = currentView;
  const topView = ['home','alevel'].includes(currentView) ? currentView
   : currentView === 'assessment' && assessmentLevel === 'a2' ? 'alevel' : 'as';
@@ -1681,18 +1684,41 @@ function standardStudyOverview(study) {
   </div>`;
 }
 
+function packStudyCards(stack) {
+  if (typeof ResizeObserver !== 'function') return;
+  const cards = Array.from(stack.children);
+  stack.classList.add('is-packed');
+
+  function placeCards() {
+    const gap = parseFloat(window.getComputedStyle(stack).rowGap);
+    const heights = cards.map(card => card.getBoundingClientRect().height);
+    const nextTop = [0, 0];
+    // Fill the shorter column next so cards stay in reading order from the top.
+    cards.forEach((card, index) => {
+      const column = nextTop[0] <= nextTop[1] ? 0 : 1;
+      card.dataset.column = column === 0 ? 'left' : 'right';
+      card.style.setProperty('--card-top', `${nextTop[column]}px`);
+      nextTop[column] += heights[index] + gap;
+    });
+    stack.style.setProperty('--stack-height', `${Math.max(...nextTop) - gap}px`);
+  }
+
+  placeCards();
+  studyCardObserver = new ResizeObserver(placeCards);
+  cards.forEach(card => studyCardObserver.observe(card, {box: 'border-box'}));
+}
+
 renderStudyDetail = function() {
   const study = studies.find(item => item.id === activeStudy);
   if (!study) return;
   const approach = approaches[study.approach];
   const isLearning = study.approach === 'learning';
-  const pairs = isLearning
-    ? study.rows.map(pair => pair.map(learningSection))
-    : standardStudySections(study);
-  const rows = pairs.map(pair => {
-    const cells = pair.filter(Boolean);
-    return cells.length ? `<div class="study-note-row">${cells.join('')}</div>` : '';
-  }).join('');
+  const notes = isLearning
+    ? study.rows.flat().map(learningSection).join('')
+    : standardStudySections(study).map(pair => {
+      const cells = pair.filter(Boolean);
+      return cells.length ? `<div class="study-note-row">${cells.join('')}</div>` : '';
+    }).join('');
   view.innerHTML = `
     <button class="detail-back" onclick="activeStudy=null;nav('studies')">← Back to core studies</button>
     <div class="detail-header study-note-header">
@@ -1701,7 +1727,8 @@ renderStudyDetail = function() {
       ${isLearning ? '' : `<p>${studySafe(study.psych)}</p>`}
     </div>
     ${isLearning ? '' : standardStudyOverview(study)}
-    <div class="study-notes${isLearning ? ' learning-notes' : ''}">${rows}</div>`;
+    <div class="study-notes${isLearning ? ' learning-notes study-card-stack' : ''}">${notes}</div>`;
+  if (isLearning) packStudyCards(view.querySelector('.study-card-stack'));
 };
 restoreRouteFromUrl();
 </script>
