@@ -167,7 +167,7 @@ li::marker { color: var(--accent); }
   margin-inline: auto;
   padding-inline: .7rem;
   color: #e8e5f8;
-  font-size: min(.82rem, 3.6vw);
+  font-size: min(.82rem, 3.4vw);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -177,8 +177,6 @@ li::marker { color: var(--accent); }
   color: var(--star);
   font-variant-numeric: tabular-nums;
 }
-.header-exams:hover { background: #ffffff10; }
-.header-exams:focus-visible { outline-offset: -3px; }
 
 /* The overview */
 body[data-view="home"] { background: var(--night); }

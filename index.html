@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=24">
+<link rel="stylesheet" href="site.css?v=25">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -121,11 +121,11 @@
  <button class="settings-open" id="openSettings" type="button" aria-haspopup="dialog" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>Settings</span></button>
  </div>
  <div class="header-exam-bar">
-  <a class="header-exams" href="#exams" title="View the exam dates and sessions">
-   <span class="header-exams-label">AS exams</span>
+  <div class="header-exams">
+   <span class="header-exams-label">Exam Countdown</span>
    <span>Paper 1 <strong data-exam-days="1"></strong></span>
    <span>Paper 2 <strong data-exam-days="2"></strong></span>
-  </a>
+  </div>
  </div>
 </header>
 <main class="main">
@@ -372,7 +372,7 @@ function renderHome(){
    </section>
    <section class="exam-countdown" id="exams" aria-labelledby="exam-heading">
     <div class="exam-heading">
-     <h2 id="exam-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>AS Level exam countdown</h2>
+     <h2 id="exam-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Exam Countdown</h2>
      <span>May/June 2027</span>
     </div>
     <div class="exam-papers">
