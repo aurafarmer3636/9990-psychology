@@ -1,76 +1,86 @@
 const learningGlossary = (() => {
   const shared = [
     ['Operant conditioning', 'Learning through the consequences of a behaviour. Reinforcement makes the behaviour more likely to happen again, and punishment makes it less likely.'],
-    ['Reinforcement', 'When what happens after a behaviour makes it more likely to happen again.'],
-    ['Reinforcer', 'A consequence that makes the behaviour it follows more likely to happen again.', 'reinforcers'],
-    ['Positive reinforcement', 'Giving something the learner wants after a behaviour so it happens more often.'],
-    ['Negative reinforcement', 'Taking away or avoiding something unpleasant so a behaviour happens more often.'],
+    ['Reinforcement', 'When a consequence makes the behaviour that led to it more likely to happen again.'],
+    ['Reinforcer', 'Something that increases the chance of a behaviour happening again when it follows that behaviour.', 'reinforcers'],
+    ['Positive reinforcement', 'Adding a rewarding consequence after a behaviour so the behaviour becomes more likely to happen again.'],
+    ['Negative reinforcement', 'A behaviour becomes more likely when it removes or prevents something unpleasant.'],
     ['Punishment', 'A consequence that makes a behaviour happen less often.'],
-    ['Stimulus', 'Something that triggers a response, such as a sound, sight or touch.', 'stimuli'],
-    ['Response', 'What someone does or feels after experiencing a stimulus.', 'responses'],
+    ['Stimulus', 'An object or event that can prompt a reaction, such as a sound or a touch.', 'stimuli'],
+    ['Response', 'A reaction to a stimulus, such as an action, a feeling or a physical change.', 'responses'],
     ['Nature versus nurture', 'The question of how much behaviour is shaped by biology and how much by experience.', 'nature vs nurture'],
-    ['Individual explanation', 'Explaining behaviour through characteristics of the person or animal, such as age or previous experience.', 'individual factor'],
-    ['Situational explanation', 'Explaining behaviour through what is happening around the person or animal.', 'situational factor'],
+    ['Individual explanation', 'Explaining behaviour through characteristics of the person or animal, such as age or previous experience.'],
+    ['Individual factor', 'A characteristic of the person or animal that may affect their behaviour, such as age or previous experience.'],
+    ['Situational explanation', 'Explaining behaviour through what is happening around the person or animal.'],
+    ['Situational factor', 'Something in the surroundings or circumstances that may affect behaviour, such as the presence of an aggressive adult.', 'situational influence'],
   ];
 
   const byStudy = {
     bandura: [
-      ['Social learning theory', 'We can learn by watching what others do and copying their behaviour later.', 'social learning', 'observational learning'],
-      ['Model', 'The adult the child watched. Some children saw an adult acting aggressively towards the doll, and others saw an adult playing quietly.', 'adult model', 'role model', 'modelling'],
-      ['Imitation', 'Copying something you saw or heard another person do.', 'imitative', 'imitate'],
-      ['Aggression', 'Behaviour aimed at hurting someone physically or emotionally. The study recorded aggressive acts and words during play.', 'aggressive'],
-      ['Attention', 'Paying attention to the model’s behaviour so you can learn from it.'],
+      ['Social learning theory', 'The idea that people can learn new behaviours by observing others and may copy what they saw later.'],
+      ['Social learning', 'Learning a new behaviour by observing someone else.', 'observational learning'],
+      ['Model', 'A person whose behaviour someone else watches and may copy. In this study, the model was an adult.', 'adult model', 'role model'],
+      ['Modelling', 'Demonstrating behaviour that another person can observe and may copy.'],
+      ['Imitation', 'Copying an action or words you observed another person use.'],
+      ['Imitate', 'To copy an action or words you observed another person use.'],
+      ['Imitative', 'Copied from a model’s behaviour.'],
+      ['Aggression', 'Behaviour aimed at harming someone physically or psychologically. In this study, aggressive actions and words were recorded during play.'],
+      ['Aggressive', 'Involving behaviour intended to cause physical or psychological harm.'],
+      ['Attention', 'Focusing on what the model does so the behaviour can be learned.'],
       ['Retention', 'Storing what the model did in long-term memory so you can recall it later.'],
       ['Reproduction', 'Being able to copy the behaviour you watched and remembered.'],
       ['Motivation', 'Having a reason to copy the behaviour, such as expecting a reward.'],
       ['Vicarious reinforcement', 'Seeing someone else get rewarded for a behaviour can make you more likely to copy it.'],
-      ['Sex-typed behaviour', 'Behaviour that people in a society expect more from boys or girls, or from men or women.', 'sex-typed'],
-      ['Delayed imitation', 'Copying the model after the model has left.', 'test for delayed imitation'],
+      ['Sex-typed behaviour', 'Behaviour that a society sees as typical or more appropriate for one sex.'],
+      ['Delayed imitation', 'Copying an observed action after time has passed and the model is no longer present.'],
       ['Imitative physical aggression', 'Copying an aggressive action the adult showed, such as hitting the doll with the mallet.'],
       ['Imitative verbal aggression', 'Repeating an aggressive phrase the adult used.'],
-      ['Partial imitation', 'Copying part of what the adult did, such as using the mallet on another object.'],
-      ['Non-imitative aggression', 'Acting aggressively in a way the adult had not shown.', 'non-imitative'],
+      ['Partial imitation', 'Copying only part of the model’s behaviour. One example was sitting on the doll without hitting it.'],
+      ['Non-imitative aggression', 'Aggressive actions or words that the child did not copy from the adult model.'],
     ],
     fagen: [
-      ['Reinforcement', 'Making an action more likely to happen again. In Fagen’s study, the trainer followed a correct action with a whistle and banana.', 'reinforce', 'reinforced'],
-      ['Primary reinforcer', 'A reward that meets a basic need. In this study it was chopped banana.'],
-      ['Secondary reinforcer', 'Something that gains its reinforcing effect by being paired with a primary reinforcer. The elephants learned to associate the whistle with banana.'],
-      ['Secondary positive reinforcement', 'Using a learned reinforcer to increase a behaviour. After pairing the whistle with banana, the trainer blew the whistle as soon as the elephant performed the correct action.', 'SPR'],
-      ['Trunk wash', 'A way to collect a sample for a health test. An elephant holds fluid in its trunk and then blows it into a container.'],
+      ['Primary reinforcer', 'A reward that meets a biological need, such as food or water. In this study, it was chopped banana.'],
+      ['Secondary reinforcer', 'Something that becomes rewarding through association with a primary reinforcer. The elephants learned to associate the whistle with banana.'],
+      ['Secondary positive reinforcement', 'Using a learned reward to increase a behaviour. In this study, the trainer used a whistle to mark the correct action and followed it with banana.', 'SPR'],
+      ['Trunk wash', 'A way to collect a fluid sample from an elephant’s trunk for health testing. The elephant blows the fluid into a container.'],
       ['Mahout', 'A person who looks after and handles an elephant.', 'mahouts'],
       ['Juvenile', 'A young elephant that has not reached adulthood.', 'juveniles'],
       ['Free contact', 'The trainer and elephant work without a barrier between them.'],
       ['Cue', 'A signal that tells the elephant which action to perform.', 'cues'],
       ['Offer', 'One chance to perform an action after the trainer gives a cue.', 'offers'],
-      ['Luring', 'Using a reward to guide the elephant into the right position.'],
+      ['Luring', 'Using a reward to guide the elephant into a desired movement or position.'],
       ['Capturing', 'Rewarding an action the elephant does on its own, so it repeats that action.'],
       ['Shaping', 'Reinforcing actions that get progressively closer to the target behaviour. For example, the trainer rewarded progressively stronger blows.'],
       ['Successive approximations', 'The steps in shaping that come progressively closer to the target behaviour.'],
-      ['Behavioural chaining', 'Joining separately learned actions into one sequence, such as putting the trunk in the bucket and then blowing.', 'chaining', 'behavioural chain'],
-      ['Desensitisation', 'Getting the elephant used to the syringe a little at a time so it no longer reacts as strongly to it.', 'desensitization'],
-      ['Counterconditioning', 'Replacing one learned response with another. For example, a stimulus that used to cause fear can come to produce a calmer response.'],
+      ['Behavioural chaining', 'Linking separately learned actions in order so they can be performed as one routine.', 'chaining'],
+      ['Behavioural chain', 'A sequence of linked actions, such as putting the trunk in the bucket and then blowing.'],
+      ['Desensitisation', 'Reducing a reaction through gradual exposure. The trainer brought the syringe closer in steps until the elephant tolerated it.', 'desensitization'],
+      ['Counterconditioning', 'Replacing a learned reaction to a stimulus with a different learned reaction, such as becoming calm around something that once caused fear.'],
     ],
     saavedra: [
       ['Disgust', 'A strong feeling that something is gross or unpleasant and you want to avoid it. In this study, the feel and smell of buttons made the boy feel disgusted.', 'disgusted', 'disgusting'],
-      ['Fear', 'Feeling afraid of a perceived threat. In expectancy learning, seeing a particular object can bring on fear because the person expects something bad to happen.'],
-      ['Distress', 'How upset or uncomfortable the boy felt in a situation involving buttons. He rated this using the Feelings Thermometer.'],
-      ['Specific phobia', 'A strong, lasting fear or anxiety tied to one object or situation that poses little real danger. It can lead the person to avoid it. In this study, the object was buttons.', 'phobia'],
+      ['Fear', 'The feeling that arises when something seems threatening or dangerous.'],
+      ['Distress', 'Emotional upset or discomfort. The boy rated how upset he felt in different situations involving buttons.'],
+      ['Specific phobia', 'Intense, lasting fear or anxiety about a particular object or situation. The reaction is stronger than the actual danger and can lead to avoidance.', 'phobia'],
       ['Classical conditioning', 'Learning by associating two stimuli. After being paired with something that already produces a response, a previously neutral stimulus can produce a learned response on its own.'],
       ['Expectancy learning', 'A type of classical conditioning in which a previously neutral stimulus becomes a signal for a threatening outcome. The person feels afraid because they expect that outcome.'],
       ['Evaluative learning', 'A type of classical conditioning in which a previously neutral stimulus comes to be seen negatively and produces an unpleasant emotion. In this case, the boy found buttons unpleasant without expecting them to harm him.'],
-      ['Avoidance', 'Staying away from buttons, or things that touched them, to feel less upset.', 'avoiding'],
+      ['Avoidance', 'Staying away from something that causes distress. In this study, the boy avoided buttons and things that had touched them.', 'avoiding'],
       ['Neutral stimulus', 'Something that did not originally trigger the reaction. Before the incident, buttons did not upset him.', 'NS'],
       ['Unconditioned stimulus', 'Something that naturally triggers a reaction. The sudden spill in class may have triggered distress.', 'UCS'],
-      ['Unconditioned response', 'The reaction that happens without learning. Here, it was the distress when buttons spilled onto him.', 'UCR'],
-      ['Conditioned stimulus', 'Something that triggers a reaction after learning. Buttons alone began to upset him.', 'CS'],
-      ['Conditioned response', 'A reaction that is learned. Here, seeing or touching buttons could bring on fear or disgust.', 'CR'],
+      ['Unconditioned response', 'An automatic reaction to an unconditioned stimulus. In the study’s explanation, this was the distress the boy felt when the buttons spilled.', 'UCR'],
+      ['Conditioned stimulus', 'Something that used to be neutral but now prompts a reaction through association. In this explanation, buttons alone came to upset the boy.', 'CS'],
+      ['Conditioned response', 'The learned reaction to a conditioned stimulus. In this explanation, the boy’s distress at seeing or touching buttons was the learned reaction.', 'CR'],
       ['DSM-IV', 'The diagnostic manual that gave the criteria used to assess whether the boy had a specific phobia.'],
-      ['Disgust and fear hierarchy', 'A list of situations involving buttons, arranged from least to most upsetting.', 'hierarchy'],
+      ['Hierarchy', 'A list ordered by level. Here, it ranks tasks from least to most upsetting.'],
       ['Positive reinforcement', 'The boy’s mother gave him a reward when he completed a task involving buttons, encouraging him to try again.'],
       ['Negative reinforcement', 'Avoiding buttons could make the boy feel less anxious. That relief could make him more likely to avoid buttons next time.'],
       ['Contingency management', 'Making a reward depend on completing a target behaviour. Here, the boy’s mother rewarded him when he successfully completed an exposure task.'],
-      ['Behavioural exposure', 'Facing a feared object in real life, starting with a less upsetting task. The boy handled actual buttons.', 'in vivo', 'in vivo exposure'],
-      ['Imagery exposure', 'Imagining a distressing situation in detail. The boy pictured the buttons and described how the image made him feel.', 'imagery'],
+      ['Behavioural exposure', 'Gradually facing the object or situation that causes distress. In this study, the boy progressed from easier tasks to harder ones.'],
+      ['In vivo exposure', 'Facing an object or situation that causes distress in real life. In this study, the boy handled actual buttons.'],
+      ['In vivo', 'In real life. An in vivo task involves actually doing it.'],
+      ['Imagery exposure', 'Imagining a distressing situation in detail as part of treatment. The boy pictured situations involving buttons and talked about his reactions.'],
+      ['Imagery', 'Picturing a situation in your mind.'],
       ['Cognitive restructuring', 'Re-examining thoughts or beliefs that contribute to distress. The boy talked through his reactions and reconsidered his impressions of buttons.'],
     ],
   };
@@ -122,7 +132,7 @@ const learningGlossary = (() => {
   function attach(notes, studyId) {
     const entries = new Map();
     for (const [term, meaning, ...aliases] of [...shared, ...byStudy[studyId]]) {
-      for (const label of [term, ...aliases]) entries.set(normalise(label), {term, meaning});
+      for (const label of [term, ...aliases]) entries.set(normalise(label), meaning);
     }
     markTerms(notes, entries);
 
@@ -192,13 +202,13 @@ const learningGlossary = (() => {
         close(true);
         return;
       }
-      const entry = entries.get(term.dataset.glossaryTerm);
-      if (!entry) return;
+      const meaning = entries.get(term.dataset.glossaryTerm);
+      if (!meaning) return;
       close();
       activeTerm = term;
       term.setAttribute('aria-expanded', 'true');
-      heading.textContent = entry.term;
-      body.textContent = entry.meaning;
+      heading.textContent = term.textContent;
+      body.textContent = meaning;
       panel.hidden = false;
       position();
       if (!panel.hidden) closeButton.focus({preventScroll:true});
