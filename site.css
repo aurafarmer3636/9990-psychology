@@ -862,6 +862,11 @@ button:hover .approach-art::after { transform: scale(1.05); }
 /* Learning core studies */
 .learning-notes { margin-top: 1.5rem; }
 .study-note-header .glossary-hint { font-size: .92rem; }
+.glossary-term {
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: .16em;
+}
 .learning-definition {
   position: fixed;
   z-index: 12;

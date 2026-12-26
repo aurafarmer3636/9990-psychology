@@ -116,7 +116,38 @@ const learningGlossary = (() => {
       .replace(/[‐‑–—]/g, '-')
       .replace(/\s+\([a-z/-]+\)[.!?]?$/, '')
       .replace(/^[^a-z]+|[^a-z]+$/g, '')
+      .replace(/['’]s$/, '')
       .replace(/\s+/g, ' ');
+  }
+
+  function markTerms(notes, entries) {
+    const alternatives = Array.from(entries.keys())
+      .sort((left, right) => right.length - left.length)
+      .map(label => label.replace(/[^a-z0-9 -]/g, '\\$&').replaceAll('-', '[-‐‑–—]').replaceAll(' ', '\\s+'));
+    const matcher = new RegExp('(?<![\\w‐‑-])(?:' + alternatives.join('|') + ')(?![\\w‐‑-])', 'gi');
+    const walker = document.createTreeWalker(notes, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) textNodes.push(node);
+
+    for (const node of textNodes) {
+      const text = node.data;
+      const matches = Array.from(text.matchAll(matcher));
+      if (!matches.length) continue;
+      const marked = document.createDocumentFragment();
+      let start = 0;
+      for (const match of matches) {
+        const word = match[0];
+        marked.append(text.slice(start, match.index));
+        const term = document.createElement('span');
+        term.className = 'glossary-term';
+        term.dataset.glossaryTerm = normalise(word);
+        term.textContent = word;
+        marked.append(term);
+        start = match.index + word.length;
+      }
+      marked.append(text.slice(start));
+      node.replaceWith(marked);
+    }
   }
 
   function attach(notes, studyId) {
@@ -124,6 +155,7 @@ const learningGlossary = (() => {
     for (const [term, meaning, ...aliases] of [...shared, ...byStudy[studyId]]) {
       for (const label of [term, ...aliases]) entries.set(normalise(label), {term, meaning});
     }
+    markTerms(notes, entries);
 
     const panel = document.createElement('aside');
     panel.className = 'learning-definition';
@@ -148,8 +180,13 @@ const learningGlossary = (() => {
       const selection = window.getSelection();
       const key = normalise(selection?.toString() ?? '');
       const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
-      const entry = key === dismissedSelection ? null : entries.get(key);
-      if (!entry || !range || !notes.contains(range.startContainer) || !notes.contains(range.endContainer)) {
+      if (!key || key === dismissedSelection || !range || !notes.contains(range.startContainer) || !notes.contains(range.endContainer)) {
+        panel.hidden = true;
+        return;
+      }
+      const marked = range.startContainer.parentElement?.closest('.glossary-term');
+      const entry = marked?.contains(range.endContainer) ? entries.get(marked.dataset.glossaryTerm) : entries.get(key);
+      if (!entry) {
         panel.hidden = true;
         return;
       }
