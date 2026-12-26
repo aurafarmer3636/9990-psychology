@@ -861,10 +861,9 @@ button:hover .approach-art::after { transform: scale(1.05); }
 .study-card-link { display: flex; gap: .6rem; align-items: center; }
 /* Learning core studies */
 .study-reading { margin-top: 1.5rem; }
-.study-reading h2 { font-size: 1.35rem; margin-bottom: .7rem; }
 .reading-links {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   border: 1px solid var(--edge);
   background: var(--edge);
   gap: 1px;
@@ -894,9 +893,6 @@ button:hover .approach-art::after { transform: scale(1.05); }
 }
 .reading-type span { font-size: 1.1rem; line-height: 1; }
 .reading-source { color: var(--muted); font-size: .86rem; margin-top: auto; }
-@media (max-width: 66rem) {
-  .reading-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 36rem) {
   .reading-links { grid-template-columns: minmax(0, 1fr); }
   .reading-links a { padding: .75rem 1rem; gap: .15rem; }
