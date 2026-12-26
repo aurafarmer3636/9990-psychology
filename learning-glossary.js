@@ -141,6 +141,11 @@ const learningGlossary = (() => {
         const term = document.createElement('span');
         term.className = 'glossary-term';
         term.dataset.glossaryTerm = normalise(word);
+        term.tabIndex = 0;
+        term.setAttribute('role', 'button');
+        term.setAttribute('aria-haspopup', 'dialog');
+        term.setAttribute('aria-expanded', 'false');
+        term.setAttribute('aria-controls', 'learning-definition');
         term.textContent = word;
         marked.append(term);
         start = match.index + word.length;
@@ -159,13 +164,15 @@ const learningGlossary = (() => {
 
     const panel = document.createElement('aside');
     panel.className = 'learning-definition';
+    panel.id = 'learning-definition';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-labelledby', 'definition-term');
+    panel.setAttribute('aria-describedby', 'definition-meaning');
     panel.hidden = true;
     panel.innerHTML = `
       <button class="definition-close" type="button" aria-label="Close definition">×</button>
-      <div class="definition-copy" role="status" aria-atomic="true">
-        <strong class="definition-term"></strong>
-        <p class="definition-meaning"></p>
-      </div>`;
+      <strong class="definition-term" id="definition-term"></strong>
+      <p class="definition-meaning" id="definition-meaning"></p>`;
     notes.after(panel);
 
     const heading = panel.querySelector('.definition-term');
@@ -173,47 +180,88 @@ const learningGlossary = (() => {
     const closeButton = panel.querySelector('.definition-close');
     const controller = new AbortController();
     const options = {signal: controller.signal};
-    let timer;
-    let dismissedSelection = '';
+    let activeTerm;
+    let positionFrame;
 
-    function refresh() {
-      const selection = window.getSelection();
-      const key = normalise(selection?.toString() ?? '');
-      const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
-      if (!key || key === dismissedSelection || !range || !notes.contains(range.startContainer) || !notes.contains(range.endContainer)) {
-        panel.hidden = true;
-        return;
-      }
-      const marked = range.startContainer.parentElement?.closest('.glossary-term');
-      const entry = marked?.contains(range.endContainer) ? entries.get(marked.dataset.glossaryTerm) : entries.get(key);
-      if (!entry) {
-        panel.hidden = true;
-        return;
-      }
-      panel.hidden = false;
-      heading.textContent = entry.term;
-      body.textContent = entry.meaning;
-    }
-
-    function close() {
-      clearTimeout(timer);
-      dismissedSelection = normalise(window.getSelection()?.toString() ?? '');
+    function close(restoreFocus = false) {
+      if (!activeTerm) return;
+      activeTerm.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) activeTerm.focus({preventScroll: true});
+      activeTerm = null;
       panel.hidden = true;
     }
 
-    document.addEventListener('selectionchange', () => {
-      clearTimeout(timer);
-      if (normalise(window.getSelection()?.toString() ?? '') !== dismissedSelection) dismissedSelection = '';
-      timer = setTimeout(refresh, 140);
+    function position() {
+      if (!activeTerm) return;
+      const anchor = activeTerm.getBoundingClientRect();
+      const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+      const {clientWidth, clientHeight} = document.documentElement;
+      const gap = 10;
+      const topEdge = Math.max(0, headerBottom) + gap;
+      const bottomEdge = clientHeight - gap;
+      if (anchor.bottom <= headerBottom || anchor.top >= clientHeight || bottomEdge <= topEdge) {
+        close();
+        return;
+      }
+
+      panel.style.maxHeight = `${bottomEdge - topEdge}px`;
+      const {width, height} = panel.getBoundingClientRect();
+      const below = anchor.bottom + gap;
+      const above = anchor.top - gap - height;
+      // Prefer below the term. Flip to the space above if the card fits better there.
+      const useAbove = below + height > bottomEdge &&
+        (above >= topEdge || anchor.top - topEdge > bottomEdge - anchor.bottom);
+      panel.style.top = `${Math.max(topEdge, Math.min(useAbove ? above : below, bottomEdge - height))}px`;
+      panel.style.left = `${Math.max(gap, Math.min(anchor.left, clientWidth - width - gap))}px`;
+    }
+
+    function schedulePosition() {
+      if (!activeTerm || positionFrame) return;
+      positionFrame = requestAnimationFrame(() => {
+        positionFrame = null;
+        position();
+      });
+    }
+
+    function open(term) {
+      if (term === activeTerm) {
+        close(true);
+        return;
+      }
+      const entry = entries.get(term.dataset.glossaryTerm);
+      if (!entry) return;
+      close();
+      activeTerm = term;
+      term.setAttribute('aria-expanded', 'true');
+      heading.textContent = entry.term;
+      body.textContent = entry.meaning;
+      panel.hidden = false;
+      position();
+      if (!panel.hidden) closeButton.focus({preventScroll:true});
+    }
+
+    notes.addEventListener('click', event => {
+      const term = event.target.closest('[data-glossary-term]');
+      if (term && window.getSelection()?.isCollapsed !== false) open(term);
+    }, options);
+    notes.addEventListener('keydown', event => {
+      const term = event.target.closest('[data-glossary-term]');
+      if (!term || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      open(term);
+    }, options);
+    document.addEventListener('click', event => {
+      if (activeTerm && !panel.contains(event.target) && !activeTerm.contains(event.target)) close();
     }, options);
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !panel.hidden) close();
+      if (event.key === 'Escape') close(true);
     }, options);
-    closeButton.addEventListener('mousedown', event => event.preventDefault(), options);
-    closeButton.addEventListener('click', close, options);
+    window.addEventListener('scroll', schedulePosition, {...options, passive: true});
+    window.addEventListener('resize', schedulePosition, options);
+    closeButton.addEventListener('click', () => close(true), options);
 
     return () => {
-      clearTimeout(timer);
+      cancelAnimationFrame(positionFrame);
       controller.abort();
       panel.remove();
     };

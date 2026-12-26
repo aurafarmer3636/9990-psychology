@@ -867,13 +867,16 @@ button:hover .approach-art::after { transform: scale(1.05); }
   text-decoration: underline dotted;
   text-underline-offset: .16em;
 }
+.learning-notes .glossary-term { cursor: pointer; }
+.learning-notes .glossary-term:hover { text-decoration-style: solid; }
 .learning-definition {
   position: fixed;
   z-index: 12;
-  inset-inline-end: max(1rem, env(safe-area-inset-right));
-  inset-block-end: calc(1rem + env(safe-area-inset-bottom));
-  width: min(23rem, calc(100% - 2rem));
+  top: 0;
+  left: 0;
+  width: min(22rem, calc(100% - 1.25rem));
   padding: 1rem 1.2rem;
+  overflow: auto;
   border: 1px solid var(--edge);
   border-radius: 1rem;
   background: var(--surface);
