@@ -18,6 +18,59 @@ const learningGlossary = (() => {
   ];
 
   const byStudy = {
+    andrade: [
+      ["Doodling", "Making simple marks, shapes or drawings while occupied with another task. Here, participants shaded printed shapes."],
+      ["Focused attention", "Directing mental effort to one source of information and ignoring distractions."],
+      ["Divided attention", "Sharing mental effort between two or more tasks at the same time."],
+      ["Concurrent task", "An activity carried out at the same time as the main task."],
+      ["Encoding", "Turning incoming information into a form that can be stored in memory.", "encoded"],
+      ["Retrieving", "Bringing stored information back to mind."],
+      ["Working memory", "A system that temporarily holds and uses information while you are doing a task."],
+      ["Central executive", "The part of the working memory model that directs attention and coordinates mental tasks."],
+      ["Visuo-spatial processing", "Working with what things look like and where they are in space."],
+      ["Auditory processing", "Interpreting sounds, including spoken words."],
+      ["Daydreaming", "Letting your thoughts drift away from what is happening around you."],
+      ["Arousal", "Your level of physical and mental alertness."],
+      ["Monitored information", "Details that the listener was specifically asked to notice, here the names of people coming to the party."],
+      ["Incidental information", "Details that were present but that the listener was not asked to look out for, such as place names."],
+      ["False alarm", "An answer incorrectly given as a target, such as the name of a person who could not attend.", "false alarms"],
+      ["Rehearsal", "Repeating information to yourself to help you remember it."],
+      ["Memory", "The ability to take in, store and retrieve information."],
+      ["Attention", "Directing mental effort towards particular information or activities."],
+      ["Recall", "Retrieving information from memory, such as naming the places heard in a message."],
+    ],
+    baron: [
+      ["Theory of mind", "Understanding that other people have their own beliefs, intentions and feelings, which can differ from yours."],
+      ["Social sensitivity", "The ability to notice and interpret social cues, such as someone’s expression or tone of voice."],
+      ["Mental state", "What a person is thinking, feeling or intending at a particular moment.", "mental states"],
+      ["Complex mental states", "States that involve inferring someone’s thoughts, beliefs or intentions from the available clues."],
+      ["Basic emotions", "Emotions such as happiness, sadness and anger that can often be recognised from an expression alone."],
+      ["Autism spectrum", "A range of developmental differences affecting social communication, interaction, interests and patterns of behaviour. Experiences vary between individuals."],
+      ["Asperger syndrome", "A historical diagnostic term for a form of autism, generally without significant early language delay. The researchers used this term for some participants.", "Asperger syndrome (AS)"],
+      ["High-functioning autism", "A historical term used here for autistic participants whose IQ was in the typical range or above. It says little about their individual support needs.", "high-functioning autism (HFA)"],
+      ["AS/HFA", "The study’s combined group of adults diagnosed at the time with Asperger syndrome or high-functioning autism."],
+      ["Target word", "The word the judges agreed best described the mental state shown in the photograph.", "target words"],
+      ["Foil", "A plausible alternative word offered alongside the agreed answer.", "foils"],
+      ["Autism Spectrum Quotient", "A self-report measure of autistic traits. A higher score indicates more traits reported by that person.", "AQ"],
+      ["Gaze direction", "The direction in which someone is looking."],
+    ],
+    pozzulo: [
+      ["Eyewitness testimony", "Information someone gives from memory about an event they witnessed."],
+      ["Recall", "Bringing information back to mind, for example describing someone without looking at their picture."],
+      ["Recognition", "Deciding whether something in front of you matches something you have seen before."],
+      ["Post-event information", "Information received after seeing an event that may influence how it is remembered."],
+      ["Line-up", "A set of people or photographs shown to a witness to see whether they recognise the person they saw.", "line-ups"],
+      ["Target", "The person or character the participant saw in the video.", "targets"],
+      ["Foil", "A similar-looking face in the line-up that is not the person or character from the video.", "foils"],
+      ["Target-present line-up", "A line-up that contains the person or character seen earlier.", "target-present line-ups", "target present", "target-present"],
+      ["Target-absent line-up", "A line-up that does not contain the person or character seen earlier.", "target-absent line-ups", "target absent", "target-absent"],
+      ["False positive response", "Identifying an incorrect face as the one seen earlier.", "false positive responses", "false positive", "false positives"],
+      ["Correct rejection", "Accurately indicating that the face seen earlier is missing from the line-up.", "correct rejections"],
+      ["False rejection", "Saying that none of the faces matches when the face seen earlier is actually present."],
+      ["Cognitive demands", "The mental work a task requires, such as remembering a face and comparing it with several alternatives."],
+      ["Social demands", "Expectations a person feels in a social situation, such as thinking an adult expects them to choose a face."],
+      ["Silhouette", "An outline representing the option that none of the faces is the one seen earlier."],
+    ],
     dement: [
       ["Ultradian rhythm", "A biological cycle that repeats more than once in 24 hours. The repeated stages of sleep are one example.", "ultradian rhythms"],
       ["Dreaming", "Experiencing images, sounds, thoughts or emotions during sleep."],
@@ -141,7 +194,7 @@ const learningGlossary = (() => {
       .replace(/\s+/g, ' ');
   }
 
-  function markTerms(notes, entries) {
+  function markTerms(notes, entries, oncePerSection = false) {
     const alternatives = Array.from(entries.keys())
       .sort((left, right) => right.length - left.length)
       .map(label => label.replace(/[^a-z0-9 -]/g, '\\$&').replaceAll('-', '[-‐‑–—]').replaceAll(' ', '\\s+'));
@@ -150,9 +203,22 @@ const learningGlossary = (() => {
     const textNodes = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) textNodes.push(node);
 
+    const markedBySection = new Map();
     for (const node of textNodes) {
       const text = node.data;
-      const matches = Array.from(text.matchAll(matcher));
+      let matches = Array.from(text.matchAll(matcher));
+      if (oncePerSection && matches.length) {
+        if (node.parentElement.closest('h2, table')) continue;
+        const section = node.parentElement.closest('section');
+        if (!markedBySection.has(section)) markedBySection.set(section, new Set());
+        const seen = markedBySection.get(section);
+        matches = matches.filter(([word]) => {
+          const meaning = entries.get(normalise(word));
+          if (seen.has(meaning)) return false;
+          seen.add(meaning);
+          return true;
+        });
+      }
       if (!matches.length) continue;
       const marked = document.createDocumentFragment();
       let start = 0;
@@ -181,7 +247,7 @@ const learningGlossary = (() => {
     for (const [term, meaning, ...aliases] of [...shared, ...byStudy[studyId]]) {
       for (const label of [term, ...aliases]) entries.set(normalise(label), meaning);
     }
-    markTerms(notes, entries);
+    markTerms(notes, entries, ['andrade', 'baron', 'pozzulo'].includes(studyId));
 
     const panel = document.createElement('aside');
     panel.className = 'learning-definition';
