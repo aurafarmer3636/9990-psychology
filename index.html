@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=25">
+<link rel="stylesheet" href="site.css?v=26">
 <link rel="stylesheet" href="biological.css?v=3">
 <link rel="stylesheet" href="investigation.css">
 </head>
@@ -122,7 +122,6 @@
  </div>
  <div class="header-exam-bar">
   <div class="header-exams">
-   <span class="header-exams-label">Exam Countdown</span>
    <span>Paper 1 <strong data-exam-days="1"></strong></span>
    <span>Paper 2 <strong data-exam-days="2"></strong></span>
   </div>
@@ -180,6 +179,7 @@
 
 <script src="biological.js?v=3"></script>
 <script src="investigation.js"></script>
+<script src="learning-glossary.js"></script>
 <script>
 const approaches = {
  bio:{name:'Biological',symbol:'◉',desc:'Explains behaviour through brain activity, hormones, genetics and evolution.',assumptions:['Behaviour, cognitions and emotions can be explained in terms of the working of the brain and the effects of hormones, genetics and evolution.','Similarities and differences between people can be understood in terms of biological factors and their interaction with other factors.'],color:'bio'},
@@ -271,9 +271,12 @@ const glossary = [
 let currentView='home', activeStudy=null, activeMethod='experiments', activeApproach='all', searchTerm='';
 const view=document.getElementById('view');
 let studyCardObserver;
+let stopStudyGlossary;
 function updateNavigationChrome(){
  studyCardObserver?.disconnect();
  studyCardObserver = null;
+ stopStudyGlossary?.();
+ stopStudyGlossary = null;
  document.body.dataset.view = currentView;
  const topView = ['home','alevel'].includes(currentView) ? currentView
   : currentView === 'assessment' && assessmentLevel === 'a2' ? 'alevel' : 'as';
@@ -372,8 +375,7 @@ function renderHome(){
    </section>
    <section class="exam-countdown" id="exams" aria-labelledby="exam-heading">
     <div class="exam-heading">
-     <h2 id="exam-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>Exam Countdown</h2>
-     <span>May/June 2027</span>
+     <h2 id="exam-heading"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>May/June 2027</h2>
     </div>
     <div class="exam-papers">
      <article class="exam-paper">
@@ -1731,11 +1733,15 @@ renderStudyDetail = function() {
     <div class="detail-header study-note-header">
       <div class="study-meta"><span class="tag ${study.approach}">${studySafe(approach.name)} approach</span>${isLearning ? '' : `<span class="page-ref">${study.year}</span>`}</div>
       <h1>${studySafe(study.name)}</h1>
-      ${isLearning ? '' : `<p>${studySafe(study.psych)}</p>`}
+      ${isLearning ? '<p class="glossary-hint">Highlight a key term to see its definition.</p>' : `<p>${studySafe(study.psych)}</p>`}
     </div>
     ${isLearning ? '' : standardStudyOverview(study)}
     <div class="study-notes${isLearning ? ' learning-notes study-card-stack' : ''}">${notes}</div>`;
-  if (isLearning) packStudyCards(view.querySelector('.study-card-stack'));
+  if (isLearning) {
+    const studyCards = view.querySelector('.study-card-stack');
+    packStudyCards(studyCards);
+    stopStudyGlossary = learningGlossary.attach(studyCards, study.id);
+  }
 };
 restoreRouteFromUrl();
 if (currentView !== 'home') updateExamCountdowns();

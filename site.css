@@ -171,7 +171,6 @@ li::marker { color: var(--accent); }
   font-weight: 700;
   white-space: nowrap;
 }
-.header-exams-label { color: #c9c9e4; }
 .header-exams strong {
   margin-inline-start: .2em;
   color: var(--star);
@@ -315,7 +314,6 @@ body[data-view="home"] { background: var(--night); }
 }
 .exam-heading svg { width: 1.2rem; flex-shrink: 0; color: var(--star); }
 .exam-heading::after { content: ""; flex: 1; height: 1px; background: #cecfff38; }
-.exam-heading span { order: 1; font-size: .85rem; }
 .exam-papers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .exam-paper {
   --paper-color: var(--lilac);
@@ -360,7 +358,6 @@ body[data-view="home"] { background: var(--night); }
   .exam-countdown { padding: .9rem; font-size: .82rem; }
   .exam-heading { gap: .3rem .6rem; justify-content: space-between; }
   .exam-heading::after { display: none; }
-  .exam-heading span { font-size: .77rem; font-weight: 400; }
   .exam-paper { gap: .8rem; }
   .exam-paper h3 { font-size: 1.1rem; }
   .exam-count { flex-basis: 3.85rem; font-size: .8rem; }
@@ -864,6 +861,41 @@ button:hover .approach-art::after { transform: scale(1.05); }
 .study-card-link { display: flex; gap: .6rem; align-items: center; }
 /* Learning core studies */
 .learning-notes { margin-top: 1.5rem; }
+.study-note-header .glossary-hint { font-size: .92rem; }
+.learning-definition {
+  position: fixed;
+  z-index: 12;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+  width: min(23rem, calc(100% - 2rem));
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--body);
+  box-shadow: 0 8px 36px #0b102934;
+}
+.definition-term {
+  display: block;
+  padding-inline-end: 2rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+.definition-meaning { margin-top: .3rem; font-size: .95rem; line-height: 1.55; }
+.definition-close {
+  position: absolute;
+  top: .55rem;
+  right: .55rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--muted);
+  font: 1.25rem/1 Arial, sans-serif;
+}
+.definition-close:hover { color: var(--ink); background: var(--soft); }
+@media print {
+  .learning-definition, .glossary-hint { display: none; }
+}
 .study-card-stack {
   --stack-gap: 1.1rem;
   display: grid;
