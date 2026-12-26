@@ -1,5 +1,5 @@
 const learningGlossary = (() => {
-  const shared = [
+  const learningTerms = [
     ['Operant conditioning', 'Learning through the consequences of a behaviour. Reinforcement makes the behaviour more likely to happen again, and punishment makes it less likely.'],
     ['Reinforcement', 'When a consequence makes the behaviour that led to it more likely to happen again.'],
     ['Reinforcer', 'Something that increases the chance of a behaviour happening again when it follows that behaviour.', 'reinforcers'],
@@ -8,6 +8,8 @@ const learningGlossary = (() => {
     ['Punishment', 'A consequence that makes a behaviour happen less often.'],
     ['Stimulus', 'An object or event that can prompt a reaction, such as a sound or a touch.', 'stimuli'],
     ['Response', 'A reaction to a stimulus, such as an action, a feeling or a physical change.', 'responses'],
+  ];
+  const shared = [
     ['Nature versus nurture', 'The question of how much behaviour is shaped by biology and how much by experience.', 'nature vs nurture'],
     ['Individual explanation', 'Explaining behaviour through characteristics of the person or animal, such as age or previous experience.'],
     ['Individual factor', 'A characteristic of the person or animal that may affect their behaviour, such as age or previous experience.'],
@@ -16,7 +18,50 @@ const learningGlossary = (() => {
   ];
 
   const byStudy = {
+    dement: [
+      ["Ultradian rhythm", "A biological cycle that repeats more than once in 24 hours. The repeated stages of sleep are one example.", "ultradian rhythms"],
+      ["Dreaming", "Experiencing images, sounds, thoughts or emotions during sleep."],
+      ["Dream recall", "Being able to remember and describe a dream after waking."],
+      ["REM sleep", "A stage of sleep with bursts of rapid eye movements and relatively fast, low-voltage brain waves.", "REM", "rapid eye movement (REM) sleep"],
+      ["NREM sleep", "Sleep without the bursts of rapid eye movement typical of REM. It includes both lighter and deeper stages.", "NREM", "non-REM sleep", "non-REM (NREM) sleep"],
+      ["Sleep spindles", "Brief bursts of faster brain-wave activity during non-REM sleep."],
+      ["Electroencephalograph", "A machine that records electrical activity in the brain through electrodes on the scalp.", "EEG", "electroencephalograph (EEG)"],
+      ["Electrooculography", "Recording eye movements by measuring changes in electrical potential with electrodes placed near the eyes.", "EOG", "electrooculography (EOG)"],
+      ["Electrodes", "Small sensors attached to the skin to detect electrical signals.", "electrode"],
+    ],
+    hassett: [
+      ["Play", "Activity often seen in young animals that can help them practise skills used later in life."],
+      ["Sex differences", "Differences observed when males and females are compared as groups. Individuals in each group can vary."],
+      ["Socialisation", "Learning how to behave through contact with other people or members of the same group."],
+      ["Hormones", "Chemical messengers carried in the blood that influence how parts of the body develop and work.", "hormone"],
+      ["Androgens", "A group of hormones, including testosterone, involved in sexual development. Both males and females produce them."],
+      ["Prenatal", "Occurring before birth."],
+      ["Congenital adrenal hyperplasia", "An inherited condition affecting hormone production in the adrenal glands. Some forms cause higher androgen levels before birth.", "CAH", "congenital adrenal hyperplasia (CAH)"],
+      ["Rough-and-tumble play", "Physical play such as chasing or play fighting."],
+      ["Plush toys", "Soft, stuffed toys, such as a teddy bear.", "plush toy"],
+      ["Troop", "A social group of monkeys living together."],
+      ["Dominance rank", "An animal’s position in its social group, which can affect its access to objects and other resources."],
+    ],
+    holzel: [
+      ["Mindfulness", "Paying attention to what is happening now, on purpose and without judging it."],
+      ["Mindfulness-Based Stress Reduction", "An eight-week programme that uses practices such as meditation, body scans and mindful yoga to help people manage stress.", "MBSR", "Mindfulness-Based Stress Reduction (MBSR)"],
+      ["Localisation of function", "The idea that particular areas of the brain are especially involved in particular tasks."],
+      ["Neuroplasticity", "The brain’s ability to change its structure or how it works in response to experience."],
+      ["Grey matter", "Brain tissue containing many nerve cell bodies and their connections."],
+      ["Grey matter concentration", "An estimate of the proportion of grey matter in a small part of a brain image. It does not measure how active that area is."],
+      ["Hippocampus", "A brain structure important for learning and forming memories. There is one on each side of the brain."],
+      ["Insula", "An area of the brain involved in sensing what is happening inside the body, such as noticing a heartbeat."],
+      ["Body scan", "A mindfulness exercise that moves attention through different parts of the body, noticing sensations in each one."],
+      ["Mindful yoga", "Gentle movement and stretching while paying attention to breathing and bodily sensations."],
+      ["Sitting meditation", "A seated practice in which attention can start on breathing and gradually include other sensations, thoughts and feelings."],
+      ["Posterior cingulate cortex", "A brain region involved in processes such as thinking about yourself and your experiences.", "PCC", "posterior cingulate cortex (PCC)"],
+      ["Temporo-parietal junction", "An area where the temporal and parietal lobes meet. It is involved in taking another person’s perspective.", "TPJ", "temporo-parietal junction (TPJ)"],
+      ["Cerebellum", "A structure at the back of the brain involved in coordinating movement and in some mental and emotional processes."],
+      ["Vermis", "The central part of the cerebellum between its two sides."],
+      ["Brainstem", "The part of the brain connecting it to the spinal cord. It helps regulate automatic functions such as breathing."],
+    ],
     bandura: [
+      ...learningTerms,
       ['Social learning theory', 'The idea that people can learn new behaviours by observing others and may copy what they saw later.'],
       ['Social learning', 'Learning a new behaviour by observing someone else.', 'observational learning'],
       ['Model', 'A person whose behaviour someone else watches and may copy. In this study, the model was an adult.', 'adult model', 'role model'],
@@ -39,6 +84,7 @@ const learningGlossary = (() => {
       ['Non-imitative aggression', 'Aggressive actions or words that the child did not copy from the adult model.'],
     ],
     fagen: [
+      ...learningTerms,
       ['Primary reinforcer', 'A reward that meets a biological need, such as food or water. In this study, it was chopped banana.'],
       ['Secondary reinforcer', 'Something that becomes rewarding through association with a primary reinforcer. The elephants learned to associate the whistle with banana.'],
       ['Secondary positive reinforcement', 'Using a learned reward to increase a behaviour. In this study, the trainer used a whistle to mark the correct action and followed it with banana.', 'SPR'],
@@ -58,6 +104,7 @@ const learningGlossary = (() => {
       ['Counterconditioning', 'Replacing a learned reaction to a stimulus with a different learned reaction, such as becoming calm around something that once caused fear.'],
     ],
     saavedra: [
+      ...learningTerms,
       ['Disgust', 'A strong feeling that something is gross or unpleasant and you want to avoid it. In this study, the feel and smell of buttons made the boy feel disgusted.', 'disgusted', 'disgusting'],
       ['Fear', 'The feeling that arises when something seems threatening or dangerous.'],
       ['Distress', 'Emotional upset or discomfort. The boy rated how upset he felt in different situations involving buttons.'],
