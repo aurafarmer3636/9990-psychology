@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=32">
+<link rel="stylesheet" href="site.css?v=33">
 </head>
 <body>
 <div class="app">
@@ -3314,7 +3314,7 @@ function renderStudies() {
        ${activeApproach === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
    </nav>
   </header>
-  <div class="assumption-grid${activeApproach === 'all' ? ' study-card-stack' : ' single-approach'}">
+  <div class="assumption-grid${activeApproach === 'all' ? '' : ' single-approach'}">
    ${visible.map(([id, approach]) => {
      const related = studies.filter(study => study.approach === id);
      return `
@@ -3340,9 +3340,6 @@ function renderStudies() {
       </section>`;
    }).join('')}
   </div>`;
- if (activeApproach === 'all') {
-   packStudyCards(view.querySelector('.assumption-grid'), true);
- }
 }
 function studySafe(value){return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function studyBlock(value){if(Array.isArray(value))return '<ul>'+value.map(item=>'<li>'+studySafe(item)+'</li>').join('')+'</ul>';return '<p>'+studySafe(value||'')+'</p>';}
@@ -3668,7 +3665,7 @@ function standardStudyOverview(study) {
   </div>`;
 }
 
-function packStudyCards(stack, fixedColumns = false) {
+function packStudyCards(stack) {
   if (typeof ResizeObserver !== 'function') return;
   const cards = Array.from(stack.children);
   stack.classList.add('is-packed');
@@ -3677,9 +3674,9 @@ function packStudyCards(stack, fixedColumns = false) {
     const gap = parseFloat(window.getComputedStyle(stack).rowGap);
     const heights = cards.map(card => card.getBoundingClientRect().height);
     const nextTop = [0, 0];
-    // Keep each approach in its column when a study list opens. Study notes fill the shorter column.
+    // Place the next study note in the shorter column.
     cards.forEach((card, index) => {
-      const column = fixedColumns ? index % 2 : (nextTop[0] <= nextTop[1] ? 0 : 1);
+      const column = nextTop[0] <= nextTop[1] ? 0 : 1;
       card.dataset.column = column === 0 ? 'left' : 'right';
       card.style.setProperty('--card-top', `${nextTop[column]}px`);
       nextTop[column] += heights[index] + gap;

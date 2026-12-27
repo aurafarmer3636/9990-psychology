@@ -915,6 +915,7 @@ button:hover .approach-art::after { transform: scale(1.05); }
 .study-picker summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .assumption-grid.single-approach { grid-template-columns: minmax(0,1fr); }
 @media (min-width: 901px) {
+  .assumption-grid:not(:has(.study-picker[open])) { grid-auto-rows: 1fr; }
   .single-approach .assumption-card {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
@@ -1029,7 +1030,7 @@ button:hover .approach-art::after { transform: scale(1.05); }
     position: relative;
     height: var(--stack-height);
   }
-  .study-card-stack.is-packed > :is(.detail-section, .assumption-card) {
+  .study-card-stack.is-packed > .detail-section {
     position: absolute;
     width: calc((100% - var(--stack-gap)) / 2);
     inset-block-start: var(--card-top);
