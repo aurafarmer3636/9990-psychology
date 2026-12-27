@@ -1,4 +1,4 @@
-// Visit records and daily totals are available through the owner's Render logs.
+// Only per-visit activity is written to the owner's Render logs.
 import http from 'node:http';
 import {createClient} from 'redis';
 import assert from 'node:assert/strict';
@@ -43,23 +43,46 @@ const pages = {
 };
 const devices = {mac:'Mac',windows:'Windows',iphone:'iPhone',ipad:'iPad',android:'Android phone',tablet:'Android tablet',chromeos:'Chromebook',linux:'Linux',other:'Other'};
 const browsers = {safari:'Safari',chrome:'Chrome',edge:'Edge',firefox:'Firefox',samsung:'Samsung',other:'Other'};
-const extras = {one:'1 min visible',five:'5 min visible',fifteen:'15 min visible',syllabus:'Syllabus clicks',resource:'Resource clicks'};
 const sources = {internal:'Same site',search:'Search',social:'Social',external:'Other website'};
 const site = 'https://aurafarmer3636.github.io';
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const title = /^[\p{L}\p{M}\p{N} '&’“”"().,–—:?!/·+%[\]_-]{1,140}$/u;
+const has = (options, value) => typeof value === 'string' && Object.hasOwn(options,value);
+const validSource = value => value === 'direct' || has(sources,value);
+const validTime = value => Number.isSafeInteger(value) && value >= 1000000000000 && value <= 9999999999999;
+function legacyEvent(data) {
+  const [kind,device,browser,page,time,source,id,...rest]=data.split(':');
+  if (kind === 'view' || kind === 'extra') return {type:'ignore'};
+  if (kind !== 'visit' || rest.length || !has(devices,device) || !has(browsers,browser) || !has(pages,page)) return;
+  if (time === undefined) return {type:'open',page,device,browser};
+  if (!/^\d{13}$/.test(time) || !validSource(source) || !uuid.test(id)) return;
+  return {type:'open',page,device,browser,source,time:Number(time),id,index:0};
+}
 function parse(data) {
-  const [kind,a,b,c,openedAt,source,requestId,...rest]=data.split(':');
-  if (kind==='visit' && !rest.length && Object.hasOwn(devices,a) && Object.hasOwn(browsers,b) && Object.hasOwn(pages,c)) {
-    const fields = ['visits','device:'+a,'browser:'+b,'views','page:'+c,'entry:'+c];
-    const visit = {device:a,browser:b,page:c};
-    if (openedAt===undefined) return {fields,visit};
-    if (!/^\d{13}$/.test(openedAt) || (source!=='direct' && !Object.hasOwn(sources,source))
-      || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(requestId)) return;
-    if (source!=='direct') fields.push('source:'+source);
-    return {fields,visit:{...visit,openedAt:Number(openedAt),source,requestId}};
+  if (!data.startsWith('[')) return legacyEvent(data);
+  let input;
+  try { input=JSON.parse(data); } catch { return; }
+  if (!Array.isArray(input)) return;
+  const [id,index,type,time,page,...details]=input;
+  if (typeof id !== 'string' || !uuid.test(id) || !Number.isSafeInteger(index) || index < 0 || index > 1000000
+    || !validTime(time) || !has(pages,page)) return;
+  const event = {id,index,type,time,page};
+  if (type === 'open') {
+    const [device,browser,source]=details;
+    if (index === 0 && details.length === 3 && has(devices,device) && has(browsers,browser) && validSource(source)) {
+      return {...event,device,browser,source};
+    }
+  } else if (index > 0 && type === 'page' && details.length === 0) {
+    return event;
+  } else if (index > 0 && details.length === 1) {
+    const [detail]=details;
+    if (type === 'time' && Number.isSafeInteger(detail) && detail > 0 && detail <= 2592000) {
+      return {...event,seconds:detail};
+    }
+    if ((type === 'section' || type === 'resource') && typeof detail === 'string' && title.test(detail) && !detail.includes('://')) {
+      return {...event,label:detail};
+    }
   }
-  if (b!==undefined) return;
-  if (kind==='view' && Object.hasOwn(pages,a)) return {fields:['views','page:'+a]};
-  if (kind==='extra' && Object.hasOwn(extras,a)) return {fields:['extra:'+a]};
 }
 function valid(h) {
   return h.origin===site && h['content-type']?.split(';')[0]==='text/plain'
@@ -67,48 +90,49 @@ function valid(h) {
     && !/bot|crawler|spider|preview|headless|lighthouse|slurp|curl|python|wget|playwright|puppeteer/i.test(h['user-agent']);
 }
 const local = ms=>new Date(ms+7*3600000).toISOString();
-const key = day=>'counts:v1:'+day;
 function visitTime(openedAt, receivedAt) {
   // Allow for slow delivery and small clock differences.
   return openedAt >= receivedAt - 300000 && openedAt <= receivedAt + 5000 ? openedAt : receivedAt;
 }
-function visitLine(visit, time) {
+function visitLine(event, time) {
   const stamp = local(time).replace('T',' ').replace('Z',' +07:00');
-  const details = [devices[visit.device],browsers[visit.browser],pages[visit.page],sources[visit.source]].filter(Boolean);
-  return ['9990 visit',stamp,...details].join(' | ');
-}
-function list(row,prefix,map) {
-  return Object.entries(map).filter(([id])=>+row[prefix+':'+id]>0)
-    .sort(([a],[b])=>row[prefix+':'+b]-row[prefix+':'+a])
-    .map(([id,label])=>label+' '+row[prefix+':'+id]).join(' · ');
-}
-function report(day,row) {
-  const hours=Array.from({length:24},(_,i)=>String(i).padStart(2,'0')).filter(h=>row['hour:'+h])
-    .map(h=>h+'h '+row['hour:'+h]).join(' · ');
-  const lines=[day+' VN  |  '+(row.visits||0)+' visits  ·  '+(row.views||0)+' page views',
-    ...[['Devices',list(row,'device',devices)],['Browsers',list(row,'browser',browsers)],['Entry pages',list(row,'entry',pages)],
-        ['Pages',list(row,'page',pages)],['Referrals',list(row,'source',sources)],['Activity',list(row,'extra',extras)],['Visit hours (Vietnam)',hours]].filter(([,v])=>v).map(([k,v])=>k+'  |  '+v)];
-  return lines.map(line=>'9990  ·  '+line);
+  const page = pages[event.page];
+  const columns = ['9990 visit',stamp];
+  if (event.id) columns.push('Visit '+event.id.slice(0,8));
+  if (event.type === 'open') {
+    columns.push('Started on '+page,devices[event.device],browsers[event.browser],sources[event.source]);
+  } else if (event.type === 'page') {
+    columns.push('Opened '+page);
+  } else if (event.type === 'section') {
+    columns.push(page,'In view: '+event.label);
+  } else if (event.type === 'resource') {
+    columns.push(page,'Clicked: '+event.label);
+  } else if (event.type === 'time') {
+    const minutes = Math.floor(event.seconds/60);
+    const seconds = event.seconds%60;
+    columns.push(page,'Visible for '+(minutes ? minutes+'m ' : '')+seconds+'s');
+  }
+  return columns.filter(Boolean).join(' | ');
 }
 if (process.argv.includes('--check')) {
-  assert.equal(local(Date.parse('2026-12-26T17:00:00Z')).slice(0,13),'2026-12-27T00');
-  assert.equal(parse('visit:iphone:safari:home').fields.length,6);
-  assert.deepEqual(parse('view:perry').fields,['views','page:perry']);
-  assert.equal(parse('view:constructor'),undefined);
-  assert.equal(parse('view:home:unsolicited'),undefined);
+  assert.equal(parse('visit:iphone:safari:home').type,'open');
+  assert.equal(parse('view:perry').type,'ignore');
+  assert.equal(parse('extra:one').type,'ignore');
   assert.equal(parse('visit:mac:chrome:home:more'),undefined);
-  assert.equal(parse('view:https://invalid'),undefined);
-  assert.equal(parse('extra:one').fields[0],'extra:one');
+  const id = '37e174aa-9909-4679-9767-447099b77d5f';
   const openedAt = Date.parse('2026-12-26T17:00:00.125Z');
-  const sample = parse('visit:mac:safari:home:'+openedAt+':search:37e174aa-9909-4679-9767-447099b77d5f');
-  assert.equal(visitTime(sample.visit.openedAt,openedAt+1000),openedAt);
+  const sample = parse(JSON.stringify([id,0,'open',openedAt,'home','mac','safari','direct']));
+  const reading = parse(JSON.stringify([id,1,'section',openedAt,'andrade','Aim and hypotheses']));
+  assert.equal(visitTime(sample.time,openedAt+1000),openedAt);
   assert.equal(visitTime(openedAt-400000,openedAt),openedAt);
-  assert.equal(visitLine(sample.visit,openedAt),'9990 visit | 2026-12-27 00:00:00.125 +07:00 | Mac | Safari | Home | Search');
+  assert.equal(visitLine(sample,openedAt),'9990 visit | 2026-12-27 00:00:00.125 +07:00 | Visit 37e174aa | Started on Home | Mac | Safari');
+  assert(visitLine(reading,openedAt).endsWith('Andrade | In view: Aim and hypotheses'));
+  assert.equal(parse(JSON.stringify([id,2,'section',openedAt,'andrade','Aim\nextra log'])),undefined);
+  assert.equal(parse(JSON.stringify([id,2,'resource',openedAt,'andrade','https://example.org'])),undefined);
   assert.equal(parse('visit:mac:safari:home:'+openedAt+':search:bad-id'),undefined);
   const h={origin:site,'content-type':'text/plain;charset=UTF-8','user-agent':'Mozilla/5.0'};
   assert(valid(h)); assert(!valid({...h,origin:'https://example.com'}));
   assert(!valid({...h,'user-agent':'Googlebot'})); assert(!valid({...h,dnt:'1'}));
-  assert(report('date',{'device:mac':1}).some(l=>l.includes('Mac 1')));
   console.log('Offline validation passed. No events submitted.');
   // Check public delivery on deployment, without loading a tracker or posting a visit.
   const root = site+'/9990-psychology/';
@@ -126,34 +150,18 @@ if (process.argv.includes('--check')) {
   process.exit(0);
 }
 const db=createClient({url:process.env.TOTALS_URL,disableOfflineQueue:true,socket:{connectTimeout:4000}});
-db.on('error',()=>console.warn('Totals temporarily unavailable.'));
+db.on('error',()=>console.warn('Visit tracking temporarily unavailable.'));
 await db.connect();
 await db.ping();
-const dirty=new Set();
-let reporting=false;
-async function flush() {
-  if (reporting || !dirty.size || !db.isReady) return;
-  reporting=true;
-  for(const day of [...dirty]){
-    dirty.delete(day);
-    try {
-      const row=await db.hGetAll(key(day));
-      if(!Object.keys(row).length) continue;
-      for (const line of report(day,row)) console.log(line);
-    } catch {dirty.add(day);}
-  }
-  reporting=false;
-}
-setInterval(flush,15000).unref();
-// Keep each retry key briefly and update the counts atomically.
-const saveCounts = [
-  "if #KEYS == 2 and redis.call('EXISTS', KEYS[2]) == 1 then return 0 end",
-  "for index = 2, #ARGV do redis.call('HINCRBY', KEYS[1], ARGV[index], 1) end",
-  "redis.call('EXPIREAT', KEYS[1], ARGV[1])",
-  "if #KEYS == 2 then redis.call('SET', KEYS[2], '1', 'EX', 600) end",
-  "return 1"
-].join('\n');
-const maxBody = 128;
+// Remove only daily totals written by the retired collector.
+const legacyDays = Array.from({length:9},(_,index)=>'counts:v1:'+local(Date.now()+(index-7)*86400000).slice(0,10));
+await db.unlink(legacyDays);
+console.log('Retired daily analytics totals cleared.');
+// The previous service instance can still finish a request during deployment.
+setTimeout(()=>{
+  db.unlink(legacyDays).catch(()=>console.warn('Retired totals cleanup could not be repeated.'));
+},90000).unref();
+const maxBody = 1024;
 let budget=600;
 setInterval(()=>{budget=600;},60000).unref();
 const server=http.createServer(async(req,res)=>{
@@ -164,31 +172,22 @@ const server=http.createServer(async(req,res)=>{
   if (!db.isReady || budget<=0) return end(503);
   if (Number(req.headers['content-length'])>maxBody) return end(413);
   try {
-    let data='';
+    const chunks=[];
     let bytes=0;
     for await (const chunk of req) {
       bytes+=chunk.length;
       if(bytes>maxBody) return end(413);
-      data+=chunk;
+      chunks.push(chunk);
     }
-    const event=parse(data);
+    const event=parse(Buffer.concat(chunks,bytes).toString('utf8'));
     if (!event) return end(400);
+    if (event.type === 'ignore') return end(204);
     if (budget--<=0) return end(429);
-    const receivedAt=Date.now();
-    const time=event.visit ? visitTime(event.visit.openedAt,receivedAt) : receivedAt;
-    const stamp=local(time),day=stamp.slice(0,10);
-    const keys=[key(day)];
-    if (event.visit) event.fields.push('hour:'+stamp.slice(11,13));
-    if (event.visit?.requestId) keys.push('counts:retry:'+event.visit.requestId);
-    const expiry=Date.parse(day+'T00:00:00+07:00')/1000+7*86400;
-    const saved=await db.eval(saveCounts,{keys,arguments:[String(expiry),...event.fields]});
-    if (saved) {
-      dirty.add(day);
-      if (event.visit) console.log(visitLine(event.visit,time));
-    }
+    if (event.id && !await db.set('visit:retry:'+event.id+':'+event.index,'1',{NX:true,EX:600})) return end(204);
+    console.log(visitLine(event,visitTime(event.time,Date.now())));
     end(204);
   } catch {if(!res.headersSent) end(503);}
 });
 server.requestTimeout=10000;
-server.listen(Number(process.env.PORT)||10000,'0.0.0.0',()=>console.log('Visit analytics ready. Private reports appear after counted visits.'));
-process.on('SIGTERM',()=>server.close(async()=>{await flush();await db.quit();process.exit(0);}));
+server.listen(Number(process.env.PORT)||10000,'0.0.0.0',()=>console.log('Per-visit analytics ready.'));
+process.on('SIGTERM',()=>server.close(async()=>{await db.quit();process.exit(0);}));
