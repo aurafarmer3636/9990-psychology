@@ -165,6 +165,11 @@
    <label class="settings-switch"><span>High contrast</span><input type="checkbox" name="contrast" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
    <label class="settings-switch"><span>Reduce motion</span><input type="checkbox" name="reduceMotion" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
   </div>
+  <details style="border-top:1px solid var(--edge);padding:.85rem 0;line-height:1.5">
+   <summary style="cursor:pointer;font-weight:700">Visit counts · <span id="count-state">Privacy</span></summary>
+   <p style="margin:.6rem 0">This site counts visits by hour, device and browser type, page views, resource clicks and time this tab stays visible. Render in Singapore receives the requests, including the network address needed to deliver them. The private report contains totals only, with no IP addresses, names, answers or visitor IDs. Daily totals and reports are each kept for up to seven days. Turning counts off stops future requests from this browser.</p>
+   <button type="button" class="settings-reset" id="count-pref" hidden>Turn off visit counts</button>
+  </details>
  </form>
  <footer class="settings-footer">
   <div>
@@ -284,6 +289,7 @@ function pushRoute(route){
  const nextHash='#'+route;
  if(window.location.hash===nextHash)return;
  window.history.pushState({psychologyRoute:route},'',window.location.pathname+window.location.search+nextHash);
+ window.dispatchEvent(new Event('psychology:navigation'));
 }
 function nav(viewName){
  pushRoute(viewName==='methods'?'method/'+activeMethod:viewName);
@@ -3714,5 +3720,6 @@ function renderStudyDetail() {
 restoreRouteFromUrl();
 if (currentView !== 'home') updateExamCountdowns();
 </script>
+<script src="visit-counts.js?v=2"></script>
 </body>
 </html>
