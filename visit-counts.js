@@ -1,4 +1,4 @@
-// Count a visible page opening once. No cookies, visitor IDs or raw URLs.
+// A new reference is created for each visible page load. It lives only in this tab.
 (() => {
   'use strict';
   if (location.origin !== 'https://aurafarmer3636.github.io' ||
@@ -13,9 +13,10 @@
   try { disabled = localStorage.getItem(key) === '1'; } catch {}
   try { if (sessionStorage.getItem('9990-counts-choice-v1') === 'no') disabled = true; } catch {}
   const off = () => disabled || privacySignal();
-  let started = false, previous = '', timer, visitRetry, visibleSeconds = 0, last = 0;
+  let visit, heartbeat, observer;
   const pending = new Set();
-  const milestones = new Set();
+  const retries = new Set();
+  const sectionTimers = new Map();
   const pages = new Set(["home","as","alevel","studies","bio","cognitive","learning","social","methods","exams","assessment","a2","dement","hassett","holzel","andrade","baron","pozzulo","bandura","fagen","saavedra","milgram","perry","piliavin","experiments","selfreports","casestudies","observations","correlations","longitudinal","aimsvariables","controlsdata","sampling","ethics","validity","reliability","dataanalysis"]);
   function section() {
     const [route, id] = location.hash.slice(1).split('/');
@@ -51,63 +52,123 @@
     if (/(^|\.)(facebook\.com|instagram\.com|reddit\.com|tiktok\.com|x\.com|twitter\.com|youtube\.com|t\.co)$/.test(host)) return 'social';
     return 'external';
   }
-  function send(body, retry = false) {
-    if (off() || document.hidden || !started || pending.size >= 12) return;
+  function send(event, isRetry = false) {
+    if (off() || visit?.id !== event[0] || pending.size >= 24) return;
     const controller = new AbortController();
     pending.add(controller);
-    const retryVisit = () => {
-      if (retry && !off() && !controller.signal.aborted) {
-        visitRetry = setTimeout(() => send(body), 30000);
-      }
+    const retryLater = () => {
+      if (isRetry || off() || controller.signal.aborted) return;
+      const timer = setTimeout(() => {
+        retries.delete(timer);
+        send(event, true);
+      }, 30000);
+      retries.add(timer);
     };
     fetch('https://psychology-9990-totals.onrender.com/count', {
-      method:'POST', body, credentials:'omit', referrerPolicy:'no-referrer',
+      method:'POST', body:JSON.stringify(event), credentials:'omit', referrerPolicy:'no-referrer',
       keepalive:true, cache:'no-store', redirect:'error', signal:controller.signal
     }).then(response => {
-      if ([502, 503, 504].includes(response.status)) retryVisit();
-    }, retryVisit).finally(() => pending.delete(controller));
+      if ([502, 503, 504].includes(response.status)) retryLater();
+    }, retryLater).finally(() => pending.delete(controller));
   }
-  function trackView() {
-    if (!started || document.hidden || off()) return;
-    const next = section();
-    if (next !== previous) {
-      previous = next;
-      send('view:' + next);
+  function record(type, time, ...details) {
+    if (!visit || off()) return;
+    send([visit.id, visit.sequence++, type, time, visit.page, ...details]);
+  }
+  function reportVisibleTime() {
+    if (!visit || visit.visibleSince === null) return;
+    const now = performance.now();
+    visit.visibleMs += now - visit.visibleSince;
+    visit.visibleSince = now;
+    const seconds = Math.floor(visit.visibleMs / 1000);
+    if (seconds > visit.reportedSeconds) {
+      visit.reportedSeconds = seconds;
+      record('time', Date.now(), seconds);
     }
+  }
+  function stopObserving() {
+    observer?.disconnect();
+    observer = undefined;
+    for (const timer of sectionTimers.values()) clearTimeout(timer);
+    sectionTimers.clear();
+  }
+  function textLabel(value) {
+    return Array.from(value.replace(/\s+/g, ' ').trim()).slice(0, 140).join('');
+  }
+  function observeSections() {
+    stopObserving();
+    if (typeof IntersectionObserver !== 'function') return;
+    const activeVisit = visit;
+    const page = visit.page;
+    observer = new IntersectionObserver(entries => {
+      if (document.hidden || visit !== activeVisit || visit.page !== page) return;
+      for (const {target, isIntersecting} of entries) {
+        const heading = target.querySelector('.study-section-number + span') || target.querySelector('h2, h3');
+        const label = heading && textLabel(heading.textContent);
+        if (!isIntersecting) {
+          clearTimeout(sectionTimers.get(target));
+          sectionTimers.delete(target);
+          continue;
+        }
+        if (!label || visit.seen.has(label) || sectionTimers.has(target)) continue;
+        sectionTimers.set(target, setTimeout(() => {
+          sectionTimers.delete(target);
+          if (document.hidden || visit !== activeVisit || visit.page !== page || visit.seen.has(label)) return;
+          const rect = target.getBoundingClientRect();
+          const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+          if (visible < Math.min(80, rect.height / 2) || visible <= 0) return;
+          visit.seen.add(label);
+          record('section', Date.now(), label);
+        }, 1200));
+      }
+    }, {threshold:[0, 0.05, 0.2]});
+    const sections = '#view .study-notes .detail-section, #view .method-content .method-block, #view .assessment-grid .method-block, #view .assessment-section';
+    for (const node of document.querySelectorAll(sections)) observer.observe(node);
   }
   function start(openedAt = Date.now()) {
     if (off() || document.hidden) return;
-    if (!started) {
-      started = true;
-      previous = section();
-      const visit = ['visit', device(), browser(), previous, openedAt, source(), crypto.randomUUID()];
-      send(visit.join(':'), true);
+    if (!visit) {
+      visit = {
+        id:crypto.randomUUID(), sequence:0, page:section(), seen:new Set(),
+        visibleSince:null, visibleMs:0, reportedSeconds:0
+      };
+      record('open', openedAt, device(), browser(), source());
+      heartbeat = setInterval(reportVisibleTime, 60000);
     }
-    if (timer || milestones.size === 3) return;
-    last = performance.now();
-    timer = setInterval(() => {
-      const now = performance.now();
-      if (!document.hidden && last && now-last <= 10000) visibleSeconds += (now-last)/1000;
-      last = now;
-      for (const [seconds, label] of [[60,'one'],[300,'five'],[900,'fifteen']]) {
-        if (visibleSeconds >= seconds && !milestones.has(label) && !document.hidden) {
-          milestones.add(label);
-          send('extra:' + label);
-        }
-      }
-      if (milestones.size === 3) clearInterval(timer);
-    }, 5000);
+    if (visit.visibleSince !== null) return;
+    visit.visibleSince = performance.now();
+    observeSections();
+  }
+  function trackView() {
+    if (!visit || off() || document.hidden) return;
+    const next = section();
+    if (next === visit.page) return;
+    reportVisibleTime();
+    visit.page = next;
+    visit.visibleMs = 0;
+    visit.reportedSeconds = 0;
+    visit.seen.clear();
+    record('page', Date.now());
+    observeSections();
+  }
+  function pause() {
+    if (!visit) return;
+    reportVisibleTime();
+    visit.visibleSince = null;
+    stopObserving();
   }
   function sync() {
     preference.hidden = privacySignal();
-    preference.textContent = disabled ? 'Resume visit counts' : 'Turn off visit counts';
+    preference.textContent = disabled ? 'Resume visit tracking' : 'Turn off visit tracking';
     state.textContent = privacySignal() ? 'Off by browser preference' : disabled ? 'Off' : 'On';
     if (off()) {
-      clearInterval(timer);
-      clearTimeout(visitRetry);
-      timer = null;
+      clearInterval(heartbeat);
+      stopObserving();
+      for (const retry of retries) clearTimeout(retry);
+      retries.clear();
       for (const c of pending) c.abort();
       pending.clear();
+      visit = undefined;
     }
   }
   preference.onclick = () => {
@@ -129,19 +190,26 @@
       sync();
     }
   });
-  window.addEventListener('hashchange', trackView);
-  window.addEventListener('psychology:navigation', trackView);
+  window.addEventListener('hashchange', () => queueMicrotask(trackView));
+  window.addEventListener('psychology:navigation', () => queueMicrotask(trackView));
   document.addEventListener('visibilitychange', () => {
-    last = document.hidden ? 0 : performance.now();
+    if (document.hidden) return pause();
     start();
-    if (!document.hidden) trackView();
+    trackView();
   });
+  window.addEventListener('pagehide', pause);
+  window.addEventListener('pageshow', () => start());
   document.addEventListener('click', event => {
-    if (!event.isTrusted || !started || off()) return;
+    if (!event.isTrusted || !visit || off() || document.hidden) return;
     const link = event.target.closest?.('a');
     if (!link) return;
-    if (link.closest('.study-reading')) send('extra:resource');
-    else if (link.href.includes('cambridgeinternational.org/Images/') && link.href.endsWith('-syllabus.pdf')) send('extra:syllabus');
+    const title = link.closest('.study-reading') && link.querySelector('strong')?.textContent;
+    if (title) {
+      const type = link.querySelector('.reading-type')?.textContent.replace(/\s*↗\s*$/, '');
+      record('resource', Date.now(), textLabel(type ? type+': '+title : title));
+    } else if (link.href.includes('cambridgeinternational.org/Images/') && link.href.endsWith('-syllabus.pdf')) {
+      record('resource', Date.now(), 'Cambridge syllabus PDF');
+    }
   });
   sync();
   start(Math.round(performance.timeOrigin || Date.now()));
