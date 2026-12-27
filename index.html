@@ -94,7 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=33">
+<link rel="stylesheet" href="site.css?v=34">
 </head>
 <body>
 <div class="app">
@@ -3329,14 +3329,10 @@ function renderStudies() {
         </header>
         <ol>${approach.assumptions.map(statement => `<li>${studySafe(statement)}</li>`).join('')}</ol>
        </div>
-       <details class="study-picker" ${activeApproach !== 'all' ? 'open' : ''}>
-        <summary aria-label="${related.length} core studies for the ${approach.name} approach">
-         <span>${related.length} core studies</span>
-         <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 6 6 6-6"/></svg>
-        </summary>
+       <nav class="approach-study-links" aria-label="${approach.name} core studies">
         ${related.map(study => `
          <a href="#study/${study.id}">${studySafe(study.name)} <span aria-hidden="true">→</span></a>`).join('')}
-       </details>
+       </nav>
       </section>`;
    }).join('')}
   </div>`;

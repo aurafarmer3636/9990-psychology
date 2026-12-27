@@ -882,40 +882,30 @@ button:hover .approach-art::after { transform: scale(1.05); }
   background: var(--paper);
   color: #25213a;
 }
-.study-picker { border-top: 1px solid var(--edge); }
-.study-picker summary, .study-picker a {
+.approach-study-links {
+  display: grid;
+  gap: .55rem;
+  border-top: 1px solid var(--edge);
+  padding-top: 1rem;
+}
+.approach-study-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .7rem;
   font-weight: 700;
-  cursor: pointer;
-}
-.study-picker summary {
-  list-style: none;
-  padding: .95rem 0;
-  margin-bottom: -.95rem;
-  color: var(--accent);
-}
-.study-picker summary::-webkit-details-marker { display: none; }
-.study-picker summary svg { flex-shrink: 0; }
-.study-picker[open] summary { margin-bottom: 0; }
-.study-picker[open] summary svg { transform: rotate(180deg); }
-.study-picker a {
   font-size: .96rem;
   line-height: 1.45;
-  padding: .85rem 1rem;
+  padding: .7rem 1rem;
   border-radius: .8rem;
   background: var(--page);
   color: var(--ink);
 }
-.study-picker a + a { margin-top: .55rem; }
-.study-picker a span { font-size: 1.25rem; line-height: 1; color: var(--accent); }
-.study-picker a:hover, .study-picker a:focus-visible { color: var(--accent); background: var(--soft); }
-.study-picker summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.approach-study-links a span { font-size: 1.25rem; line-height: 1; color: var(--accent); }
+.approach-study-links a:hover, .approach-study-links a:focus-visible { color: var(--accent); background: var(--soft); }
 .assumption-grid.single-approach { grid-template-columns: minmax(0,1fr); }
 @media (min-width: 901px) {
-  .assumption-grid:not(:has(.study-picker[open])) { grid-auto-rows: 1fr; }
+  .assumption-grid { grid-auto-rows: 1fr; }
   .single-approach .assumption-card {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
@@ -923,8 +913,11 @@ button:hover .approach-art::after { transform: scale(1.05); }
     align-items: start;
   }
   .single-approach ol { margin-bottom: 0; }
-  .single-approach .study-picker { border-top: 0; padding-left: var(--inset); border-left: 1px solid var(--edge); }
-  .single-approach summary { padding-top: .5rem; }
+  .single-approach .approach-study-links {
+    border-top: 0;
+    border-left: 1px solid var(--edge);
+    padding: 0 0 0 var(--inset);
+  }
 }
 @media (max-width: 900px) {
   .assumption-grid { grid-template-columns: minmax(0, 1fr); }
