@@ -94,9 +94,7 @@
 <link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
-<link rel="stylesheet" href="site.css?v=31">
-<link rel="stylesheet" href="biological.css?v=3">
-<link rel="stylesheet" href="investigation.css">
+<link rel="stylesheet" href="site.css?v=32">
 </head>
 <body>
 <div class="app">
@@ -177,15 +175,37 @@
  </footer>
 </dialog>
 
-<script src="biological.js?v=3"></script>
-<script src="investigation.js"></script>
 <script src="learning-glossary.js?v=9"></script>
 <script>
 const approaches = {
- bio:{name:'Biological',symbol:'◉',desc:'Explains behaviour through brain activity, hormones, genetics and evolution.',assumptions:['Behaviour, cognitions and emotions can be explained in terms of the working of the brain and the effects of hormones, genetics and evolution.','Similarities and differences between people can be understood in terms of biological factors and their interaction with other factors.'],color:'bio'},
- cognitive:{name:'Cognitive',symbol:'◇',desc:'Studies information processing, attention, memory, thinking and individual differences.',assumptions:['Information is processed through the same route in all humans: input → process → output, in a similar way to a computer.','People have individual differences in cognitive processing, including attention, language, thinking and memory; these processes can help explain behaviour and emotion.'],color:'cognitive'},
- learning:{name:'Learning',symbol:'↗',desc:'A stimulus is an event or object in the environment. A response is what the person or animal does. For example, an elephant hears a cue and lifts her trunk. A blank slate means that behaviour is shaped by experience from birth.',assumptions:['We all begin life as a blank slate. Experiences and interactions with the environment shape our behaviour and these changes are directly observable.','We learn through the processes of operant conditioning, classical conditioning and social learning. This can be understood using the stimulus-response model.'],color:'learning'},
- social:{name:'Social',symbol:'◎',desc:'Examines how social contexts, groups and the presence of others influence behaviour.',assumptions:['Behaviour, cognitions and emotions are influenced by social contexts, social environments and groups.','Behaviour, cognitions and emotions are influenced by the actual, implied or imagined presence of others.'],color:'social'}
+ bio: {
+  name: 'Biological',
+  assumptions: [
+   "Behaviour, cognitions and emotions can be explained in terms of the working of the brain and the effect of hormones, genetics and evolution.",
+   "Similarities and differences between people can be understood in terms of biological factors and their interaction with other factors."
+  ]
+ },
+ cognitive: {
+  name: 'Cognitive',
+  assumptions: [
+   "Information is processed through the same route in all humans: input – process – output, in a similar way to how information is processed by a computer.",
+   "People have individual differences in their cognitive processing such as with attention, language, thinking and memory. These processes can also help to explain behaviour and emotion."
+  ]
+ },
+ learning: {
+  name: 'Learning',
+  assumptions: [
+   "We all begin life as a blank slate. Experiences and interactions with the environment shape our behaviour and these changes are directly observable.",
+   "We learn through the processes of operant conditioning, classical conditioning and social learning. This can be understood using the stimulus-response model."
+  ]
+ },
+ social: {
+  name: 'Social',
+  assumptions: [
+   "Behaviour, cognitions and emotions are influenced by social contexts, social environments and groups.",
+   "Behaviour, cognitions and emotions are influenced by the actual, implied or imagined presence of others."
+  ]
+ }
 };
 const studies = [
 {id:'dement',name:'Dement and Kleitman (sleep and dreams)',short:'Sleep and dreams',approach:'bio',year:1957,method:'Laboratory experiment; correlation; self-report/interview',psych:'Sleep, dreaming and ultradian rhythms',aim:'To investigate the relationship between rapid eye movements (REM) during sleep and dream activity, including whether dream duration and content relate to eye movements.',procedure:'Participants slept in a laboratory while EEG recordings tracked brain activity and EOG recordings tracked eye movements. Researchers woke participants at selected points in REM or non-REM sleep and asked them to report what they had been dreaming. Participants also estimated whether a dream had lasted a shorter or longer interval. Eye-movement patterns were compared with dream descriptions.',sample:'Nine participants took part. The small volunteer sample limits how confidently the findings can be generalised.',results:['Dream reports were more likely after awakenings from REM sleep than from non-REM sleep.','Estimates of dream duration correlated positively with the length of the REM period; participants could distinguish the tested shorter and longer intervals reasonably accurately.','The direction and amount of eye movement could correspond with reported dream content, such as looking up and down.'],conclusion:'Dreaming is associated with REM sleep, and eye-movement records can provide an objective indicator of aspects of dream activity. The findings support a relationship between the duration and content of reported dreams and REM activity.',strengths:['EEG/EOG provide objective physiological records and reduce dependence on participants’ memory alone.','The laboratory procedure and standardised electrode placement support reliability and controlled comparison.','Using both physiological records and dream reports provides complementary quantitative and qualitative evidence.'],limitations:['Nine participants is a small sample; volunteers who agree to sleep in a laboratory may not represent the wider population.','Sleeping connected to equipment while being observed is unlike ordinary sleep, reducing ecological validity.','Dream descriptions are self-reports and can be subjective; narrative length may depend on expressiveness as well as dream duration.'],ethics:'One participant was misled about the stage of sleep before being woken. This raises questions about deception and informed consent, although the researchers needed to test whether prior expectations affected dream reports.',debates:['Application to everyday life: understanding sleep and dreaming can inform sleep research.','Nature/nurture: the study focuses on physiological processes, but dream reports also reflect individual experience.'],exam:'Be precise about the two recording techniques: EEG records electrical brain activity; EOG records eye movement. Do not treat them as interchangeable.'},
@@ -238,33 +258,6 @@ const methods = [
 {id:'reliability',title:'Reliability and replicability',ref:'',desc:'Reliability concerns consistency of a measure; replicability concerns whether a study can be repeated using its described procedures.',sections:[['Types of reliability',[['Inter-rater / inter-observer','Different raters or observers record the same behaviour similarly. Clear categories and training help.'],['Test–retest','The same measure gives consistent results when used with the same participants on different occasions, where stability is expected.']]],['Replicability',[['Clear procedure','Materials, instructions, timings, sample selection and scoring rules should be sufficiently detailed for another researcher to repeat the study.'],['Why it matters','Replication can test whether findings are consistent and help identify results that depend on a particular sample or context.']]],['Exam application',['Identify exactly what should be repeated or compared. For observations, mention behavioural categories and observer agreement; for questionnaires, consider consistent wording and administration.']]]},
 {id:'dataanalysis',title:'Data analysis',ref:'',desc:'Present, summarise and interpret data using the forms and descriptive statistics specified in the syllabus.',sections:[['Tables and central tendency',[['Tables','Use clear headings, labels and units so a reader can understand the values.'],['Mode','The most frequently occurring score or category.'],['Median','The middle score when values are ordered. Candidates need to recognise and understand it; no calculation is required.'],['Mean','The arithmetic average. Candidates need to recognise and understand it; no calculation is required.']]],['Spread',[['Range','The difference between the highest and lowest values.'],['Standard deviation','A measure of how spread out scores are around the mean. A larger standard deviation indicates greater spread; a smaller one indicates scores are more clustered.']]],['Graphs',[['Bar chart','Displays values for separate categories; bars are separated.'],['Histogram','Displays frequencies for continuous grouped data; bars touch.'],['Scatter graph','Plots paired scores for two co-variables to show the direction and strength of a correlation.']]],['Syllabus boundary',['Candidates will not be required to carry out calculations. They will not be required to understand or interpret statistical tests or findings other than those specified.']]]}
 ];
-const flashcards = [
-['Define an independent variable.','The variable manipulated by the researcher in an experiment.'],['Define a dependent variable.','The outcome measured by the researcher.'],['What is an operational definition?','A precise statement of how a variable is manipulated or measured.'],['What is a null hypothesis?','A prediction that there will be no significant difference or relationship.'],['What is a directional hypothesis?','An alternative hypothesis that predicts the direction of a difference or relationship.'],['What is a false-positive response?','An affirmative but incorrect response; in a target-absent line-up, selecting someone when the culprit is not present.'],['What does EEG measure?','Electrical activity of the brain.'],['What does EOG measure?','Eye movements.'],['What is positive reinforcement?','Increasing a behaviour by presenting a desirable consequence after it occurs.'],['What is diffusion of responsibility?','A reduced sense of personal responsibility when other people are present and responsibility is shared.'],['What is ecological validity?','How well findings or tasks represent behaviour in everyday settings.'],['What is inter-observer reliability?','The extent to which different observers record the same behaviour consistently.'],['What is a positive correlation?','As one co-variable increases, the other tends to increase.'],['What is a negative correlation?','As one co-variable increases, the other tends to decrease.'],['What is a case study?','An in-depth investigation of a single participant or unit.'],['What is counterbalancing?','Varying the order of conditions across participants to reduce order effects.'],['What are demand characteristics?','Cues that may lead participants to guess the study aim and alter their behaviour.'],['What is an opportunity sample?','A sample recruited from people who are available at the time and place of the research.'],['What is a longitudinal study?','A study that measures the same participants on more than one occasion over time.'],['What is a field experiment?','An experiment conducted in a natural setting where the researcher manipulates an IV.']
-];
-const quiz = [
-{type:'method',q:'Which statement best describes a dependent variable?',a:['The variable manipulated by the researcher','The outcome measured by the researcher','A feature of the sample','A variable that is always uncontrolled'],correct:1,why:'The dependent variable (DV) is the measured outcome. The independent variable is the variable manipulated in an experiment.'},
-{type:'method',q:'Which experimental design uses the same participants in every condition?',a:['Independent measures','Matched pairs','Repeated measures','Opportunity sampling'],correct:2,why:'In a repeated-measures design, each participant completes all conditions. This controls participant variables but can create order effects.'},
-{type:'method',q:'What is the main limitation of a correlation?',a:['It cannot measure two variables','It cannot establish causation','It always uses qualitative data','It requires random allocation'],correct:1,why:'A correlation identifies a relationship between co-variables but does not show that one causes the other.'},
-{type:'method',q:'Which is an example of a closed questionnaire question?',a:['“Describe your experience of stress.”','“Why do you prefer this method?”','“How did you feel?”','“How often do you exercise: never, sometimes, often?”'],correct:3,why:'A closed question provides a set of response options. Open questions invite answers in the participant’s own words.'},
-{type:'method',q:'Which sampling technique involves selecting people who are available?',a:['Random','Opportunity','Volunteer','Matched pairs'],correct:1,why:'Opportunity sampling recruits people who are available at the time and place of the study.'},
-{type:'method',q:'What does inter-observer reliability assess?',a:['Whether scores are stable over time','Whether two observers record behaviour consistently','Whether a study is realistic','Whether a sample is representative'],correct:1,why:'Inter-observer reliability is the consistency of records made by different observers.'},
-{type:'method',q:'Which graph is used to display the relationship between two co-variables?',a:['Bar chart','Histogram','Scatter graph','Pie chart'],correct:2,why:'A scatter graph plots paired values for two co-variables and can show the direction and strength of a correlation.'},
-{type:'method',q:'Which ethical guideline relates to explaining the true purpose after a study?',a:['Debriefing','Random allocation','Counterbalancing','Standardisation'],correct:0,why:'Debriefing explains the true purpose and procedures afterwards and addresses any concerns.'},
-{type:'method',q:'Which statement describes a longitudinal study?',a:['Different participants are tested once','The same participants are measured over time','Only animals are studied','Two variables are measured once'],correct:1,why:'Longitudinal research measures the same participants on multiple occasions over an extended period.'},
-{type:'method',q:'What does a larger standard deviation indicate?',a:['Scores are more spread out','Scores are identical','The median is higher','There is a negative correlation'],correct:0,why:'Standard deviation describes spread around the mean. A larger value indicates greater variability.'},
-{type:'core',q:'Which technique records electrical activity of the brain in Dement and Kleitman?',a:['EOG','MRI','EEG','Questionnaire'],correct:2,why:'EEG records electrical brain activity. EOG records eye movements.'},
-{type:'core',q:'What was the main conclusion supported by Hassett et al.?',a:['Socialisation is the only cause of toy preferences','Some sex-linked toy preferences may have a biological contribution','All female monkeys prefer plush toys','Children and monkeys were tested in identical ways'],correct:1,why:'Male monkeys showed a stronger preference for wheeled toys, supporting a biological contribution. The comparison with children was not methodologically identical.'},
-{type:'core',q:'Which method/design is central to Hölzel et al.?',a:['A case study','A field experiment only','A longitudinal experiment using MRI scans','A covert observation'],correct:2,why:'The syllabus identifies an experiment using a longitudinal design, MRI scans, self-reports and correlations.'},
-{type:'core',q:'What was Andrade investigating?',a:['Whether doodling can support concentration and memory','Whether children imitate aggression','Whether oxytocin changes personal space','Whether sleep stages predict eye movement'],correct:0,why:'Andrade explored whether doodling can assist concentration and memory during a monotonous listening task.'},
-{type:'core',q:'Why is Baron-Cohen et al. described as a quasi-experiment?',a:['The researchers did not measure anything','Diagnostic groups were pre-existing and not randomly allocated','It took place in a public setting','It used only one participant'],correct:1,why:'Participants could not be randomly assigned to a diagnostic group. The study compared pre-existing groups.'},
-{type:'core',q:'What is a false-positive response in Pozzulo et al.?',a:['Correctly rejecting a target-absent line-up','Selecting someone when the culprit is absent','Failing to remember the event','Giving no answer to an open question'],correct:1,why:'A false positive is an incorrect affirmative response. In a target-absent line-up, it means selecting an innocent person.'},
-{type:'core',q:'Which finding is associated with Bandura et al.?',a:['Children imitated observed aggressive behaviour','Adults obeyed to 450 volts','Monkeys preferred wheeled toys','Doodling improved recall'],correct:0,why:'Children who observed an aggressive model showed more imitative aggressive behaviour.'},
-{type:'core',q:'What type of reinforcement was central to Fagen et al.?',a:['Negative punishment','Positive reinforcement','No reinforcement','Aversive conditioning'],correct:1,why:'The elephants were trained using positive reinforcement, with rewards for successive behaviours.'},
-{type:'core',q:'Which research method did Saavedra and Silverman use?',a:['A field experiment','A correlation','A case study','A naturalistic observation only'],correct:2,why:'The study was a case study of a child with a specific phobia of buttons and used interviews, scales and observations.'},
-{type:'core',q:'Which version of Milgram is the 1963 syllabus core study?',a:['The learner provides voice feedback','The teacher is a child','The main study does not provide voice feedback from the victim','The study takes place in a subway'],correct:2,why:'The syllabus specifically notes that this study did not provide the “teacher” with voice feedback from the “victim”.'},
-{type:'core',q:'What is the key interaction reported by Perry et al.?',a:['Oxytocin had the same effect for everyone','The effect of oxytocin on preferred distance depended on empathy','Empathy had no relation to personal space','The study found no difference between experiments'],correct:1,why:'Oxytocin affected interpersonal distance differently depending on participants’ empathic abilities.'},
-{type:'core',q:'Which method did Piliavin et al. use?',a:['Laboratory experiment','Case study','Field experiment','Questionnaire only'],correct:2,why:'Piliavin et al. staged an emergency on a subway and systematically observed bystander behaviour in a natural setting.'}
-];
 const glossary = [
 ['Alternative hypothesis','A prediction that there will be a difference or relationship. It may be directional or non-directional.'],['Behavioural checklist','A prepared list of behaviours used to record whether and how often defined actions occur.'],['Bystander apathy','When a person present in an emergency does not show concern or help.'],['Case study','An in-depth investigation of a single participant or unit.'],['Classical conditioning','Learning through association, in which a previously neutral stimulus becomes linked with a stimulus that naturally produces a response.'],['Co-variable','A measured variable used in a correlational study.'],['Confidentiality','Protecting participants’ identity and personal information.'],['Control condition','A comparison condition that does not receive the key manipulation or receives a comparison treatment.'],['Correlation','A relationship between two measured variables.'],['Debriefing','An explanation of the true purpose and procedures after participation.'],['Demand characteristics','Features of a study that may reveal its aim and influence participants’ behaviour.'],['Dependent variable','The measured outcome in an experiment.'],['Diffusion of responsibility','A reduction in felt personal responsibility when other people are present.'],['Ecological validity','How well findings or tasks represent behaviour in everyday settings.'],['Ethics','Principles that protect the rights and welfare of research participants.'],['False-positive response','An incorrect affirmative response; in a line-up, selecting a person when the culprit is absent.'],['Generalisability','The extent to which findings can apply to people, settings or situations beyond those studied.'],['Hypothesis','A testable prediction about a difference or relationship.'],['Independent variable','The variable manipulated by the researcher in an experiment.'],['Inter-observer reliability','The consistency of records made by different observers.'],['Longitudinal study','A study that follows or measures the same participants over time.'],['Mean','The arithmetic average of a set of scores.'],['Median','The middle score when data are placed in order.'],['Mode','The most frequently occurring score or category.'],['Negative correlation','A relationship in which one co-variable tends to decrease as the other increases.'],['Operational definition','A precise statement of how a variable is manipulated or measured.'],['Opportunity sampling','Selecting participants who are available at the time and place of the study.'],['Positive correlation','A relationship in which both co-variables tend to increase together.'],['Positive reinforcement','Increasing a behaviour by presenting a desirable consequence after it occurs.'],['Random allocation','Using chance to allocate participants to experimental conditions.'],['Reliability','The consistency of a measure or procedure.'],['Repeated measures','An experimental design in which the same participants complete every condition.'],['Replicability','The extent to which another researcher can repeat a study using the reported procedure.'],['Standardisation','Keeping relevant aspects of a procedure the same for participants.'],['Theory of mind','The ability to understand that other people have their own thoughts, feelings, beliefs and intentions.'],['Validity','The extent to which a study or measure investigates what it claims to investigate.']
 ];
@@ -297,15 +290,8 @@ function nav(viewName){
  restoreRouteFromUrl();
 }
 function restoreRouteFromUrl(){
- const [route, id, studyId] = window.location.hash.slice(1).split('/');
+ const [route, id] = window.location.hash.slice(1).split('/');
  activeStudy=null;
- if (route === 'investigation' || route === 'biological-practice') {
-  currentView='as';
-  updateNavigationChrome();
-  if (route === 'investigation') investigationGuide.open();
-  else biologicalPractice.open(id);
-  return;
- }
  if (route === 'study' && studies.some(s => s.id === id)) {
   currentView='studies';
   activeStudy=id;
@@ -315,12 +301,12 @@ function restoreRouteFromUrl(){
  } else if (route === 'assessment') {
   currentView='assessment';
   assessmentLevel=id === 'a2' ? 'a2' : 'as';
- } else if (route === 'tenmarks') {
-  currentView='tenmarks';
-  tenMarkSelectedApproach=Object.hasOwn(approaches, id) ? id : null;
-  tenMarkSelectedStudy=studies.find(s => s.id === studyId && s.approach === tenMarkSelectedApproach)?.id || null;
-  tenMarkOpenParagraph=null;
- } else if (['home','as','alevel','studies','approaches','debates','methods'].includes(route)) {
+ } else if (route === 'studies' || route === 'approaches') {
+  currentView='studies';
+  activeApproach=Object.hasOwn(approaches, id) ? id : 'all';
+ } else if (['debates','practice','tenmarks','investigation','biological-practice'].includes(route)) {
+  currentView='as';
+ } else if (['home','as','alevel','methods'].includes(route)) {
   currentView=route;
  } else {
   currentView='home';
@@ -333,7 +319,10 @@ document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',(
 window.addEventListener('hashchange',restoreRouteFromUrl);
 function render(){
  window.scrollTo({top:0,behavior:'instant'});
- if(activeStudy){renderStudyDetail();return;}({home:renderHome,as:renderAS,alevel:renderALevel,studies:renderStudies,methods:renderMethods,debates:renderDebates,approaches:renderApproaches,tenmarks:renderTenMarks,assessment:renderAssessment,}[currentView]||renderHome)();}
+ if (activeStudy) return renderStudyDetail();
+ const pages = {home:renderHome, as:renderAS, alevel:renderALevel, studies:renderStudies, methods:renderMethods, assessment:renderAssessment};
+ (pages[currentView] || renderHome)();
+}
 const examDates = {1:'2027-04-27', 2:'2027-04-29'};
 let examTimer;
 function updateExamCountdowns(){
@@ -425,7 +414,6 @@ function renderHome(){
   </div>`;
  updateExamCountdowns();
 }
-function exploreApproach(id){activeApproach=id;searchTerm='';nav('studies');}
 let assessmentLevel='as';
 function openAssessment(level){nav('assessment/'+level);}
 function renderAssessment(){view.innerHTML='<div class="assessment-page"><div class="assessment-page-heading"><div><span class="section-overline">CAMBRIDGE INTERNATIONAL · 9990</span><h1>Assessment</h1></div><button class="assessment-back" onclick="nav(\'home\')">← Overview</button></div><div class="assessment-level-tabs"><button class="'+(assessmentLevel==='as'?'active':'')+'" onclick="openAssessment(\'as\')">AS assessment · Papers 1–2</button><button class="'+(assessmentLevel==='a2'?'active':'')+'" onclick="openAssessment(\'a2\')">A2 assessment · Papers 3–4</button></div><div class="assessment-page-content">'+(assessmentLevel==='as'?asAssessmentMarkup():a2AssessmentMarkup())+'</div></div>';}
@@ -440,35 +428,17 @@ function renderAS() {
   </div>
   <div class="as-path-grid">
    <button class="as-card as-card-feature" onclick="nav('methods')">
-    <span class="as-card-label">Start here · 13 topics</span>
-    <h3>Research methodology</h3>
+    <span class="as-card-label">13 topics</span>
+    <h2>Research methodology</h2>
     <p>Learn how psychologists design investigations, select participants, collect data and evaluate the quality of evidence.</p>
-    <span class="as-card-link">Begin research methods <span aria-hidden="true">→</span></span>
+    <span class="as-card-link">Open research methodology <span aria-hidden="true">→</span></span>
    </button>
    <button class="as-card" onclick="nav('studies')">
-    <span class="as-card-label">Apply it · 12 studies</span>
-    <h3>Core studies</h3>
-    <p>Use your research-method knowledge to understand the twelve compulsory studies, from their procedures to findings and evaluation.</p>
-    <span class="as-card-link">Open the study library <span aria-hidden="true">→</span></span>
+    <span class="as-card-label">4 approaches · 12 studies</span>
+    <h2>Core studies</h2>
+    <p>Compare the main assumptions of the four approaches and explore the three core studies for each one.</p>
+    <span class="as-card-link">Open core studies <span aria-hidden="true">→</span></span>
    </button>
-  </div>
-  <section class="practice-section" aria-labelledby="practice-title">
-   <h2 id="practice-title">Exam practice</h2>
-   <div class="practice-grid">
-    <a class="bio-launch evaluation-launch" href="#tenmarks">
-     <span><span class="eyebrow">Paper 1 · Evaluation</span>
-      <strong>10-Marker</strong>
-      <span>Sample answers for all twelve core studies</span>
-     </span>
-     <span class="filter active">View sample answers ↗</span>
-    </a>
-    ${biologicalPractice.link()}
-    ${investigationGuide.link()}
-   </div>
-  </section>
-  <div class="as-references">
-   <a href="#approaches">Psychological approaches <span aria-hidden="true">→</span></a>
-   <a href="#debates">Issues and debates <span aria-hidden="true">→</span></a>
   </div>`;
 }
 function renderALevel() {
@@ -481,179 +451,6 @@ function renderALevel() {
   </section>`;
 }
 
-const tenMarkEvaluation={
-dement:[
-["Strength","One strength of this study is its high reliability, demonstrated by the high level of standardisation in terms of instructions and types of equipment. Each participant received identical instructions, such as avoiding caffeine and alcohol and arriving at the laboratory before bedtime, throughout the experiment. Additionally, equipment-wise, all participants were woken up using the same loud doorbell, ensuring they were awakened immediately at specific sleep stages. Their sleep patterns and brain activity were measured using a single EEG machine, maintaining consistency in the data collection for all participants. These consistent conditions allow for replication of the study, therefore enhancing the overall reliability of the research."],
-["Strength","Another strength of this study is the use of quantitative data. In the study, the experimenters collected quantitative data such as the number of dream recalls in both REM and nREM sleep stages and the percentage of estimation accuracy of dream length at either 5 or 15 minutes 78%/88% . These numerical statistics are objective and easy to compare and analyse and do not require any later interpretation or experimenters’ point of view. Thus reducing researcher bias and increasing the validity of the conclusion about dream recall and estimation ability."],
-["Weakness","On the contrary, one weakness of the study is the use of a small sample. In this investigation, the experimenters only researched 9 participants, while only 5 were studied in depth. This number of participants was not able to generalise to the broader population as the participants, for example might dream more frequently than the population in general, remember their dreams better or had more visual dreams. Thus, the study’s results may not accurately represent the broader population with a more diverse group, reducing the generalisability of the research."],
-["Weakness","The study also has low ecological validity, which is prominent in relation to unfamiliar procedures and requirements of real-life situations. In this study, participants were required not to consume caffeine and alcohol; thus people who were used to drinking these could have experienced sleep and dreams that were not typical for them as they have been asked to refrain from those drinks. Also, all participants would have been found sleeping in a laboratory, their scalps were connected to machines and under observation, which were quite different and uncomfortable compared to their normal bed. This made the setting artificial and lacking mundane realism, making their sleeping behaviour less typical and generalisable to their usual contexts."]
-],
-hassett:[
-["Strength","One strength of the study is the following of ethical guidelines for animals, prominent of which are related to housing and the avoidance of deprivation. In terms of feeding, the animals received regular and appropriate food in which the monkeys were fed twice a day plus daily fruits and vegetables. They were also provided with constant access to water. In terms of housing, the monkeys were housed in family groups, in large enclosures with access to both a temperature-controlled indoor area and an outdoor area. Thus, this upheld ethical guidelines ensures the monkey’s well-being by avoid any harm or inadequacy throughout the research."],
-["Strength","A key strength of Hasset et al.'s study is its high internal validity due to the elimination of confounding variables from the beginning of the study. From an initial 135 Rhesus monkeys, the experimenters eliminated 14 monkeys that had experienced hormone treatment and 39 young infants that would not be reliable to identify. This prevents the effects of artificial treatment and age-related factors that could influence the toy preferences of monkeys. Thus, ensuring DV (toys preferences) was directly influenced by naturally biological differences between sex (IV), reducing the impact of confounding variables."],
-["Weakness","A limitation of Hasset et al.'s study is its poor generalizability due to a biased sample. In the study, the researchers used all 81 participants were captive monkeys from Yerkes primate research station in the US. This sample was not able to represent other wild rhesus monkeys. This is because captive monkeys' behaviors towards toys may differ from wild populations, limiting the findings' applicability to the wide population of monkeys. As a result, the study’s conclusions on biological influences may not generalise to a larger population of monkeys"],
-["Weakness","The study has low ecological validity. In the study, all monkeys were allowed to interact with toys that are designed for humans. However, in their real life, these monkeys never encounter neither wheel toys or plush toys, making the task of choosing between them uncommon and the experimental set-up to be artificial and unrepresentative to their typical behaviours. This lack of mundane realism limits the ability to translate the study’s findings to a real-world context, as the materials given to the participants were unfamiliar and irrelevant to their natural habitats. This limits the applicability of the research to the Rhesus monkeys’ natural choices."]
-],
-holzel:[
-["Strength","A strength of this study is that it uses quantitative data produced from MRI scanner. MRI produces data about brain density and grey matter concentration. For example, MRI scan reported that participants in the experimental group underwent a 0.01 increase in grey matter concentration on their left hippocampus after experiencing MBSR course. These objective numerical statistics allowed straightforward comparison and analysis or pre and post course’ grey matter concentration changes. In addition, the used of quantitative data did not require any subjective interpretation, thus minimising researcher bias. In short, quantitative data enhance the findings’ validity about the effectiveness of MBSR course in increasing grey matter volume."],
-["Strength","The research has high reliability which stems from the standardised materials and equipments used. In the study, experimental group experienced the same MBSR courses at the University of Massachusetts and received an identical 45-minute recording of guided mindfulness exercises to practise at home. In addition, all participants’ grey matter were consistently measured using a single MRI scan for both ‘region of interest’ and ‘whole-brain’ analysis. This consistency allows other researchers to replicate this study and further test for reliability."],
-["Weakness","A limitation for this study is the poor generalisability due to the small size and biased sample. Only 18 participants were all recruited for the MBSR course and were all right-handed, whose may had different brain structure and function compared to left-handed individuals. This limits the study’s applicability to the general population as the findings can only be applied to those who are right-handed, as brain differences can related to handedness, thus influencing the effects of MBSR. Therefore, the study’s conclusions may not accurately reflect how MBSR affects individuals with different handedness or those outside of the course’s specific setting."],
-["Weakness","Another weakness of the study is low validity/ the use of self-reports, primarily due to high demand characteristics. Given that the participants in the experimental group have to do a pre and post report after a MBSR course, they might be fully aware that the course aimed to improve their mindfulness levels, which may have influenced the ratings provided in the FFMQ. For instance, the participants might overestimate their mindfulness level after the course to align with the researchers’ expectations. This acts as a confounding variable, as the dependent variable (mindfulness level) might not solely influenced by the independent variable (MBSR course) but also the participant’s desire to conform to the study’s aims, ultimately skewing the results."]
-],
-andrade:[
-["Strength","A strength of this core study is high reliability. This reliability stems from the research being conducted under a controlled laboratory experiment, ensuring all participants experienced the standardised procedure. For example, from the beginning, the procedure was also standardised to make participants equally likely to be bored by timing the study when participants were expecting to go home. All participants were listening to the same mock telephone at a comfortable volume using a recorded message so that the important words were said in the same way in each condition. These consistent conditions allow the researchers to replicate a similar study in the future and further test for reliability."],
-["Strength","Another strength is the use of quantitative data. The research calculated the mean score for both the doodling group and the control group by recording the number of names and places recalled. For example, the doodling participants recalled a mean of 7.5 names and places, 29% more than that of the control group. The use of objective numerical statistics allowed straightforward comparisons and analysis without requiring subjective interpretation or relying on the experimenter’s point of view. This reduces potential research bias and enables more valid conclusions on the effect of doodling on the level of concentration, enhancing the validity of the research."],
-["Weakness","One of the weaknesses of this core study is low generalisability, indicated by a biased sample. In the study, all members were from the participant panel at the UK’s Medical Research Council and thus, people who volunteer for such a panel may all be very similar in terms of characteristics, for example, having spare time or an interest in psychology. This lack of diversity in the sample means that individuals with varying backgrounds, interests, or lifestyles were not adequately represented. Consequently, the findings may not accurately reflect the doodling behaviour of the larger population, as these behaviours could differ significantly across groups."],
-["Weakness · unfinished in source","One of the weaknesses of this core study is the use of opportunity sampling. The researchers recruited the participants who are already available participant panel at the UK’s Medical Research Council and thus, people who volunteer for such a panel may all be very similar in terms of characteristics, for example, having spare time or an interest in psychology. Even though this was quick and easy method, …."],
-["Weakness","Another weakness of the study is low ecological validity. Listening to a tape and having to complete an unexpected task of recalling monitored information (names) and incident information (places) is not a common task in everyday life. However, concentration and the use of doodling must be assessed and may differ from different scenarios and daily tasks such as listening to a lecture or doing a repetitive task at work, etc. This lack of mundane realism limits the applicability of the findings about doodling’s effectiveness to real-life situations."]
-],
-baron:[
-["Strength","One strength of this core study is the use of a highly standardised test – the Eyes Test. The Eyes Test consists of 36 pairs of eyes in photographs that have to be viewed by each respondent and a choice has to be made out of exactly 4 alternatives of which emotion is portrayed in the pair of eyes given. This same test had to be answered by all four groups of participants in the study. This is a strength because performance on the Eyes test and ultimately the theory of mind of all participants was consistently measured. Thus, it made the study more replicable for any researchers who want to conduct a similar study in the future to further test for reliability."],
-["Strength","Another strength is the use of quantitative data. In the study, by using the test, the experimenters were able to calculate the average number of scores correctly identified in the Eye test and the AQ test score, presenting the results in a bar chart and thus allowing any trends or tendencies to be manifestly seen. Thus, these objective numerical statistics allowed straightforward comparisons and analysis of different groups’ performance on the two tests. In addition, as there was no need for subjective interpretation, thus reducing potential research bias. Thus, quantitative data enhanced the conclusion’s validity about the association of ASD traits and the performance of Eye Test."],
-["Weakness","One weakness of the study is its low generalisability. The sample of participants with AS/HFA consisted of only 15 male adults, while the IQ-matched group included just 14 participants, both of which were significantly smaller than the other groups in the study. Such small sample sizes may not adequately represent the broader population of individuals with AS/HFA, especially with AS/HFA females or those with different level-matched IQs. As a result, the study's findings have limited generalisability, reducing their applicability to a wider population that may have different performance on both tests."],
-["Weakness","Another weakness is low ecological validity. In everyday situations, a person’s eyes would not be static or be shown in isolation from the rest of the face. The Eye test also used black-and-white images with only the eye region, which is an artificial set-up. This could not adequately reflect how emotions are interpreted in real-world social interactions. This is because identifying emotions also relies on dynamic facial expressions, tone of voice, verbal and non-verbal cues etc. Thus, this could lead to an misestimation of individuals' social cognition skills, particularly for those with autism spectrum disorder (ASD). Therefore, this lack of mundane realism skews the real-world ability to attribute the mental states of all participants."],
-["Alternative weakness","Another weakness of the study is the low ecological validity. In everyday situations, eyes would not be static or shown in isolation of the rest of the face like the Eye test did. All photographs were also black and white, making the materials artificial. This could not adequately represent how emotions are interpreted in real-world contexts. This is because emotions must be assessed on different features such as facial expressions, verbal and non-verbal cues, etc Thus, this lacks of mundane realism might lead to the misestimation of the participants’ Theory of Minds in real-life situations, especially for those with AS/HFA. Consequently, this would limits the applicability of the findings to actual situations"]
-],
-pozzulo:[
-["Strength","One strength of the study is its use of quantitative data. The researchers calculated the accurate percentage of identification and rejection of the ‘target’ for both child and adult participants and presented the results in a bar chart, making trends and patterns easily observable. Thus, these objective numerical statistics allowed for straightforward comparison and analysis without requiring subjective interpretation or reliance on the researchers’ perspectives. This significantly reduced potential research bias and enabled more valid conclusions about the social effects on adults' and children's eyewitness performance."],
-["Strength","Another strength is the high reliability. This reliability stems from the research being conducted in a controlled laboratory environment, ensuring that all participants experienced the same standardised materials. For example, all participants were tested using the same videos in terms of duration (6 seconds each and 2-3 secs close up to the individual’s face) and consistent photo arrays of each line-up. These consistent and controlled settings enhance the study's standardisation, making it easier for other researchers to replicate and verify the findings’ reliability."],
-["Weakness","A study’s weakness is low ecological validity, demonstrated by the laboratory environment used. In the study, the line ups presented was not real thus, the situation would not have felt as important to the participants as they would have done in real criminal cases. The emotional experience, for both children and adults, would have been different from being faced with a genuine lineup. This lack of mundane realism underestimates the effects of real-life social pressures on emotions that makes the participants’ performance in the study hard to be representative to actual situations"],
-["Weakness","A weakness of the study is the use of repeated measure design that potentially causes an order effect. Even though the experimenters counterbalanced the line-ups, there might be a practice effect occurring. That is, completing four similar tasks might means that participants become more attentive and can develop strategies to better remember the details of the target as they knew what was going to happen. This progression and improvement in identifying or rejecting target (DV) might primarily due to the task familiarity, not due to whether the lines up is target-present or absent or whether it was a cartoon character or human (IV). Consequently, this practice effect acted as confounding variables, reducing the validity of the research."]
-],
-fagen:[
-  ["Strength","One strength is the way the researchers minimised harm. They trained elephants already living at the stable, using a whistle paired with chopped banana to reward desired responses. An elephant could turn away from the trainer or move to the other side of her stall to decline a session. This allowed some choice despite the restrictions of the leg chains, and the training avoided aversive stimuli."],
-  ["Strength","The study has a practical application to captive animal welfare. Collecting a sample for tuberculosis testing requires an elephant to hold fluid in her trunk and blow it into a container. Four juveniles learned the complete sequence voluntarily. Using secondary positive reinforcement could help keepers obtain samples for regular health checks with less need for physical restraint."],
-  ["Strength","One strength is the use of quantitative data. The assistant recorded the number of offers for each task, and the pass criterion was at least 80% correct. Trunk here took about 295 offers on average, compared with 61 for bucket. Comparing the amount of practice required shows which tasks were harder for these elephants and helps trainers plan how much time to allow."],
-  ["Weakness","Generalisability is limited because the five elephants were all female, all from one stable in Nepal and selected partly for their docility. Four were juveniles and only one was an adult. Elephants with different training histories or temperaments may be less willing to work for the same rewards, so the time needed for these animals to learn the trunk wash may be unrepresentative."],
-  ["Weakness","A weakness is the influence of uncontrolled situational variables. For example, a calf from the neighbouring stall repeatedly interrupted Elephant 5’s training. She was also the only adult and developed a foot abscess. Distraction and discomfort may have reduced her concentration. The researchers could not isolate age as the reason she failed to complete training."]
-],
-bandura:[
-  ["Weakness","The study raises an ethical concern about protection from harm. Once the children were absorbed in playing with attractive toys, the experimenter told them the toys were reserved for other children. This deliberate frustration could cause psychological distress. Children who copied the model’s aggressive use of the mallet also risked injuring themselves. These potential costs matter because the participants were very young."],
-  ["Weakness","Generalisability is limited. All 72 children were aged 37–69 months and attended the same university nursery school. Each experimental subgroup contained only six children. Expectations about appropriate behaviour for boys and girls can vary with age and social background. The tendency to imitate a particular model might therefore differ in other groups of children."],
-  ["Strength","One strength is the standardised procedure. Children in both model conditions saw the adult for ten minutes. During the test for delayed imitation, the researchers kept the arrangement of the toys constant and observed each child for 20 minutes. Other researchers could reproduce these timings and the layout of the room to check whether the same pattern of imitation occurs again."],
-  ["Strength","Matching increased the validity of the comparison. The researchers combined ratings of physical aggression, verbal aggression, aggression towards inanimate objects and aggressive inhibition. They grouped children with similar scores into threes and randomly allocated one to each model condition. This reduced the chance that the higher imitative aggression in the aggressive-model group simply reflected pre-existing differences between the children."]
-],
-saavedra:[
-  ["Strength","One strength is the combination of observation and self-report. By session 4 the boy had completed every real-life exposure task, yet his distress ratings had risen between sessions 2 and 4. Observation alone could have led the researchers to conclude that his phobia was improving in every respect. Recording his feelings as well revealed why disgust needed further attention, increasing the validity of the assessment."],
-  ["Strength","One strength is the use of a standardised rating scale. The boy rated his distress on the same nine-point Feelings Thermometer from 0 to 8. When he imagined hundreds of buttons falling on him, his rating went from 8 before exposure to 5 midway through and 3 afterwards. Using a common scale made it possible to compare changes in his subjective distress at different points within an exposure."],
-  ["Weakness","The findings have limited generalisability. The participant was one nine-year-old boy with a specific phobia of buttons. His fear hierarchy reflected his own experiences, including his difficulty wearing clear plastic buttons on his school uniform. Other children may have different triggers or feel fear without the same disgust. They may therefore respond differently to imagery exposure."],
-  ["Weakness","A weakness is the possibility of demand characteristics. The boy knew the aim of therapy was to help him feel less distressed. He might have given lower ratings during imagery exposure to show the therapist he was improving. This could reduce the validity of the self-report measure, although his ability to wear his school uniform at follow-up provided separate evidence of improvement in daily life."]
-],
-milgram:[
-["Strength","One strength of this study is high reliability, which stems from a standardised procedure. For example, all participants listened to the identical pre-scripted text about the deceptive purpose of the study, received the same verbal prods from the experimenters, and the pre-prepared responses from the stooge. Equipment-wise, all participants were introduced to the same apparatus of electrodes and shock generator. All these consistent conditions ensure that all participants went through the same pressure situation and thus, allow other researchers to replicate this study to test the reliability further."],
-["Strength","Another strength of Milgram’s experiment is the use of quantitative data. Milgram was able to record the voltage of shocks delivered by each participant. For example, 65% of participants went all the way to 450V and 100% of them went at least 300V. These objective numerical statistics allowed straightforward analysis and comparison of the overall amount of destructive obedience seen. In addition, quantitative data did not require any subjective interpretation, thus minimising research bias. In short, the used of quantitative data enhances the validity of the findings on destructive obedience under an authority figure."],
-["Weakness","One major weakness of Milgram’s study is its violation of ethical guidelines, particularly in terms of deception and protection from harm. Participants were repeatedly deceived throughout the study, as they were misled about its true purpose and falsely made to believe that they were causing real harm to the stooge. Thus, the procedure subjected participants to significant psychological distress and feelings of guilt, with many showing visible signs of tension, such as sweating, biting their lips, or stuttering. This failure to obey several ethical criteria for the experiment raises moral concerns about the study’s adverse impact on the participants’ mental states."],
-["Weakness","Low ecological validity: The task of reading out a series of word pairs, then administering an electrical shock to another person when they make mistakes, is not a common task in everyday life. Thus, these artificial and unfamiliar procedures made it difficult for the findings to apply to more practical contexts. This is because in reality, the obedience level might be different and varied in real-life scenarios such as in a military setting, in a classroom or at a workplace, etc Therefore, this lacks of mundane realism may limit the study’s application to everyday obedience situations."]
-],
-piliavin:[
-["Strength","One strength of this study is its high ecological validity, which results from it being a field experiment. The research was conducted in a naturalistic setting — the New York subway — with ordinary train passengers who were unaware that they were participating in a study. Consequently, participants were likely to behave naturally, believing the emergency situation was real. This significantly reduced demand characteristics and social desirability bias, as participants were less likely to modify their behaviour due to awareness of observation. Overall, the study’s high mundane realism enhances its ecological validity and strengthens the generalisability of its findings to real-life emergency situations."],
-["Strength","Another strength is the use of quantitative data to analyse the results. In the study, the experimenters collected data on the number of trials in which the victim receive help, the number of helpers, etc. For example, it was reported that victims with a cane received help in 63/65 trials while that for drunk victims was only 19/38 trials. Thus, these objective numerical statistics allowed for immediate and straightforward comparisons and analysis without requiring for further subjective interpretation from the experimenters. Therefore, quantitative data reduces potential bias, increases the study’s validity and enable a more valid conclusion about helping behaviour and bystander effect."],
-["Weakness","One weakness of this study is violating ethical guidelines. In the study, the participants did not give their informed consent to take part in the research, nor were they debriefed about the research’s aim after the study had finished. Participants were deceived during the research as they believed the victim had genuinely collapsed and needed help. This lacks of transparency could led to psychological distress, including the feeling of guilt and distress for not helping or concern about the well-being of the victim. The invasion of ethics might make the study less morally accepted."],
-["Weakness","Another weakness is the lack of control over extraneous variables. The study took place in a natural setting – a subway train – where factors such as the number of passengers, the participants’ mood, personal experiences or weather significantly influenced the participants’ willingness to help others. This lack of control means that participants’ behaviour may have been affected by variables unrelated to the experimental conditions, making it difficult to determine whether the observed helping behaviour was solely due to the victim's characteristics (drunk vs. ill) or other situational factors. Consequently, this undermined the study’s internal validity and might not able to ensure that DV is directly affected by IV as confounding and extraneous variables were not fully controlled."]
-],
-perry:[
-["Strength","One strength of the study is the high internal validity throughout the procedure. As the study was conducted under a laboratory environment with a high level of controls. For example, the participants were situated in a quiet room, given a nature magazine and were not allowed to talk to others while waiting. Resultedly, this minimised social interaction ensured that the concentration of oxytocin remained unchanged before joining the task. All of these controls ensured that all participants’ preferred personal space (DV) were directly influenced by their initial empathetic traits and the oxytocin intake (IV), eliminating the impact of extraneous variables."],
-["Strength","Another strength of the study is high reliability which stems from a laboratory experiment with highly standardised equipment used throughout the procedure, which is the computers. In experiment 1 (CID), all participants were given computers to decide on their preferred distance from 4 objects for 96 trials using the keyboards. In experiment 2, the computers were again employed to show all 84 pairs of images with different angles and distances of chairs. By using one consistent equipment, all the images were ensured to be displayed in a visually same way and appeared for a consistent duration of 2 seconds each time. Thus, such standardised equipment allowed other experimenters to easily replicate a similar study in the future to test for reliability."],
-["Weakness","However, the study has low ecological validity. In the study, participants were asked to imagined the approaching figure and to judge their preferred distances using the computer keyboard. This is undoubtedly not a common task in real life that does not involve any social interactions. In everyday life, our choices about personal spaces depend largely on complex cues from others such as their facial expressions, tones of voice, gestures and different situations like in formal and informal environments. Resultedly, this lacks of mundane realism makes the results unable to represent real-life individuals’ choices of personal space."],
-["Weakness","Another weakness of the study is its low generalisability due to the use of a biased sample. The sample was not only gender-biased but also lacked diversity in other key characteristics. All 54 initial participants were male, making the sample significantly unbalanced and unable to represent findings for females, whose oxytocin (OT) and empathy levels might influence personal space preferences differently. Additionally, all participants were undergraduates from a single university of Haifa who might share same characteristic such as having high academic backgrounds etc. Thus, the findings may not be able to apply to other groups such as those who are in different ages, academic backgrounds or life experiences. As a result, this biased sample limits the study’s ability to generalise its findings to a wider population across different genders and diverse groups."]
-]
-};
-
-let tenMarkSelectedApproach=null;
-let tenMarkSelectedStudy=null;
-let tenMarkOpenParagraph=null;
-
-function showTenMarkApproaches(){
- nav('tenmarks');
-}
-function openTenMarkApproach(id){
- nav('tenmarks/' + id);
-}
-function openTenMarkStudy(id){
- nav('tenmarks/' + tenMarkSelectedApproach + '/' + id);
-}
-function toggleTenMarkParagraph(index){
- const toggles = '.tenmark-answer-toggle';
- const offset = view.querySelectorAll(toggles)[index].getBoundingClientRect().top;
- tenMarkOpenParagraph=tenMarkOpenParagraph===index?null:index;
- renderTenMarks(true);
- const button = view.querySelectorAll(toggles)[index];
- button.focus({preventScroll:true});
- window.scrollBy({top:button.getBoundingClientRect().top-offset,behavior:'instant'});
-}
-function renderTenMarks(updateAnswers = false){
- const approachOrder=['bio','cognitive','learning','social'];
- const intro='<div class="level-intro"><div><span class="section-overline">AS LEVEL · PAPER 1</span><h1>10-mark evaluations</h1><p>Choose an approach, then select a core study to open its sample evaluation paragraphs.</p></div></div>';
- const framework='<section class="tenmark-framework detail-section"><h2>How to structure an evaluation paragraph</h2><div class="tenmark-framework-grid"><div><b>P · Point</b><span>Name the issue in a clear topic sentence.</span></div><div><b>E · Evidence</b><span>Extract specific details from the study.</span></div><div><b>E · Explain</b><span>Explain why the evidence is a strength or weakness.</span></div><div><b>L · Link</b><span>Link back to the main point.</span></div></div><h3>GRAVE evaluation checklist</h3><div class="tenmark-grave-grid"><div><b>G · Generalisability</b><span>Sample size, gender balance, ethnicity, culture, age, occupation and education.</span></div><div><b>R · Reliability</b><span>Standardisation of tasks, instructions, measurements, conditions and observer scoring.</span></div><div><b>A · Application</b><span>State the finding, who can use it, how they can use it and the effect.</span></div><div><b>V · Validity</b><span>Population validity, ecological validity and internal validity.</span></div><div><b>E · Ethics</b><span>Name the specific ethical guideline followed or violated.</span></div></div><div class="tenmark-data-grid"><div><b>Quantitative data</b><span>Strength: easy to compare using statistical analysis; no subjective interpretation, reducing researcher bias. Weakness: does not explore reasons behind a response, so it can lack detail and depth.</span></div><div><b>Qualitative data</b><span>Strength: explores why a participant chose a response, giving rich and detailed data. Weakness: interpretation can introduce researcher bias and makes comparison and statistical analysis harder.</span></div></div><p class="tenmark-final-tip">Every evaluation point needs Point, Evidence, Explain and Link. Use specific details from the study. Keep strengths and weaknesses separate; do not use the same feature as both.</p></section>';
- let content='<a class="detail-back" href="#as">← AS Level</a>'+intro;
- if(!tenMarkSelectedApproach){
-  const tiles=approachOrder.map(id=>{
-   const name=approaches[id].name;
-   const count=studies.filter(st=>st.approach===id&&Array.isArray(tenMarkEvaluation[st.id])&&tenMarkEvaluation[st.id].length).length;
-   return `<button class="tenmark-approach-card ${id}" onclick="openTenMarkApproach('${id}')">
-    <span class="approach-art" aria-hidden="true"></span>
-    <span class="section-overline">${String(count).padStart(2,'0')} CORE STUDIES</span>
-    <h2>${name}</h2>
-    <span class="tenmark-card-link">View sample answers ↗</span>
-   </button>`;
-  }).join('');
-  content+='<div class="tenmark-list-heading"><h2>Four psychological approaches</h2></div><div class="tenmark-approach-grid">'+tiles+'</div>'+framework;
- }else if(!tenMarkSelectedStudy){
-  const meta=approaches[tenMarkSelectedApproach];
-  const items=studies.filter(st=>st.approach===tenMarkSelectedApproach&&Array.isArray(tenMarkEvaluation[st.id])&&tenMarkEvaluation[st.id].length);
-  const cards=items.map((st,i)=>'<button class="tenmark-study-choice" onclick="openTenMarkStudy(&quot;'+st.id+'&quot;)"><span class="tenmark-choice-number">'+String(i+1).padStart(2,'0')+'</span><span class="tenmark-choice-copy"><b>'+studySafe(st.name)+'</b><small>'+studySafe(st.psych)+'</small></span><span class="tenmark-card-link">Sample answers ↗</span></button>').join('');
-  content+='<button class="tenmark-back" onclick="showTenMarkApproaches()">← All approaches</button><div class="tenmark-list-heading"><span class="section-overline">'+meta.name.toUpperCase()+' APPROACH</span><h2>Choose a core study</h2><p>Select a study to see its sample evaluation answers.</p></div><div class="tenmark-study-choices">'+cards+'</div>';
- }else{
-  const st=studies.find(x=>x.id===tenMarkSelectedStudy);
-  const items=tenMarkEvaluation[tenMarkSelectedStudy]||[];
-  if(!st||st.approach!==tenMarkSelectedApproach){
-   tenMarkSelectedStudy=null;
-   renderTenMarks();
-   return;
-  }
-  const paragraphs=items.map((item,index)=>{
-   const opened=tenMarkOpenParagraph===index;
-   return '<section class="tenmark-answer-item'+(opened?' is-open':'')+'"><button class="tenmark-answer-toggle" aria-expanded="'+opened+'" onclick="toggleTenMarkParagraph('+index+')"><span class="tenmark-answer-type">'+studySafe(item[0])+'</span><b>Sample answer '+(index+1)+'</b><span class="tenmark-answer-icon">'+(opened?'−':'+')+'</span></button>'+(opened?'<div class="tenmark-answer-body"><p>'+studySafe(item[1])+'</p></div>':'')+'</section>';
-  }).join('');
-  if (updateAnswers) {
-   view.querySelector('.tenmark-answer-list').innerHTML = paragraphs;
-   return;
-  }
-  content+='<button class="tenmark-back" onclick="openTenMarkApproach(&quot;'+tenMarkSelectedApproach+'&quot;)">← Back to '+approaches[tenMarkSelectedApproach].name+' studies</button><div class="tenmark-study-detail-title"><span class="section-overline">'+approaches[tenMarkSelectedApproach].name.toUpperCase()+' APPROACH</span><h2>'+studySafe(st.name)+'</h2><p>'+studySafe(st.psych)+'</p></div><div class="tenmark-answer-list">'+paragraphs+'</div>';
- }
- view.innerHTML=content;
-}
-
-function renderStudies(){
- const filtered=studies.filter(s=>(activeApproach==='all'||s.approach===activeApproach)&&(`${s.name} ${s.short} ${s.psych} ${s.method}`.toLowerCase().includes(searchTerm.toLowerCase())));
- const cards=filtered.map(s=>{
-  const n=String(studies.indexOf(s)+1).padStart(2,'0');
-  return '<button class="study-card" onclick="openStudy(&quot;'+s.id+'&quot;)"><div class="study-card-top"><span class="tag '+s.approach+'">'+approaches[s.approach].name+'</span><span class="study-year">'+s.year+'</span></div><span class="study-index">STUDY '+n+'</span><span class="study-source-status">'+(s.sourceStatus==="not-in-upload"?"TEXTBOOK PAGES NOT UPLOADED":s.sourceStatus==="coursebook-partial"?"PARTIAL TEXTBOOK EXTRACT":"COURSEBOOK SECTION AVAILABLE")+'</span><h3>'+s.name+'</h3><p class="study-summary">'+s.psych+'</p><div class="study-method"><span>RESEARCH DESIGN</span><b>'+s.method+'</b></div><span class="study-card-link">Read the study <span>↗</span></span></button>';
- }).join('');
- view.innerHTML=
- '<div class="library-heading"><div><span class="section-overline">THE AS CORE STUDIES</span><h1>12 studies. 12 research questions.</h1><p>Explore the research behind the findings: what psychologists wanted to discover, how they investigated it, and how the evidence should be evaluated.</p></div><div class="library-count"><b>12</b><span>CORE STUDIES</span></div></div>'+
- '<div class="library-tools"><div class="filters"><button class="filter '+(activeApproach==='all'?'active':'')+'" onclick="setApproach(&quot;all&quot;)">All studies</button>'+Object.entries(approaches).map(([id,a])=>'<button class="filter '+(activeApproach===id?'active':'')+'" onclick="setApproach(&quot;'+id+'&quot;)">'+a.name+'</button>').join('')+'</div><div class="search"><input id="searchInput" placeholder="Search a study, topic or method…" value="'+escapeHtml(searchTerm)+'"></div></div>'+
- '<div class="library-result-line"><span>'+filtered.length+' '+(filtered.length===1?'study':'studies')+' shown</span><span>SELECT A STUDY TO EXPLORE ITS DESIGN</span></div>'+
- '<div class="grid study-grid">'+cards+'</div>'+
- (filtered.length===0?'<div class="empty">No study matches that search. Try another name, concept or method.</div>':'')+
- '<div class="library-footnote">Each study page follows the research from its background and aim through its procedure, findings, conclusion, evaluation and ethical considerations.</div>';
- const input=document.getElementById('searchInput');
- input.addEventListener('input',e=>{searchTerm=e.target.value;renderStudies();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});
-}
-function setApproach(id){
- activeApproach=id;
- renderStudies();
- view.querySelector('.library-tools .filter.active').focus({preventScroll:true});
-}
-function openStudy(id){
- if(!studies.some(s=>s.id===id))return;
- currentView='studies';activeStudy=id;
- updateNavigationChrome();
- pushRoute('study/'+id);
- renderStudyDetail();
- window.scrollTo({top:0,behavior:'instant'});
-}
-function renderStudyDetail(){const s=studies.find(x=>x.id===activeStudy);if(!s)return;const a=approaches[s.approach];view.innerHTML=`<button class="detail-back" onclick="activeStudy=null;nav('studies')">← Back to core studies</button><div class="detail-header"><div class="study-meta"><span class="tag ${s.approach}">${a.name} approach</span><span class="page-ref">${s.year}</span></div><h1>${s.name}</h1><p>${s.psych}. <b>Research method:</b> ${s.method}.</p></div><section class="detail-section" style="margin-bottom:13px"><h3>Study explained from the beginning</h3><p>${studyWalkthroughs[s.id]}</p></section><div class="detail-grid"><div class="detail-col"><section class="detail-section"><h3>01 · Study and approach</h3><p>${s.psych}. ${a.desc}</p><div class="subhead">Approach framework</div><p>The main assumptions of the four approaches are presented together in the separate <button class="text-link" onclick="nav(&quot;approaches&quot;)">Psychological approaches section</button>.</p></section><section class="detail-section"><h3>02 · Background: why this research was needed</h3><p>${studyBackgrounds[s.id]}</p><div class="subhead">What this means</div><p>The background explains the psychological question that existed before the researchers began. It identifies the concept being investigated, what earlier knowledge suggested, and why this particular method or participant group could help answer the question. Keep this separate from the aim: the background gives the reason for the research; the aim states exactly what the researchers set out to test.</p></section><section class="detail-section"><h3>03 · Aim: the research question</h3><p>${s.aim}</p><div class="subhead">How to use the aim in an exam</div><p>State the aim as the researchers’ objective, not as a result. Then connect each major feature of the procedure to what the researchers needed to measure or compare in order to answer that aim.</p></section><section class="detail-section"><h3>04 · Procedure and methodology: what the researchers did</h3><p>${s.procedure}</p><div class="subhead">Read the procedure in sequence</div><p>Identify who took part, where the research happened, what participants experienced, what the researchers recorded, and how the data were compared. These details explain how the evidence was produced and provide the basis for evaluating controls, validity, reliability and ethics.</p><div class="subhead">Sample</div><p>${s.sample}</p><div class="subhead">Method classification</div><p>${s.method}</p></section><section class="detail-section"><h3>05 · Main findings: what the data showed</h3><ul>${s.results.map(x=>`<li>${x}</li>`).join('')}</ul><div class="subhead">How to interpret findings</div><p>A result describes the evidence collected; a conclusion explains what that evidence suggests about the original psychological question. Do not turn a correlation into proof of cause and effect, or treat a finding from a small or specialised sample as true of everyone. Use the specific result above to support each point you make.</p></section><section class="detail-section"><h3>06 · Conclusion</h3><p>${s.conclusion}</p></section></div><div class="detail-col"><section class="detail-section"><h3>07 · Evaluation: strengths</h3><ul>${s.strengths.map(x=>`<li>${x}</li>`).join('')}</ul></section><section class="detail-section"><h3>08 · Evaluation: limitations</h3><ul>${s.limitations.map(x=>`<li>${x}</li>`).join('')}</ul></section><section class="detail-section"><h3>09 · Ethical considerations</h3><p>${s.ethics}</p></section><section class="detail-section"><h3>10 · Issues and debates</h3><ul>${s.debates.map(x=>`<li>${x}</li>`).join('')}</ul></section><section class="detail-section"><h3>Exam focus</h3><p>${s.exam}</p></section></div></div>`;}
 function renderMethods(){const m=methods.find(x=>x.id===activeMethod)||methods[0];view.innerHTML=`<div class="page-title"><div><a class="detail-back" href="#as">← AS Level</a><div class="eyebrow">Paper 2 • Research methods</div><h1>Research methods</h1><p>The research methods and methodological concepts required for the AS course, including planning-study requirements.</p></div></div><label class="topic-picker">Specification checklist<select onchange="selectMethod(this.value)">${methods.map(x=>`<option value="${x.id}" ${x.id===m.id?'selected':''}>${x.title}</option>`).join('')}</select></label><div class="method-layout"><aside class="method-index"><h3>Specification checklist</h3>${methods.map(x=>`<button class="${x.id===m.id?'active':''}" onclick="selectMethod('${x.id}')">${x.title}</button>`).join('')}</aside><div class="method-content"><section class="method-block"><h2>${m.title}</h2><div class="sub">${m.desc}</div>${m.sections.map(section=>`<h4>${section[0]}</h4>${Array.isArray(section[1])?(section[1].every(item=>Array.isArray(item))?`<div class="split">${section[1].map(item=>`<div class="info-box"><b>${item[0]}</b><p>${item[1]}</p></div>`).join('')}</div>`:`<ul>${section[1].map(item=>`<li>${item}</li>`).join('')}</ul>`):`<p>${section[1]}</p>`}`).join('')}</section><section class="method-block"><h2>Paper 2 planning checklist</h2><div class="sub">Use these features when a question asks you to plan an investigation. Follow the exact method named in the scenario.</div><div class="split"><div class="info-box good"><b>General features (Paper 2)</b><p>Procedure; how the plan makes the study valid; how it makes the study reliable; types of data.</p></div><div class="info-box"><b>Method-specific features</b><p>Experiments: IV, DV, controls/standardisation, design and field location. Self-reports: question format and examples, scoring, questionnaire technique or interview format/technique. Case study: participant/unit, content, two or more techniques, analysis/triangulation. Observation: overt/covert, participant/non-participant, naturalistic/controlled, structured/unstructured. Correlation: two co-variables, how each is measured, and the relationship shown on a scatter graph. Longitudinal: tests/tasks, scoring, intervals, re-contact and controls.</p></div></div><div class="callout"><b>Important 2027 Paper 2 boundary:</b> candidates are not expected to include aims or hypotheses in their plan. They are not expected to evaluate sample/generalisation or ethics of their plan. They must still understand aims, hypotheses, sampling and ethics elsewhere in the AS syllabus.</div></section></div></div><div class="footer-note">Candidates are not required to carry out calculations for data analysis or interpret statistical tests/findings beyond the specified AS content.</div>`;}
 function selectMethod(id){
  if(!methods.some(m=>m.id===id))return;
@@ -669,22 +466,6 @@ function selectMethod(id){
   view.querySelector('.method-index button.active').focus({preventScroll:true});
  }
 }
-function startQuiz(mode){quizMode=mode;const pool=quiz.filter(q=>mode==='all'||q.type===mode);quizQuestions=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));quizIndex=0;quizScore=0;selectedAnswer=null;currentView='practice';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view==='practice'));document.getElementById('crumb').textContent='EXAM PRACTICE';renderPractice();}
-function renderPractice(){if(!quizQuestions.length){view.innerHTML=`<div class="page-title"><div><div class="eyebrow">Retrieval practice</div><h1>Exam practice</h1><p>Quick knowledge checks for core-study recall and research-method application.</p></div></div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><section class="surface"><div class="eyebrow">Mixed revision</div><h3>All AS content</h3><p class="surface-intro">A mixed set of core-study and research-method questions.</p><button class="btn" onclick="startQuiz('all')">Start 10 questions</button></section><section class="surface"><div class="eyebrow">Paper 1</div><h3>Core studies</h3><p class="surface-intro">Recall the approaches, study details and conclusions.</p><button class="btn" onclick="startQuiz('core')">Start core quiz</button></section><section class="surface"><div class="eyebrow">Paper 2</div><h3>Research methods</h3><p class="surface-intro">Test definitions, designs, evaluation and data analysis.</p><button class="btn" onclick="startQuiz('method')">Start methods quiz</button></section></div><div class="surface" style="margin-top:16px"><h3>Your best score</h3><p class="surface-intro">Best percentage saved on this device.</p><strong style="font-size:32px">${bestScore}%</strong></div>`;return;}if(quizIndex>=quizQuestions.length){const pct=percent(quizScore,quizQuestions.length);bestScore=Math.max(bestScore,pct);writeSavedValue('psych9990_best',String(bestScore));quizQuestions=[];view.innerHTML=`<div class="flash-area"><div class="detail-header"><div class="eyebrow">Set complete</div><h1>Practice session finished</h1><p>You answered ${quizScore} of ${quizIndex} questions correctly.</p></div><div class="surface" style="text-align:center;padding:30px"><div class="eyebrow">Your result</div><div style="font-size:58px;font-weight:850;letter-spacing:-.06em;margin:5px">${pct}%</div><p style="color:var(--muted);font-size:12px">Best score saved: ${bestScore}%</p><button class="btn" onclick="startQuiz('${quizMode}')">Try another set</button> <button class="btn secondary" onclick="currentView='practice';renderPractice()">Practice menu</button></div></div>`;return;}const q=quizQuestions[quizIndex];view.innerHTML=`<div class="page-title"><div><div class="eyebrow">${q.type==='core'?'Paper 1 • Core studies':'Paper 2 • Research methods'}</div><h1>Exam practice</h1><p>Choose the best answer. Feedback explains the relevant concept.</p></div></div><div class="quiz-wrap"><aside class="quiz-side"><div class="surface"><h3>Session overview</h3><p class="surface-intro">A short retrieval set.</p><div class="progress-track"><div class="progress-fill" style="width:${percent(quizIndex,quizQuestions.length)}%"></div></div><div class="progress-caption"><span>Question ${quizIndex+1} of ${quizQuestions.length}</span><b>${quizScore} correct</b></div><div class="notice" style="margin-top:18px">Best saved score<br><b style="font-size:22px">${bestScore}%</b></div><button class="text-link" onclick="quizQuestions=[];renderPractice()">Exit practice</button></div></aside><section class="quiz-card"><div class="question-count">QUESTION ${String(quizIndex+1).padStart(2,'0')}</div><div class="quiz-progress"><span style="width:${percent(quizIndex+1,quizQuestions.length)}%"></span></div><h2>${q.q}</h2><div class="answers">${q.a.map((a,i)=>`<button class="answer ${selectedAnswer!==null&&i===q.correct?'correct':''} ${selectedAnswer===i&&i!==q.correct?'wrong':''}" ${selectedAnswer!==null?'disabled':''} onclick="answerQuestion(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><div class="feedback ${selectedAnswer!==null?'show':''} ${selectedAnswer===q.correct?'good':'bad'}">${selectedAnswer===q.correct?'Correct. ':'Not quite. '}${q.why}</div><div class="quiz-actions"><span class="question-count">${selectedAnswer===null?'Select one answer':'Answer recorded'}</span>${selectedAnswer===null?'':`<button class="btn" onclick="nextQuestion()">${quizIndex===quizQuestions.length-1?'See result':'Next question →'}</button>`}</div></section></div>`;}
-function answerQuestion(i){if(selectedAnswer!==null)return;selectedAnswer=i;if(i===quizQuestions[quizIndex].correct)quizScore++;renderPractice();}
-function nextQuestion(){quizIndex++;selectedAnswer=null;renderPractice();}
-function renderFlashcards(){const f=flashcards[flashIndex%flashcards.length];view.innerHTML=`<div class="page-title"><div><div class="eyebrow">Retrieval practice</div><h1>Flashcards</h1><p>Recall the definition before revealing the answer. Move through the AS research-method vocabulary.</p></div><span class="year-pill">${flashcards.length} cards</span></div><div class="flash-area"><div class="flash-card" onclick="flashRevealed=!flashRevealed;renderFlashcards()"><small>${flashRevealed?'Answer':'Prompt'} · click to ${flashRevealed?'see prompt':'reveal'}</small><h2>${flashRevealed?f[1]:f[0]}</h2><p>${flashRevealed?'Tap the card to return to the prompt.':'Try to answer aloud or write a definition before turning over.'}</p></div><div class="flash-counter">Card ${flashIndex+1} of ${flashcards.length}</div><div class="flash-controls"><button class="btn secondary" onclick="flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flashRevealed=false;renderFlashcards()">← Previous</button><button class="btn" onclick="flashRevealed=!flashRevealed;renderFlashcards()">${flashRevealed?'Show prompt':'Reveal answer'}</button><button class="btn secondary" onclick="flashIndex=(flashIndex+1)%flashcards.length;flashRevealed=false;renderFlashcards()">Next →</button></div></div>`;}
-const debateContent = [
- {title:'Application of psychology to everyday life',definition:'Psychological research can help explain behaviour and may inform decisions, interventions or practices outside the laboratory.',examples:['Fagen et al.: positive reinforcement training may support safer and more effective elephant health checks.','Milgram: understanding situational influences on obedience can inform safeguards in organisations.','Piliavin et al.: knowledge of bystander behaviour can inform public understanding of emergency helping.'],evaluation:'Application is useful, but a finding from one sample, setting or task should not automatically be generalised to every real-life context.'},
- {title:'Individual and situational explanations',definition:'An individual explanation emphasises personal characteristics or differences. A situational explanation emphasises features of the environment, social context or immediate circumstances.',examples:['Milgram: the study supports the importance of situational authority and setting in obedience.','Perry et al.: empathy is an individual difference that interacted with the oxytocin condition.','Piliavin et al.: features of the emergency and the apparent condition of the victim influenced helping.'],evaluation:'Avoid treating the explanations as mutually exclusive. Behaviour may reflect an interaction between characteristics of the person and the situation.'},
- {title:'Nature versus nurture',definition:'Nature refers to biological or genetic influences; nurture refers to environmental experience and learning. The syllabus expects students to consider their relative contributions.',examples:['Hassett et al.: sex-linked toy preferences in monkeys were used to examine a possible biological contribution.','Bandura et al.: children’s imitation illustrates how behaviour can be influenced by observed models.','Hölzel et al.: mindfulness practice was associated with changes in brain structure, showing how experience may be linked with biological change.'],evaluation:'A study supporting one influence does not prove the other has no role. Consider interaction between biological predispositions and experience.'},
- {title:'The use of children in psychological research',definition:'Children may be important participants when the research question concerns development or child behaviour, but they require additional protection.',examples:['Bandura et al.: children were exposed to adult models and later observed for imitation.','Pozzulo et al.: children and adults were compared on line-up decisions relevant to child eyewitnesses.','Saavedra and Silverman: a child was studied in depth in a case study of button phobia.'],evaluation:'Consider parental/guardian consent, age-appropriate assent, minimising distress, the child’s ability to understand the task and whether the benefits justify participation.'},
- {title:'The use of animals in psychological research',definition:'Animal research can help investigate behaviour and biological influences, but the welfare of animals and relevance of the species must be considered.',examples:['Hassett et al.: rhesus monkeys were observed to consider toy preferences with less exposure to human gender socialisation.','Fagen et al.: elephants were trained using positive reinforcement for a practical health-check procedure.'],evaluation:'Consider replacement, appropriate species, minimum numbers, housing and procedures, including pain, distress, deprivation and reward. A potential practical benefit does not remove the need for welfare safeguards.'}
-];
-function renderApproaches(){
- view.innerHTML='<div class="page-title"><div><div class="eyebrow">AS LEVEL CONTENT</div><h1>Psychological approaches</h1><p>The four approaches provide different frameworks for explaining behaviour, cognition and emotion.</p></div><button class="text-link" onclick="nav(&quot;as&quot;)">← AS Level Content</button></div><div class="method-content">'+
- Object.entries(approaches).map(([id,a],i)=>'<section class="method-block"><div class="eyebrow">APPROACH '+String(i+1).padStart(2,'0')+'</div><h2>'+a.name+'</h2><p class="sub">'+a.desc+'</p><h4>Main assumptions</h4><ul>'+a.assumptions.map(x=>'<li>'+x+'</li>').join('')+'</ul></section>').join('')+'</div>';
-}
 function asAssessmentMarkup(){return '<h3 class="home-assessment-title">AS assessment</h3><p class="sub">Two compulsory written papers. Both papers must be taken in the same examination series.</p>'+
 '<div class="assessment-summary"><div><span class="eyebrow">AS LEVEL</span><strong>2 papers</strong><small>120 marks in total</small></div><div><span class="eyebrow">EACH PAPER</span><strong>1 hour 30 minutes</strong><small>60 marks</small></div><div><span class="eyebrow">ASSESSMENT</span><strong>Externally assessed</strong><small>50% per paper</small></div></div>'+
 '<div class="assessment-grid"><section class="method-block"><div class="assessment-paper"><span>PAPER 1</span><b>50% of AS</b></div><h2>Approaches, Issues and Debates</h2><p class="sub">Written paper · 1 hour 30 minutes · 60 marks</p><h4>Section A · 38 marks</h4><p>Short-answer questions based on core studies.</p><h4>Section B · 22 marks</h4><p>Extended-response and essay questions based on core studies. Questions may require comparison between studies and evaluation of one or more studies.</p><h4>What is assessed</h4><p>Knowledge of the core studies, the four approaches (biological, cognitive, learning and social), and the AS Level issues and debates.</p></section>'+
@@ -697,7 +478,6 @@ function a2AssessmentMarkup(){return '<h3 class="home-assessment-title">A2 asses
 '<section class="method-block"><div class="assessment-paper"><span>PAPER 4</span><b>25% of A Level</b></div><h2>Specialist Options: Application and Research Methods</h2><p class="sub">Written paper · 1 hour 30 minutes · 60 marks · Externally assessed</p><p>Candidates answer questions from the same two specialist options studied for Paper 3.</p><h4>Section A · 36 marks</h4><p>Questions from the two specialist options, with 18 marks for each option.</p><h4>Section B · 24 marks</h4><p>A planning question requiring candidates to apply research methodology to a specialist-option context and evaluate aspects of their plan.</p></section></div>'+
 '<section class="method-block assessment-section"><h2>A Level assessment objectives</h2><p class="sub">Approximate weighting across the full qualification.</p><div class="ao-grid"><div><b>AO1 · 30%</b><span>Knowledge and understanding.</span></div><div><b>AO2 · 35%</b><span>Application of psychological knowledge and understanding.</span></div><div><b>AO3 · 35%</b><span>Analysis and evaluation.</span></div></div><h4>Assessment objective weighting within each A2 paper</h4><div class="table-wrap"><table class="assessment-table"><thead><tr><th>Assessment objective</th><th>Paper 3</th><th>Paper 4</th></tr></thead><tbody><tr><td>AO1 · Knowledge and understanding</td><td>26%</td><td>26%</td></tr><tr><td>AO2 · Application</td><td>26%</td><td>44%</td></tr><tr><td>AO3 · Analysis and evaluation</td><td>48%</td><td>30%</td></tr></tbody></table></div></section>'+
 '<div class="footer-note">For the full A Level, candidates take Papers 1, 2, 3 and 4. Papers 1 and 2 must be taken in the same examination series; Papers 3 and 4 must also be taken in the same examination series. Papers 3 and 4 may be taken in a later series than Papers 1 and 2.</div>';}
-function renderDebates(){view.innerHTML=`<div class="page-title"><div><a href="#as" class="detail-back">← AS Level</a><div class="eyebrow">AS LEVEL CONTENT</div><h1>Issues and debates</h1><p>The five AS issues and debates. Apply them to each core study where relevant rather than memorising them in isolation.</p></div></div><div class="method-content">${debateContent.map((d,i)=>`<section class="method-block"><div class="eyebrow">Issue ${String(i+1).padStart(2,'0')}</div><h2>${d.title}</h2><p class="sub">${d.definition}</p><h4>Connections to core studies</h4><ul>${d.examples.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Evaluation prompt</h4><div class="callout">${d.evaluation}</div></section>`).join('')}</div><div class="footer-note">Apply each issue where it is relevant to a core study.</div>`;}
 function renderGlossary(){const list=glossary.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(searchTerm.toLowerCase()));view.innerHTML=`<div class="page-title"><div><div class="eyebrow">Key terminology</div><h1>Glossary</h1><p>Key definitions for core-study and research-method language.</p></div><div class="search"><input id="searchInput" placeholder="Find a term…" value="${escapeHtml(searchTerm)}"></div></div><div class="glossary-grid">${list.map(x=>`<article class="glossary-item"><b>${x[0]}</b><p>${x[1]}</p></article>`).join('')}</div>${list.length===0?'<div class="empty">No matching term. Try a shorter search.</div>':''}`;document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderGlossary();const x=document.getElementById('searchInput');x.focus();x.setSelectionRange(searchTerm.length,searchTerm.length);});}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function truncate(s,n){return s.length>n?s.slice(0,n-1)+'…':s;}
@@ -916,36 +696,6 @@ for(const methodIdCoursebook of Object.keys(methodStudyLinksCoursebook)){
  if(methodCoursebook)methodCoursebook.sections.push(["Connections to the AS core studies",methodStudyLinksCoursebook[methodIdCoursebook]]);
 }
 
-renderStudyDetail = function(){
- const s=studies.find(x=>x.id===activeStudy);if(!s)return;
- const a=approaches[s.approach];
- if(s.sourceStatus==="not-in-upload"){
-  view.innerHTML='<button class="detail-back" onclick="activeStudy=null;nav(\'studies\')">← Back to core studies</button>'+
-  '<div class="detail-header"><div class="study-meta"><span class="tag '+s.approach+'">'+a.name+' approach</span><span class="page-ref">AS core study</span></div><h1>'+s.name+'</h1><p>'+s.psych+'. <b>Research methods listed in the 2027 syllabus:</b> '+s.method+'.</p></div>'+
-  '<section class="detail-section source-not-available"><h3>Textbook section not included in the uploaded file</h3><p>The uploaded coursebook ends on printed page 136. The detailed section for this study is not present in the file, so detailed notes have not been added. This page is intentionally left incomplete rather than filled with unverified information.</p><p>Upload the missing textbook pages for this study before adding its background, aims, procedure, results, conclusion, evaluation and ethical considerations.</p></section>';
-  return;
- }
- const block=v=>Array.isArray(v)?'<ul>'+v.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+String(v||'')+'</p>';
- const aims=s.aims||s.aim;
- const partial=s.sourceStatus==="coursebook-partial";
- view.innerHTML='<button class="detail-back" onclick="activeStudy=null;nav(\'studies\')">← Back to core studies</button>'+
- '<div class="detail-header"><div class="study-meta"><span class="tag '+s.approach+'">'+a.name+' approach</span><span class="page-ref">'+s.year+'</span></div><h1>'+s.name+'</h1><p>'+s.psych+'. <b>Research method:</b> '+s.method+'.</p></div>'+
- (partial?'<section class="detail-section source-not-available"><h3>Incomplete textbook extract</h3><p>The uploaded coursebook ends on printed page 136, during this study’s results. Only information visible in the uploaded pages is included below. The remaining results, conclusion, evaluation and ethical discussion have not been added.</p></section>':'')+
- '<div class="detail-grid"><div class="detail-col">'+
- (s.background||studyBackgrounds[s.id]?'<section class="detail-section"><h3>Background</h3>'+block(s.background||studyBackgrounds[s.id])+'</section>':'')+
- '<section class="detail-section"><h3>Aim'+(Array.isArray(aims)?'s':'')+'</h3>'+block(aims)+'</section>'+
- (s.hypotheses&&s.hypotheses.length?'<section class="detail-section"><h3>Hypotheses / predictions</h3>'+block(s.hypotheses)+'</section>':'')+
- '<section class="detail-section"><h3>Method, design and procedure</h3>'+block(s.procedure)+'<div class="subhead">Sample</div>'+block(s.sample)+'</section>'+
- (s.results&&s.results.length?'<section class="detail-section"><h3>Results</h3>'+block(s.results)+'</section>':'')+
- (s.conclusion?'<section class="detail-section"><h3>Conclusion</h3>'+block(s.conclusion)+'</section>':'')+
- '</div><div class="detail-col">'+
- (s.strengths&&s.strengths.length?'<section class="detail-section"><h3>Strengths</h3>'+block(s.strengths)+'</section>':'')+
- (s.limitations&&s.limitations.length?'<section class="detail-section"><h3>Limitations</h3>'+block(s.limitations)+'</section>':'')+
- (s.ethics?'<section class="detail-section"><h3>Ethical considerations</h3>'+block(s.ethics)+'</section>':'')+
- (s.debates&&s.debates.length?'<section class="detail-section"><h3>Issues and debates</h3>'+block(s.debates)+'</section>':'')+
- (s.missingSections&&s.missingSections.length?'<section class="detail-section"><h3>Not included in the uploaded extract</h3>'+block(s.missingSections)+'</section>':'')+
- '</div></div>';
-};
 const fullStudyNotes = {
   "dement": {
     "psych": "Sleep, dreaming and ultradian rhythms",
@@ -3551,28 +3301,48 @@ for (const [id, note] of Object.entries(fullStudyNotes)) {
   delete target.missingSections;
 }
 function renderStudies() {
- const filtered = studies.filter(s => activeApproach === 'all' || s.approach === activeApproach);
- const filters = [['all','All studies'], ...Object.entries(approaches).map(([id,a]) => [id,a.name])];
+ const entries = Object.entries(approaches);
+ const filters = [['all', 'All approaches'], ...entries.map(([id, a]) => [id, a.name])];
+ const visible = entries.filter(([id]) => activeApproach === 'all' || activeApproach === id);
  view.innerHTML = `
   <a class="detail-back" href="#as">← AS Level</a>
   <header class="library-tools">
    <h1>Core studies</h1>
-   <div class="filters" role="group" aria-label="Filter by approach">
-    ${filters.map(([id,label]) => `<button class="filter ${activeApproach === id ? 'active' : ''}"
-      aria-pressed="${activeApproach === id}" onclick="setApproach('${id}')">${label}</button>`).join('')}
-   </div>
+   <nav class="filters" aria-label="Filter by approach">
+    ${filters.map(([id, label]) => `
+     <a href="#studies${id === 'all' ? '' : '/' + id}" class="filter${activeApproach === id ? ' active' : ''}"
+       ${activeApproach === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
+   </nav>
   </header>
-  <div class="study-grid">
-   ${filtered.map(s => `
-    <button class="study-card ${s.approach}" onclick="openStudy('${s.id}')">
-     <span class="study-approach">
-      <span class="tag ${s.approach}">${approaches[s.approach].name}</span>
-      <span class="approach-art" aria-hidden="true"></span>
-     </span>
-     <h3>${studySafe(s.name)}</h3>
-     <span class="card-bottom study-card-link">Explore study <span aria-hidden="true">→</span></span>
-    </button>`).join('')}
+  <div class="assumption-grid${activeApproach === 'all' ? ' study-card-stack' : ' single-approach'}">
+   ${visible.map(([id, approach]) => {
+     const related = studies.filter(study => study.approach === id);
+     return `
+      <section class="assumption-card ${id}" aria-labelledby="heading-${id}">
+       <div class="assumption-body">
+        <header class="study-approach">
+         <div>
+          <h2 id="heading-${id}">${approach.name} approach</h2>
+          <h3>Main assumptions</h3>
+         </div>
+         <span class="approach-art" aria-hidden="true"></span>
+        </header>
+        <ol>${approach.assumptions.map(statement => `<li>${studySafe(statement)}</li>`).join('')}</ol>
+       </div>
+       <details class="study-picker" ${activeApproach !== 'all' ? 'open' : ''}>
+        <summary aria-label="${related.length} core studies for the ${approach.name} approach">
+         <span>${related.length} core studies</span>
+         <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 6 6 6-6"/></svg>
+        </summary>
+        ${related.map(study => `
+         <a href="#study/${study.id}">${studySafe(study.name)} <span aria-hidden="true">→</span></a>`).join('')}
+       </details>
+      </section>`;
+   }).join('')}
   </div>`;
+ if (activeApproach === 'all') {
+   packStudyCards(view.querySelector('.assumption-grid'), true);
+ }
 }
 function studySafe(value){return String(value==null?'':value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function studyBlock(value){if(Array.isArray(value))return '<ul>'+value.map(item=>'<li>'+studySafe(item)+'</li>').join('')+'</ul>';return '<p>'+studySafe(value||'')+'</p>';}
@@ -3898,7 +3668,7 @@ function standardStudyOverview(study) {
   </div>`;
 }
 
-function packStudyCards(stack) {
+function packStudyCards(stack, fixedColumns = false) {
   if (typeof ResizeObserver !== 'function') return;
   const cards = Array.from(stack.children);
   stack.classList.add('is-packed');
@@ -3907,9 +3677,9 @@ function packStudyCards(stack) {
     const gap = parseFloat(window.getComputedStyle(stack).rowGap);
     const heights = cards.map(card => card.getBoundingClientRect().height);
     const nextTop = [0, 0];
-    // Fill the shorter column next so cards stay in reading order from the top.
+    // Keep each approach in its column when a study list opens. Study notes fill the shorter column.
     cards.forEach((card, index) => {
-      const column = nextTop[0] <= nextTop[1] ? 0 : 1;
+      const column = fixedColumns ? index % 2 : (nextTop[0] <= nextTop[1] ? 0 : 1);
       card.dataset.column = column === 0 ? 'left' : 'right';
       card.style.setProperty('--card-top', `${nextTop[column]}px`);
       nextTop[column] += heights[index] + gap;
@@ -3922,7 +3692,7 @@ function packStudyCards(stack) {
   cards.forEach(card => studyCardObserver.observe(card, {box: 'border-box'}));
 }
 
-renderStudyDetail = function() {
+function renderStudyDetail() {
   const study = studies.find(item => item.id === activeStudy);
   if (!study) return;
   const approach = approaches[study.approach];
@@ -3934,7 +3704,7 @@ renderStudyDetail = function() {
       return cells.length ? `<div class="study-note-row">${cells.join('')}</div>` : '';
     }).join('');
   view.innerHTML = `
-    <button class="detail-back" onclick="activeStudy=null;nav('studies')">← Back to core studies</button>
+    <a class="detail-back" href="#studies${activeApproach === 'all' ? '' : '/' + activeApproach}">← Back to core studies</a>
     <div class="detail-header study-note-header">
       <div class="study-meta"><span class="tag ${study.approach}">${studySafe(approach.name)} approach</span>${hasSections ? '' : `<span class="page-ref">${study.year}</span>`}</div>
       <h1>${studySafe(study.name)}</h1>
@@ -3947,7 +3717,7 @@ renderStudyDetail = function() {
     stopStudyGlossary = learningGlossary.attach(studyCards, study.id);
     packStudyCards(studyCards);
   }
-};
+}
 restoreRouteFromUrl();
 if (currentView !== 'home') updateExamCountdowns();
 </script>
