@@ -914,6 +914,8 @@ button:hover .approach-art::after { transform: scale(1.05); }
   }
   .single-approach ol { margin-bottom: 0; }
   .single-approach .approach-study-links {
+    align-self: stretch;
+    align-content: start;
     border-top: 0;
     border-left: 1px solid var(--edge);
     padding: 0 0 0 var(--inset);
