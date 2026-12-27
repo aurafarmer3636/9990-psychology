@@ -95,18 +95,6 @@
 <link rel="preload" href="fonts/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="mind.webp" as="image">
 <link rel="stylesheet" href="site.css?v=36">
-<style>
-#count-choice:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.65rem 1.6rem;flex-wrap:wrap;background:var(--soft);color:var(--ink);font-size:1rem;line-height:1.45;padding:.8rem var(--pad);border-bottom:1px solid var(--edge)}
-#count-choice>div:first-child{max-width:54rem}
-#count-choice details{display:inline-block}
-#count-choice summary{cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
-#count-choice details[open]{display:block}
-#count-choice p{margin:.5rem 0;color:var(--body)}
-.count-actions{display:flex;gap:.5rem;flex-wrap:wrap}
-.count-actions button{padding:.55rem 1rem;border-radius:2rem;background:var(--surface);color:var(--accent);border:1px solid currentColor;font-weight:700}
-.count-actions button:hover{color:var(--accent-text);background:var(--accent-surface)}
-#count-pref{padding:.75rem 0;font-size:1rem}
-</style>
 </head>
 <body>
 <div class="app">
@@ -137,19 +125,6 @@
   </div>
  </div>
 </header>
-<aside id="count-choice" aria-label="Optional visit counts" hidden>
- <div>
-  <strong>Help improve these notes?</strong>
-  <span>Allow anonymous counts for this tab? You can change this in Settings.</span>
-  <details><summary>What gets counted?</summary>
-   <p>The site owner sees totals for visits by hour, device and browser type, pages opened, study links clicked and time the tab stays visible. No names, answers, IP addresses or visitor IDs are saved in the report. Render in Singapore processes requests, including the network address needed to deliver them. Daily totals and private reports are each kept for up to seven days. You can use every page without sharing. Turning this off stops future counts.</p>
-  </details>
- </div>
- <div class="count-actions">
-  <button type="button" id="count-decline">No thanks</button>
-  <button type="button" id="count-allow">Allow</button>
- </div>
-</aside>
 <main class="main">
  <div class="content" id="view"></div>
  
@@ -190,7 +165,6 @@
    <label class="settings-switch"><span>High contrast</span><input type="checkbox" name="contrast" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
    <label class="settings-switch"><span>Reduce motion</span><input type="checkbox" name="reduceMotion" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
   </div>
-  <button type="button" class="settings-reset" id="count-pref" hidden></button>
  </form>
  <footer class="settings-footer">
   <div>
@@ -310,7 +284,6 @@ function pushRoute(route){
  const nextHash='#'+route;
  if(window.location.hash===nextHash)return;
  window.history.pushState({psychologyRoute:route},'',window.location.pathname+window.location.search+nextHash);
- window.dispatchEvent(new Event('psychology:navigation'));
 }
 function nav(viewName){
  pushRoute(viewName==='methods'?'method/'+activeMethod:viewName);
@@ -3741,6 +3714,5 @@ function renderStudyDetail() {
 restoreRouteFromUrl();
 if (currentView !== 'home') updateExamCountdowns();
 </script>
-<script src="visit-counts.js?v=1"></script>
 </body>
 </html>
