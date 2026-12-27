@@ -18,6 +18,51 @@ const learningGlossary = (() => {
   ];
 
   const byStudy = {
+    milgram: [
+      ["Obedience", "Doing what someone in authority directly tells you to do."],
+      ["Authority figure", "Someone recognised as having the right to give instructions, such as the scientist running an experiment."],
+      ["Social pressure", "The influence others exert on how a person feels they should behave."],
+      ["Personal conscience", "A person’s own sense of whether an action is right or wrong."],
+      ["Dispositional hypothesis", "The prediction that a person’s own characteristics, such as a tendency to be cruel, explain how far they obey."],
+      ["Situational hypothesis", "The prediction that circumstances, such as pressure from someone in charge, explain how far a person obeys."],
+      ["Teacher", "The participant who read the word pairs and believed he was giving electric shocks."],
+      ["Learner", "The person acting the part of the man answering questions and apparently receiving shocks."],
+      ["Verbal prod", "A spoken prompt used to urge someone to continue an action.", "verbal prods"],
+      ["Nervous laughter", "Laughing in response to tension or discomfort, even when nothing seems funny."],
+      ["Convulsions", "Sudden, uncontrollable movements of the body caused by muscles tightening and relaxing."],
+    ],
+    perry: [
+      ["Personal space", "The area around your body that you prefer others to keep out of unless you welcome them closer."],
+      ["Interpersonal distance", "The physical gap between two people."],
+      ["Empathy", "The ability to understand another person’s perspective or share what they are feeling."],
+      ["Oxytocin", "A hormone made in the brain that can affect how people respond to others.", "OT"],
+      ["Social hormone", "A chemical messenger in the body that can influence social behaviour."],
+      ["Amygdala", "A small area deep in the brain involved in processing emotional information, such as possible threats."],
+      ["Social salience hypothesis", "The idea that oxytocin makes social information more noticeable. The response depends on the person and the situation."],
+      ["Social cue", "A signal that helps you interpret a social situation, such as someone moving closer.", "social cues"],
+      ["Interpersonal Reactivity Index", "A questionnaire that measures different aspects of empathy.", "IRI"],
+      ["Perspective taking", "Trying to see a situation from someone else’s point of view."],
+      ["Fantasy", "In this questionnaire, the tendency to imagine yourself experiencing a fictional character’s feelings and actions."],
+      ["Empathic concern", "Feeling sympathy and concern for another person who is having difficulty."],
+      ["Personal distress", "Your own feelings of anxiety or discomfort when you see someone else suffering."],
+      ["Comfortable Interpersonal Distance", "The gap you would like someone else to keep so that you feel at ease.", "CID"],
+      ["Authority figure", "A person in a position of authority, such as a teacher or employer."],
+    ],
+    piliavin: [
+      ["Bystander", "A person who is present and sees an event happen.", "bystanders"],
+      ["Bystander apathy", "When someone witnessing an emergency does not step in to help while other people are present."],
+      ["Diffusion of responsibility", "Feeling less personally responsible for acting because other people are also there and could act."],
+      ["Victim", "The person who appeared to need help after collapsing on the train.", "victims"],
+      ["Model", "A person who demonstrates a behaviour that someone else may follow. Here he showed passengers how to help."],
+      ["Critical area", "The section at the end of the carriage where the victim stood and fell."],
+      ["Adjacent area", "The part of the carriage immediately next to the section where the victim fell."],
+      ["Spontaneous help", "Assistance offered by a passenger before the model stepped in."],
+      ["Arousal", "A state of physical and emotional alertness. Seeing an emergency can make this feel uncomfortable."],
+      ["Arousal–cost–reward model", "An explanation of helping in which witnesses try to reduce their tension by weighing the costs and rewards of their possible responses."],
+      ["Costs of helping", "Possible disadvantages of intervening, such as getting hurt or feeling embarrassed."],
+      ["Rewards of helping", "Possible benefits of intervening, such as relief or approval from others."],
+      ["Costs of not helping", "Possible consequences of staying back, such as guilt or continued distress."],
+    ],
     andrade: [
       ["Doodling", "Making simple marks, shapes or drawings while occupied with another task. Here, participants shaded printed shapes."],
       ["Focused attention", "Directing mental effort to one source of information and ignoring distractions."],
@@ -247,7 +292,7 @@ const learningGlossary = (() => {
     for (const [term, meaning, ...aliases] of [...shared, ...byStudy[studyId]]) {
       for (const label of [term, ...aliases]) entries.set(normalise(label), meaning);
     }
-    markTerms(notes, entries, ['andrade', 'baron', 'pozzulo'].includes(studyId));
+    markTerms(notes, entries, ['andrade', 'baron', 'pozzulo', 'milgram', 'perry', 'piliavin'].includes(studyId));
 
     const panel = document.createElement('aside');
     panel.className = 'learning-definition';
