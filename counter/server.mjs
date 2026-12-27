@@ -44,7 +44,7 @@ const pages = {
 const devices = {mac:'Mac',windows:'Windows',iphone:'iPhone',ipad:'iPad',android:'Android phone',tablet:'Android tablet',chromeos:'Chromebook',linux:'Linux',other:'Other'};
 const browsers = {safari:'Safari',chrome:'Chrome',edge:'Edge',firefox:'Firefox',samsung:'Samsung',other:'Other'};
 const extras = {one:'1 min visible',five:'5 min visible',fifteen:'15 min visible',syllabus:'Syllabus clicks',resource:'Resource clicks'};
-const sources = {direct:'Direct or no referrer',internal:'Same site',search:'Search',social:'Social',external:'Other website'};
+const sources = {internal:'Same site',search:'Search',social:'Social',external:'Other website'};
 const site = 'https://aurafarmer3636.github.io';
 function parse(data) {
   const [kind,a,b,c,openedAt,source,requestId,...rest]=data.split(':');
@@ -52,9 +52,9 @@ function parse(data) {
     const fields = ['visits','device:'+a,'browser:'+b,'views','page:'+c,'entry:'+c];
     const visit = {device:a,browser:b,page:c};
     if (openedAt===undefined) return {fields,visit};
-    if (!/^\d{13}$/.test(openedAt) || !Object.hasOwn(sources,source)
+    if (!/^\d{13}$/.test(openedAt) || (source!=='direct' && !Object.hasOwn(sources,source))
       || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(requestId)) return;
-    fields.push('source:'+source);
+    if (source!=='direct') fields.push('source:'+source);
     return {fields,visit:{...visit,openedAt:Number(openedAt),source,requestId}};
   }
   if (b!==undefined) return;
@@ -68,7 +68,6 @@ function valid(h) {
 }
 const local = ms=>new Date(ms+7*3600000).toISOString();
 const key = day=>'counts:v1:'+day;
-const byDay = (n,now=Date.now())=>local(now-n*86400000).slice(0,10);
 function visitTime(openedAt, receivedAt) {
   // Allow for slow delivery and small clock differences.
   return openedAt >= receivedAt - 300000 && openedAt <= receivedAt + 5000 ? openedAt : receivedAt;
@@ -83,10 +82,10 @@ function list(row,prefix,map) {
     .sort(([a],[b])=>row[prefix+':'+b]-row[prefix+':'+a])
     .map(([id,label])=>label+' '+row[prefix+':'+id]).join(' · ');
 }
-function report(day,row,week) {
+function report(day,row) {
   const hours=Array.from({length:24},(_,i)=>String(i).padStart(2,'0')).filter(h=>row['hour:'+h])
     .map(h=>h+'h '+row['hour:'+h]).join(' · ');
-  const lines=[day+' VN  |  '+(row.visits||0)+' visits  ·  '+(row.views||0)+' page views  |  Last 7 days: '+week+' visits',
+  const lines=[day+' VN  |  '+(row.visits||0)+' visits  ·  '+(row.views||0)+' page views',
     ...[['Devices',list(row,'device',devices)],['Browsers',list(row,'browser',browsers)],['Entry pages',list(row,'entry',pages)],
         ['Pages',list(row,'page',pages)],['Referrals',list(row,'source',sources)],['Activity',list(row,'extra',extras)],['Visit hours (Vietnam)',hours]].filter(([,v])=>v).map(([k,v])=>k+'  |  '+v)];
   return lines.map(line=>'9990  ·  '+line);
@@ -109,7 +108,7 @@ if (process.argv.includes('--check')) {
   const h={origin:site,'content-type':'text/plain;charset=UTF-8','user-agent':'Mozilla/5.0'};
   assert(valid(h)); assert(!valid({...h,origin:'https://example.com'}));
   assert(!valid({...h,'user-agent':'Googlebot'})); assert(!valid({...h,dnt:'1'}));
-  assert(report('date',{'device:mac':1},1).some(l=>l.includes('Mac 1')));
+  assert(report('date',{'device:mac':1}).some(l=>l.includes('Mac 1')));
   console.log('Offline validation passed. No events submitted.');
   // Check public delivery on deployment, without loading a tracker or posting a visit.
   const root = site+'/9990-psychology/';
@@ -140,9 +139,7 @@ async function flush() {
     try {
       const row=await db.hGetAll(key(day));
       if(!Object.keys(row).length) continue;
-      const now=Date.now();
-      const week=(await Promise.all(Array.from({length:7},(_,i)=>db.hGet(key(byDay(i,now)),'visits')))).reduce((a,v)=>a+Number(v),0);
-      for (const line of report(day,row,week)) console.log(line);
+      for (const line of report(day,row)) console.log(line);
     } catch {dirty.add(day);}
   }
   reporting=false;
