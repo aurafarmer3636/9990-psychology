@@ -89,6 +89,20 @@ if (process.argv.includes('--check')) {
   assert(!valid({...h,'user-agent':'Googlebot'})); assert(!valid({...h,dnt:'1'}));
   assert(report('date',{'device:mac':1},1).some(l=>l.includes('Mac 1')));
   console.log('Offline validation passed. No events submitted.');
+  // Check public delivery on deployment, without loading a tracker or posting a visit.
+  const root = site+'/9990-psychology/';
+  const checkPage = async (file, required) => {
+    try {
+      const result = await fetch(root+file, {signal:AbortSignal.timeout(12000),cache:'no-store'});
+      const source = await result.text();
+      console.log('Pages verification', file || 'home',result.status,required.every(part=>source.includes(part))?'matched':'not yet matched');
+    } catch { console.log('Pages verification unavailable', file||'home'); }
+  };
+  await Promise.all([
+    checkPage('', ['id="count-choice"','visit-counts.js?v=1','psychology:navigation']),
+    checkPage('visit-counts.js?v=1',['https://psychology-9990-totals.onrender.com/count',"credentials:'omit'","referrerPolicy:'no-referrer'"]),
+    checkPage('index.html?check=c7423d54',['id="count-choice"','visit-counts.js?v=1'])
+  ]);
   process.exit(0);
 }
 const db=createClient({url:process.env.TOTALS_URL,disableOfflineQueue:true,socket:{connectTimeout:4000}});
