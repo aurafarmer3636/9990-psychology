@@ -1,4 +1,4 @@
-// Count a page opening once after interaction. No cookies, visitor IDs or raw URLs.
+// Count a visible page opening once. No cookies, visitor IDs or raw URLs.
 (() => {
   'use strict';
   if (location.origin !== 'https://aurafarmer3636.github.io' ||
@@ -13,8 +13,9 @@
   try { disabled = localStorage.getItem(key) === '1'; } catch {}
   try { if (sessionStorage.getItem('9990-counts-choice-v1') === 'no') disabled = true; } catch {}
   const off = () => disabled || privacySignal();
-  let started = false, previous = '', timer, visibleSeconds = 0, last = 0;
+  let started = false, previous = '', timer, visitRetry, visibleSeconds = 0, last = 0;
   const pending = new Set();
+  const milestones = new Set();
   const pages = new Set(["home","as","alevel","studies","bio","cognitive","learning","social","methods","exams","assessment","a2","dement","hassett","holzel","andrade","baron","pozzulo","bandura","fagen","saavedra","milgram","perry","piliavin","experiments","selfreports","casestudies","observations","correlations","longitudinal","aimsvariables","controlsdata","sampling","ethics","validity","reliability","dataanalysis"]);
   function section() {
     const [route, id] = location.hash.slice(1).split('/');
@@ -41,14 +42,30 @@
     if (/Chrome|CriOS/.test(ua)) return 'chrome';
     return /Safari/.test(ua) ? 'safari' : 'other';
   }
-  function send(body) {
+  function source() {
+    if (!document.referrer) return 'direct';
+    const referrer = new URL(document.referrer);
+    if (referrer.origin === location.origin) return 'internal';
+    const host = referrer.hostname.replace(/^www\./, '');
+    if (/^(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(host)) return 'search';
+    if (/(^|\.)(facebook\.com|instagram\.com|reddit\.com|tiktok\.com|x\.com|twitter\.com|youtube\.com|t\.co)$/.test(host)) return 'social';
+    return 'external';
+  }
+  function send(body, retry = false) {
     if (off() || document.hidden || !started || pending.size >= 12) return;
     const controller = new AbortController();
     pending.add(controller);
+    const retryVisit = () => {
+      if (retry && !off() && !controller.signal.aborted) {
+        visitRetry = setTimeout(() => send(body), 30000);
+      }
+    };
     fetch('https://psychology-9990-totals.onrender.com/count', {
       method:'POST', body, credentials:'omit', referrerPolicy:'no-referrer',
       keepalive:true, cache:'no-store', redirect:'error', signal:controller.signal
-    }).catch(() => {}).finally(() => pending.delete(controller));
+    }).then(response => {
+      if ([502, 503, 504].includes(response.status)) retryVisit();
+    }, retryVisit).finally(() => pending.delete(controller));
   }
   function trackView() {
     if (!started || document.hidden || off()) return;
@@ -58,14 +75,13 @@
       send('view:' + next);
     }
   }
-  function start(event) {
-    if (off() || document.hidden || !event.isTrusted) return;
-    if (event.target?.closest?.('#settingsPanel, #openSettings')) return;
-    if (event.type === 'keydown' && ['Tab','Shift','Control','Meta','Alt','Escape'].includes(event.key)) return;
+  function start(openedAt = Date.now()) {
+    if (off() || document.hidden) return;
     if (!started) {
       started = true;
       previous = section();
-      send('visit:' + device() + ':' + browser() + ':' + previous);
+      const visit = ['visit', device(), browser(), previous, openedAt, source(), crypto.randomUUID()];
+      send(visit.join(':'), true);
     }
     if (timer || milestones.size === 3) return;
     last = performance.now();
@@ -82,13 +98,13 @@
       if (milestones.size === 3) clearInterval(timer);
     }, 5000);
   }
-  const milestones = new Set();
   function sync() {
     preference.hidden = privacySignal();
     preference.textContent = disabled ? 'Resume visit counts' : 'Turn off visit counts';
     state.textContent = privacySignal() ? 'Off by browser preference' : disabled ? 'Off' : 'On';
     if (off()) {
       clearInterval(timer);
+      clearTimeout(visitRetry);
       timer = null;
       for (const c of pending) c.abort();
       pending.clear();
@@ -105,6 +121,7 @@
       else sessionStorage.removeItem('9990-counts-choice-v1');
     } catch {}
     sync();
+    start();
   };
   window.addEventListener('storage', event => {
     if (event.key === key && event.newValue === '1') {
@@ -112,13 +129,11 @@
       sync();
     }
   });
-  for (const type of ['pointerdown','keydown','touchstart','wheel','click']) {
-    window.addEventListener(type, start, {passive:true, capture:true});
-  }
   window.addEventListener('hashchange', trackView);
   window.addEventListener('psychology:navigation', trackView);
   document.addEventListener('visibilitychange', () => {
     last = document.hidden ? 0 : performance.now();
+    start();
     if (!document.hidden) trackView();
   });
   document.addEventListener('click', event => {
@@ -129,4 +144,5 @@
     else if (link.href.includes('cambridgeinternational.org/Images/') && link.href.endsWith('-syllabus.pdf')) send('extra:syllabus');
   });
   sync();
+  start(Math.round(performance.timeOrigin || Date.now()));
 })();
