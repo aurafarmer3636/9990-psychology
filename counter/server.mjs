@@ -95,7 +95,7 @@ function visitTime(openedAt, receivedAt) {
   return openedAt >= receivedAt - 300000 && openedAt <= receivedAt + 5000 ? openedAt : receivedAt;
 }
 function visitLine(event, time) {
-  const stamp = local(time).replace('T',' ').replace('Z',' +07:00');
+  const stamp = local(time).replace('T',' ').slice(0,-1);
   const page = pages[event.page];
   const columns = ['9990 visit',stamp];
   if (event.id) columns.push('Visit '+event.id.slice(0,8));
@@ -125,7 +125,7 @@ if (process.argv.includes('--check')) {
   const reading = parse(JSON.stringify([id,1,'section',openedAt,'andrade','Aim and hypotheses']));
   assert.equal(visitTime(sample.time,openedAt+1000),openedAt);
   assert.equal(visitTime(openedAt-400000,openedAt),openedAt);
-  assert.equal(visitLine(sample,openedAt),'9990 visit | 2026-12-27 00:00:00.125 +07:00 | Visit 37e174aa | Started on Home | Mac | Safari');
+  assert.equal(visitLine(sample,openedAt),'9990 visit | 2026-12-27 00:00:00.125 | Visit 37e174aa | Started on Home | Mac | Safari');
   assert(visitLine(reading,openedAt).endsWith('Andrade | In view: Aim and hypotheses'));
   assert.equal(parse(JSON.stringify([id,2,'section',openedAt,'andrade','Aim\nextra log'])),undefined);
   assert.equal(parse(JSON.stringify([id,2,'resource',openedAt,'andrade','https://example.org'])),undefined);
