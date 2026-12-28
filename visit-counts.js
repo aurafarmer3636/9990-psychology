@@ -5,8 +5,6 @@
       !location.pathname.startsWith('/9990-psychology/') || window.top !== window ||
       navigator.webdriver || /bot|crawl|spider|preview|headless|lighthouse/i.test(navigator.userAgent)) return;
 
-  const preference = document.getElementById('count-pref');
-  const state = document.getElementById('count-state');
   const key = '9990-counts-off';
   const privacySignal = () => navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   let disabled = false;
@@ -157,38 +155,16 @@
     visit.visibleSince = null;
     stopObserving();
   }
-  function sync() {
-    preference.hidden = privacySignal();
-    preference.textContent = disabled ? 'Resume visit tracking' : 'Turn off visit tracking';
-    state.textContent = privacySignal() ? 'Off by browser preference' : disabled ? 'Off' : 'On';
-    if (off()) {
-      clearInterval(heartbeat);
-      stopObserving();
-      for (const retry of retries) clearTimeout(retry);
-      retries.clear();
-      for (const c of pending) c.abort();
-      pending.clear();
-      visit = undefined;
-    }
-  }
-  preference.onclick = () => {
-    disabled = !disabled;
-    try {
-      if (disabled) localStorage.setItem(key,'1');
-      else localStorage.removeItem(key);
-    } catch {}
-    try {
-      if (disabled) sessionStorage.setItem('9990-counts-choice-v1','no');
-      else sessionStorage.removeItem('9990-counts-choice-v1');
-    } catch {}
-    sync();
-    start();
-  };
   window.addEventListener('storage', event => {
-    if (event.key === key && event.newValue === '1') {
-      disabled = true;
-      sync();
-    }
+    if (event.key !== key || event.newValue !== '1') return;
+    disabled = true;
+    clearInterval(heartbeat);
+    stopObserving();
+    for (const retry of retries) clearTimeout(retry);
+    retries.clear();
+    for (const controller of pending) controller.abort();
+    pending.clear();
+    visit = undefined;
   });
   window.addEventListener('hashchange', () => queueMicrotask(trackView));
   window.addEventListener('psychology:navigation', () => queueMicrotask(trackView));
@@ -211,6 +187,5 @@
       record('resource', Date.now(), 'Cambridge syllabus PDF');
     }
   });
-  sync();
   start(Math.round(performance.timeOrigin || Date.now()));
 })();

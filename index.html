@@ -166,9 +166,8 @@
    <label class="settings-switch"><span>Reduce motion</span><input type="checkbox" name="reduceMotion" role="switch"><span class="switch-track" aria-hidden="true"></span></label>
   </div>
   <details style="border-top:1px solid var(--edge);padding:.85rem 0;line-height:1.5">
-   <summary style="cursor:pointer;font-weight:700">Visit activity · <span id="count-state">Privacy</span></summary>
-   <p style="margin:.6rem 0">This site automatically records a timeline for each visit. The site owner’s private Render logs show when the visit started, device and browser type, the pages and study sections that appeared on screen, how long each page was visible, selected resource clicks, and the general referral category when available. A random reference groups events within this tab only. Render in Singapore receives the network address needed to handle requests. The analytics report stores no IP addresses, names, answers, full referral links or identifiers that follow you across visits. Turning tracking off stops future analytics requests from this browser.</p>
-   <button type="button" class="settings-reset" id="count-pref" hidden>Turn off visit tracking</button>
+   <summary style="cursor:pointer;font-weight:700">Visit activity</summary>
+   <p style="margin:.6rem 0">This site automatically records a timeline for each visit. The site owner’s private Render logs show when the visit started, device and browser type, the pages and study sections that appeared on screen, how long each page was visible, selected resource clicks, and the general referral category when available. A random reference groups events within this tab only. Render in Singapore receives the network address needed to handle requests. The analytics report stores no IP addresses, names, answers, full referral links or identifiers that follow you across visits. Tracking honors browser privacy signals and earlier opt-outs.</p>
   </details>
  </form>
  <footer class="settings-footer">
@@ -3720,6 +3719,6 @@ function renderStudyDetail() {
 restoreRouteFromUrl();
 if (currentView !== 'home') updateExamCountdowns();
 </script>
-<script src="visit-counts.js?v=4"></script>
+<script src="visit-counts.js?v=5"></script>
 </body>
 </html>
